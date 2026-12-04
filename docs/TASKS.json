@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "max_failed_attempts": 2,
+  "tasks": [
+    {
+      "id": "DN-001",
+      "priority": "P0",
+      "title": "Fix vehicle road footprint and office sidewalk overlap",
+      "requires": [],
+      "skills": [
+        "dn-world-builder",
+        "dn-traffic-engine",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Reproduce office overlap and capture baseline",
+        "Define actual road mask, lane clearance and full oriented vehicle footprints",
+        "Verify regular and technician vehicles along every affected route, turns and zoom; no sidewalk/building overlap",
+        "Run affected tests and record real motion evidence"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-002",
+      "priority": "P0",
+      "title": "Validate building and ODP hitboxes",
+      "requires": [],
+      "skills": [
+        "dn-world-builder",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Verify each selectable building/ODP at multiple zooms",
+        "Road clicks must not incorrectly select buildings",
+        "Add regression coverage without changing artwork"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-003",
+      "priority": "P0",
+      "title": "Verify full career and real-origin save compatibility",
+      "requires": [],
+      "skills": [
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Run current regression suite in supported Chromium environment",
+        "Test career from day one, save reload, import/export and invalid imports",
+        "Record pass/fail/blocked with evidence; distinguish seeded sandbox from full career"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-004",
+      "priority": "P1",
+      "title": "Improve natural vehicle, pedestrian and technician motion",
+      "requires": [
+        "DN-001",
+        "DN-002"
+      ],
+      "skills": [
+        "dn-traffic-engine",
+        "dn-world-builder",
+        "dn-art-direction"
+      ],
+      "acceptance": [
+        "Implement a bounded motion improvement preserving map and controls",
+        "Verify direction, occlusion where supported, legal parking and smooth motion with sequential frames",
+        "Preserve pause and simulation-time behavior"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-005",
+      "priority": "P1",
+      "title": "Refine natural environment and neutral HUD",
+      "requires": [
+        "DN-002"
+      ],
+      "skills": [
+        "dn-art-direction",
+        "dn-game-ui",
+        "dn-world-builder"
+      ],
+      "acceptance": [
+        "Preserve approved artwork and map layout",
+        "Improve one approved visual area without green wash or generic dashboard styling",
+        "Compare real browser captures and check affected controls"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-006",
+      "priority": "P1",
+      "title": "Deepen customer, competitor and business progression",
+      "requires": [
+        "DN-003"
+      ],
+      "skills": [
+        "dn-community-life",
+        "dn-company-economy",
+        "dn-b2b-industries"
+      ],
+      "acceptance": [
+        "Implement bounded customer or business gameplay increment with real consequences",
+        "Preserve existing events, B2B contracts and shared resources",
+        "Test happy path, failure and save compatibility"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-007",
+      "priority": "P2",
+      "title": "Deepen connected engineering systems",
+      "requires": [
+        "DN-003"
+      ],
+      "skills": [
+        "dn-datacenter-simulation",
+        "dn-devops-sre",
+        "dn-cloud-security"
+      ],
+      "acceptance": [
+        "Split into concrete bounded tasks before implementation",
+        "Improve real simulated service dependencies and failure/recovery",
+        "Preserve existing engineering progression and regression coverage"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-008",
+      "priority": "GATED",
+      "title": "PlayCanvas 3D migration",
+      "requires": [
+        "DN-001",
+        "DN-002",
+        "DN-003"
+      ],
+      "skills": [
+        "dn-project-lead",
+        "dn-art-direction",
+        "dn-performance"
+      ],
+      "acceptance": [
+        "Explicit owner approval and reviewed migration plan required",
+        "Follow TECH_STACK migration gates; no automatic migration"
+      ],
+      "status": "GATED",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    }
+  ]
+}

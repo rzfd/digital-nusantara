@@ -52,3 +52,7 @@ Static checks only: `python scripts/verify.py --static`. Rebuild offline HTML af
 [Game design](docs/GDD.md) · [Art direction](docs/ART_DIRECTION.md) · [Roadmap](docs/ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md) · [VPS deployment](docs/DEPLOYMENT.md) · [Baseline history](docs/BASELINE.md)
 
 Integrated 2.5D alpha, not full 3D; PlayCanvas migration remains gated. Road footprints/occlusion, full career, origin persistence and FPS verification remain open. Public repository: never commit secrets or private customer data.
+
+## Continuous multi-model development
+
+Read [loop protocol](docs/LOOP_PROTOCOL.md) and [task ledger](docs/TASKS.json). Select or resume the next bounded task with `python3 scripts/next_task.py`. The external runner owns model rotation and iteration/time/cost limits; no autonomous runner is installed by this repository.

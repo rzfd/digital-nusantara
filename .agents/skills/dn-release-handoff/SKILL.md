@@ -12,3 +12,6 @@ Inspect branch/status/diff, preserve user work, use develop or feature branch. R
 
 ## Exit gate
 Record changes and actual tests in docs/HANDOFF.md. Explicitly report failures, skipped checks and blockers. No unmeasured visual, performance or release claims.
+
+## Loop exit
+Follow docs/LOOP_PROTOCOL.md. Persist task ledger status, retry count, checkpoint and actual evidence alongside HANDOFF. Emit the required control JSON. Stop on quota, blockers, exhausted attempts, empty queue or gated approvals rather than retrying blindly or starting another provider. Do not mark incomplete work DONE.

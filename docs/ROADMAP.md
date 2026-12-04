@@ -8,3 +8,5 @@ P2 — deeper server rack, VM, deployment, Kubernetes, SRE, database, cloud, def
 Gated — PlayCanvas 3D migration only with explicit approval per TECH_STACK. One approved playable vertical slice first, then expand. No v1.0 claim before quality gates.
 
 Work across modules when requested; P0 priorities must not be skipped merely to add features. Report real completion, never invented percentages.
+
+Loop scheduling uses [TASKS.json](TASKS.json) and [LOOP_PROTOCOL.md](LOOP_PROTOCOL.md). Do not restart completed tasks because a different agent has context. Split large roadmap items into bounded tasks with acceptance criteria; do not treat the roadmap as an infinite work queue.

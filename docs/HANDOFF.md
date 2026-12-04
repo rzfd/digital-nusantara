@@ -10,6 +10,9 @@ Base c48e1f4042f51ea47bd3bbb1469ef7948d04e26c. Structural commit f5560ba7f6b61b5
 Evidence: locally transformed index, artwork and standalone hashes match uploaded Git blobs; six JS syntax checks pass; four sprite byte matches verified; system Chromium standalone startup, map and four sprite loads plus click target initialization passed without page errors. HTTP ERR_BLOCKED_BY_ADMINISTRATOR; full career, road footprint, origin persistence, FPS, agent discovery and new complete runner not verified. 
 Next: P0 actual road mask/office vehicle overlap; load dn-traffic-engine, dn-world-builder and dn-browser-qa. Reorganization is not a gameplay bug fix.
 
+## Continuous multi-model workflow
+The owner clarified that agents will run in a repeated loop. Added LOOP_PROTOCOL.md, TASKS.json and read-only next_task.py; task statuses now come from the ledger, not this prose. Existing P0 road mask task remains TODO as DN-001. No gameplay code or stack changed. The actual provider rotation/runner is external and has not been configured or tested here. Use bounded iterations, checkpoints, two-attempt retry budget and explicit stop states.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

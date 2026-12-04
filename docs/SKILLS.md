@@ -30,3 +30,5 @@
 - Before handoff: dn-browser-qa and dn-release-handoff.
 
 Use `python scripts/check_skills.py` to validate catalog and adapters. Discovery depends on client version and permissions; explicit reading is always mandatory. No provider-specific override.
+
+For repeated model invocations, follow [LOOP_PROTOCOL.md](LOOP_PROTOCOL.md) and the task ledger. Project lead selects/resumes one bounded task; release handoff writes durable status and control output. No separate looping skill or provider-specific override is needed.
