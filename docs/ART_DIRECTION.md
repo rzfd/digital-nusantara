@@ -1,5 +1,5 @@
 # Visual contract
-The approved local playable artwork is `kampung.webp` (1536 × 1024, derived from the owner-approved Indonesian kampung illustration). Preserve its natural detailed trees, grass, river, streets, terracotta roofs, warm lighting and perspective. This is the visual baseline, not an instruction to bake interactive HUDs into a picture.
+The approved local playable artwork is `web/assets/maps/kampung.webp` (1536 × 1024, derived from the owner-approved Indonesian kampung illustration). Preserve its natural detailed trees, grass, river, streets, terracotta roofs, warm lighting and perspective. This is the visual baseline, not an instruction to bake interactive HUDs into a picture.
 
 ## UI
 World first, compact contextual HUD, restrained neutral charcoal/slate surfaces, warm off-white text, muted mint for success only, amber/red for actionable issues. Do not cover the map with panels or apply a green color wash. No generic AI slop: no excessive neon, gradients, pills, glass blur, identical card grids, oversized icons or unrelated visual styles. Maintain readable hierarchy. Landing page future reference: approved dark cinematic Digital Nusantara artwork, not a SaaS site; original separate landing image is not included in this baseline import.

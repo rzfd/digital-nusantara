@@ -4,7 +4,7 @@ Browser-first Indonesian IT engineering and infrastructure tycoon. Start in a ka
 
 **Status:** playable integrated alpha; Canvas 2D artwork-based, not full 3D. Baseline runtime files and assets imported from the v0.7.2 source ZIP.
 
-![Current playable map](kampung.webp)
+![Current playable map](web/assets/maps/kampung.webp)
 
 ## Quick start
 
@@ -13,10 +13,10 @@ No npm, database, backend or VPS GPU required.
 ```bash
 git clone https://github.com/rzfd/digital-nusantara.git
 cd digital-nusantara
-python3 -m http.server 8080 --bind 127.0.0.1
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open http://localhost:8080. Alternatively open standalone.html directly. For VPS/Tailscale see [deployment](docs/DEPLOYMENT.md). Refresh after editing; this server does not provide HMR.
+Open http://localhost:8080. Alternatively open web/standalone.html directly. For VPS/Tailscale see [deployment](docs/DEPLOYMENT.md). Refresh after editing; this server does not provide HMR.
 
 - Career: start with Rp5 million, survey homes, build ODP, configure and activate fiber; 17 main contracts.
 - Sandbox: Karier → Mulai sandbox IT; Rp30 million and an established local network. Export save first; switching replaces current progress.
@@ -42,3 +42,7 @@ python tests/regression.py
 On Ubuntu install browser OS dependencies if needed using `python -m playwright install --with-deps chromium`. Tests require browser execution permission; see QA. Never claim a skipped test passed.
 
 The repository is public at import time. Do not commit secrets, customer data, credentials or private infrastructure details. All businesses and engineering workloads in the game are fictional/simplified.
+
+## Layout
+
+Runtime: `web/`; core: `web/src/core/`; world: `web/src/world/`; engineering and B2B: `web/src/systems/`; images: `web/assets/`; CSS: `web/styles/`. Docs, scripts and tests are outside the webroot. Do not serve the whole repository.

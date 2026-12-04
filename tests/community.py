@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  if os.getenv('CHROMIUM_EXECUTABLE'):options['executable_path']=os.environ['CHROMIUM_EXECUTABLE']
  b=pw.chromium.launch(**options)
  p=b.new_page(viewport={'width':1440,'height':900});errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- p.set_content(root.joinpath('standalone.html').read_text());p.wait_for_timeout(200)
+ p.set_content(root.joinpath('web','standalone.html').read_text());p.wait_for_timeout(200)
  p.locator('[data-action="x:career"]').click();p.locator('[data-action="x:sandbox"]').click();p.locator('[data-mode="survey"]').click();p.evaluate('C().drama=true; C().next=s.elapsed+9999; s.nextEvent=s.elapsed+9999')
  def act(a):p.locator(f'#community [data-life="{a}"]').click(timeout=3000)
  def create(kind,i=0):

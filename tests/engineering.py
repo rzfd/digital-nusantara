@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  if os.getenv('CHROMIUM_EXECUTABLE'): options['executable_path']=os.environ['CHROMIUM_EXECUTABLE']
  b=pw.chromium.launch(**options)
  page=b.new_page(viewport={'width':1440,'height':900});errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
- page.set_content(root.joinpath('standalone.html').read_text());page.wait_for_timeout(300)
+ page.set_content(root.joinpath('web','standalone.html').read_text());page.wait_for_timeout(300)
  def click(a): page.locator(f'[data-action="x:{a}"]').click(timeout=3000)
  def mode(a): page.locator(f'[data-mode="{a}"]').click(timeout=3000)
  click('career');click('sandbox');page.evaluate('C().drama=false')

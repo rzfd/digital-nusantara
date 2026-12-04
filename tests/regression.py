@@ -11,7 +11,7 @@ ART = ROOT / "artifacts"
 ART.mkdir(exist_ok=True)
 mode = os.getenv("DN_TEST_MODE", "http")
 assert mode in ("http", "standalone")
-handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "web"))
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
@@ -26,7 +26,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             if mode == "http":
                 page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
             else:
-                page.set_content((ROOT / "standalone.html").read_text(encoding="utf-8"))
+                page.set_content((ROOT / "web" / "standalone.html").read_text(encoding="utf-8"))
             page.wait_for_function("artImage.complete && artImage.naturalWidth && clickable.length>40")
             page.wait_for_timeout(500)
             page.screenshot(path=str(ART / "initial.png"))
