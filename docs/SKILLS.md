@@ -1,6 +1,6 @@
 # Digital Nusantara project skills
 
-16 custom Agent Skills, no external dependency or third-party skill installation. All workflow rules originate in AGENTS.md and .agents/skills/. Claude uses .claude/skills/ discovery adapters; OpenCode supports compatibility discovery of .agents/skills/. Start at repository root. If skill discovery is unavailable, explicitly read the canonical SKILL.md. Do not install duplicate implementations or override the stack.
+31 custom Agent Skills, no external dependency or third-party skill installation. All workflow rules originate in AGENTS.md and .agents/skills/. Claude uses .claude/skills/ discovery adapters; OpenCode supports compatibility discovery of .agents/skills/. Start at repository root. If skill discovery is unavailable, explicitly read the canonical SKILL.md. Do not install duplicate implementations or override the stack.
 
 | Skill | Use |
 |---|---|
@@ -21,9 +21,27 @@
 | [dn-browser-qa](../.agents/skills/dn-browser-qa/SKILL.md) | Run smoke, regression, visual, motion, integration and save tests or review a claimed fix. |
 | [dn-release-handoff](../.agents/skills/dn-release-handoff/SKILL.md) | Review commits and hand over work across Codex, Claude, OpenCode or any model. |
 
+| **Browser game expansion** | **Use** |
+|---|---|
+| [dn-web-game-foundations](../.agents/skills/dn-web-game-foundations/SKILL.md) | Implement browser game systems and architecture without stack drift. |
+| [dn-sprite-asset-pipeline](../.agents/skills/dn-sprite-asset-pipeline/SKILL.md) | Create and integrate isometric sprites, props, terrain and generated assets. |
+| [dn-camera-input](../.agents/skills/dn-camera-input/SKILL.md) | Implement smooth camera pan/zoom, hit-testing, pointer and touch input. |
+| [dn-game-feel](../.agents/skills/dn-game-feel/SKILL.md) | Improve responsiveness, natural movement, animation, easing and gameplay feedback. |
+| [dn-npc-ai](../.agents/skills/dn-npc-ai/SKILL.md) | Implement NPCs, technician behavior, pathfinding, schedules and dialogue. |
+| [dn-procedural-world](../.agents/skills/dn-procedural-world/SKILL.md) | Design terrain dressing, new region layout and seeded procedural generation. |
+| [dn-game-ui-frontend](../.agents/skills/dn-game-ui-frontend/SKILL.md) | Build premium game UI/UX, contextual HUD, menus and responsive frontend. |
+| [dn-game-playtest](../.agents/skills/dn-game-playtest/SKILL.md) | Use structured browser playtest, visual regression and focused QA. |
+| [dn-audio-design](../.agents/skills/dn-audio-design/SKILL.md) | Implement optional game audio and ambient feedback only for approved scope. |
+| [dn-game-design-docs](../.agents/skills/dn-game-design-docs/SKILL.md) | Write actionable game design, economy, progression and level specifications. |
+| [dn-rendering-effects](../.agents/skills/dn-rendering-effects/SKILL.md) | Improve Canvas rendering, lighting, shadows, water, and effects; actual shaders gated. |
+| [dn-playcanvas-migration](../.agents/skills/dn-playcanvas-migration/SKILL.md) | GATED future 3D browser-game asset, scene and performance pipeline. |
+| [dn-docker-deployment](../.agents/skills/dn-docker-deployment/SKILL.md) | Validate independent Docker services and deployment changes. |
+| [dn-game-browser-performance](../.agents/skills/dn-game-browser-performance/SKILL.md) | Profile CPU/GPU, frame timing, asset loading and browser memory. |
+| [dn-model-execution](../.agents/skills/dn-model-execution/SKILL.md) | Strict portable task execution for any model, including limited-context agents. |
+
 ## Routing
-- All tasks: dn-project-lead and relevant subsystem skills.
-- Map/motion: dn-art-direction, dn-world-builder, dn-traffic-engine, dn-browser-qa.
+- All tasks: dn-project-lead, dn-model-execution and relevant subsystem skills. Gameplay architecture: dn-web-game-foundations.
+- Map/motion: dn-art-direction, dn-world-builder, dn-traffic-engine, dn-camera-input, dn-game-feel, dn-browser-qa as applicable. Assets: dn-sprite-asset-pipeline. NPC: dn-npc-ai.
 - Business and networking: dn-network-simulation, dn-b2b-industries, dn-company-economy and dn-community-life as applicable.
 - Engineering: dn-datacenter-simulation, dn-devops-sre, dn-cloud-security.
 - State changes: dn-save-compatibility. Performance changes: dn-performance.
@@ -32,3 +50,6 @@
 Use `python scripts/check_skills.py` to validate catalog and adapters. Discovery depends on client version and permissions; explicit reading is always mandatory. No provider-specific override.
 
 For repeated model invocations, follow [LOOP_PROTOCOL.md](LOOP_PROTOCOL.md) and the task ledger. Project lead selects/resumes one bounded task; release handoff writes durable status and control output. No separate looping skill or provider-specific override is needed.
+
+
+Read [model execution playbook](MODEL_EXECUTION.md) and [reference mapping](SKILL_SOURCES.md). Load only applicable skills per iteration. Use dn-game-playtest for browser QA and dn-docker-deployment for container changes; dn-playcanvas-migration is GATED until owner approval. Existing specialist skills remain canonical.

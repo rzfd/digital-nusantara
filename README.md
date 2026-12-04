@@ -47,7 +47,7 @@ Open http://localhost:8080. Offline: open [web/standalone.html](web/standalone.h
 
 ## Development
 
-Read [AGENTS.md](AGENTS.md), [skills](docs/SKILLS.md), [stack lock](docs/TECH_STACK.md) and [handoff](docs/HANDOFF.md). Claude uses CLAUDE.md. Work on develop or feature branches; preserve main. No unapproved engine or dependency changes. Serve only web/, not the repository root.
+Read [AGENTS.md](AGENTS.md), [31 project skills](docs/SKILLS.md), [model execution](docs/MODEL_EXECUTION.md), [stack lock](docs/TECH_STACK.md) and [handoff](docs/HANDOFF.md). Claude uses CLAUDE.md. Work on develop or feature branches; preserve main. No unapproved engine or dependency changes. Serve only web/, not the repository root.
 
 ```bash
 python3 -m venv .venv

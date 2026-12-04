@@ -19,6 +19,9 @@ New features/fixes require only affected tests and dependent checks, not career 
 ## Dockerization — owner decision 2026-12-04
 Added independent deploy/compose/web-dev.yaml, web-prod.yaml and qa.yaml, one service per file and matching Dockerfiles, Nginx config, .dockerignore, sample environment variables and deployment layout guard. No gameplay logic or game engine changed. Docker Compose is now explicitly authorized for deployment; no real database/backend. Default loopback, explicit Tailscale option, QA one-shot and isolated. Added QA-080/081/082/083 to test catalog. Docker CLI/daemon unavailable in current environment; actual Compose config, image pull/build, service health and QA execution NOT RUN/BLOCKED until VPS validation. Do not restart unrelated services or deploy main automatically. Next gameplay task remains DN-001.
 
+## Browser game skill expansion — 2026-12-04
+Added 15 original browser-game skills and matching Claude adapters (31 canonical skills total), MODEL_EXECUTION.md with source map, concrete patterns, plan/review/checkpoint gates and SKILL_SOURCES.md with upstream reference mapping. No external plugin installed, no engine migration, no gameplay change. PlayCanvas remains GATED DN-008. Skill catalog and validator updated; actual discovery by each client and Python guard execution remain unverified. Next gameplay task DN-001; load relevant traffic, camera, world, game feel and QA skills, not entire catalog. No full gameplay regression for documentation-only change.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

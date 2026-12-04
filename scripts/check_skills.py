@@ -4,7 +4,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 canonical = {p.parent.name: p for p in (root / ".agents/skills").glob("*/SKILL.md")}
 adapters = {p.parent.name: p for p in (root / ".claude/skills").glob("*/SKILL.md")}
-expected = set(["dn-project-lead","dn-art-direction","dn-world-builder","dn-traffic-engine","dn-network-simulation","dn-b2b-industries","dn-company-economy","dn-community-life","dn-datacenter-simulation","dn-devops-sre","dn-cloud-security","dn-game-ui","dn-save-compatibility","dn-performance","dn-browser-qa","dn-release-handoff"])
+expected = set(["dn-project-lead","dn-art-direction","dn-world-builder","dn-traffic-engine","dn-network-simulation","dn-b2b-industries","dn-company-economy","dn-community-life","dn-datacenter-simulation","dn-devops-sre","dn-cloud-security","dn-game-ui","dn-save-compatibility","dn-performance","dn-browser-qa","dn-release-handoff","dn-web-game-foundations","dn-sprite-asset-pipeline","dn-camera-input","dn-game-feel","dn-npc-ai","dn-procedural-world","dn-game-ui-frontend","dn-game-playtest","dn-audio-design","dn-game-design-docs","dn-rendering-effects","dn-playcanvas-migration","dn-docker-deployment","dn-game-browser-performance","dn-model-execution"])
 assert set(canonical) == expected, "Missing or unexpected canonical skill"
 assert set(adapters) == expected, "Claude adapter set differs from canonical"
 for name, path in canonical.items():
