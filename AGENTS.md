@@ -40,3 +40,6 @@ Prefer develop or feature/<topic>; main is the stable baseline. Small coherent c
 
 ## 6. Model switching
 All models execute the same contract; no model-specific reinterpretation. Follow the explicit plan, source-symbol verification, self-review and evidence gates in docs/MODEL_EXECUTION.md. Never invent APIs or use a full rewrite to solve a narrow task. Read the current handoff and git diff before resuming. Never restart or re-architect solely because prior context is absent. State what is proven, what is blocked and what remains. If context is limited, work on one coherent task and preserve existing state. Do not pretend to have run tools or tests.
+
+## 7. Hermes ACP worker order
+The owner selects Hermes as orchestrator and strict worker priority: OpenCode/DeepSeek → Claude Code/Sonnet 5.5 (high) → Codex. Read docs/HERMES_ORCHESTRATION.md and docs/HERMES_WORKER_POLICY.json. Do not silently substitute other models, run overlapping writers, reset retry counters or treat the project policy as native host configuration. Preserve all existing stack, QA and deployment rules.

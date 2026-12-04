@@ -30,3 +30,6 @@ End every iteration with a compact JSON object (in addition to useful human summ
 {"task_id":"DN-001","status":"IN_PROGRESS","control":"CONTINUE_NEXT_ITERATION","branch":"develop","commit":null,"tests":[],"blocker":null,"next_task_id":"DN-001"}
 ```
 Allowed control values: CONTINUE_NEXT_ITERATION, SWITCH_MODEL, WAITING_FOR_DEPENDENCY, NEEDS_OWNER_APPROVAL, QUEUE_EMPTY, STOP_ERROR. Use null for missing task IDs/commit; do not invent SHA or test results. On task completion next_task_id may refer to the next ready item. The runner should only start another invocation when control permits it; on SWITCH_MODEL it may rotate provider if permitted by its own configuration. Stop on wait, approval, empty or error. A runner must enforce its own finite iteration/time/cost limit and one active writer. The repository does not include or configure an autonomous runner.
+
+## Hermes ACP worker routing
+Use the owner-approved priority and failover policy in HERMES_ORCHESTRATION.md and HERMES_WORKER_POLICY.json. One writer, safe cancellation and checkpoint before handoff, no reset of shared retry budget. The host orchestrator implements worker routing; this repository does not install or run it.

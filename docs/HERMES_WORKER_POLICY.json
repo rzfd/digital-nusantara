@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "project_policy_not_native_hermes_config",
+  "orchestrator": "hermes",
+  "transport": "ACP",
+  "selection": "strict_priority",
+  "workers": [
+    {
+      "priority": 1,
+      "harness": "opencode",
+      "model_family": "DeepSeek",
+      "model_id": null,
+      "model_id_resolution": "Use owner-approved exact DeepSeek model ID in installed OpenCode provider; verify active model before edits."
+    },
+    {
+      "priority": 2,
+      "harness": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "require_verified_effort": true
+    },
+    {
+      "priority": 3,
+      "harness": "codex",
+      "model_id": null,
+      "model_id_resolution": "Use owner-configured Codex model; verify before edits."
+    }
+  ],
+  "max_concurrent_writers": 1,
+  "max_unsuccessful_corrections_per_blocker": 2,
+  "failover_reasons": [
+    "quota_or_rate_limit",
+    "provider_unavailable",
+    "context_exhausted",
+    "verified_worker_start_failure"
+  ],
+  "stop_when": [
+    "all_workers_unavailable",
+    "owner_approval_required",
+    "task_queue_empty",
+    "waiting_for_dependency",
+    "unsafe_or_unreconciled_worktree",
+    "retry_budget_exhausted_for_task"
+  ],
+  "production_auto_deploy": false,
+  "auto_merge_main": false,
+  "testing": "impact_based"
+}

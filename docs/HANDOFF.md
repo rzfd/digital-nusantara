@@ -25,6 +25,9 @@ Added 15 original browser-game skills and matching Claude adapters (31 canonical
 ## Detailed subsystem recipes
 Added SUBSYSTEM_PLAYBOOK.md for the original 16 skills: concrete state transitions, validation/failure cases, example fixtures and selective QA for networking, B2B, economy, resident life, datacenter, DevOps/SRE, cloud/security, save, visuals and handoff. Required relevant section via AGENTS.md and MODEL_EXECUTION.md. Docs-only, no game/runtime tests required; skill discovery and Python validator execution still unverified.
 
+## Hermes worker priority — owner decision
+OpenCode/DeepSeek first, Claude Code/Sonnet 5.5 high second, Codex third. Added HERMES_ORCHESTRATION.md and HERMES_WORKER_POLICY.json and linked AGENTS/LOOP_PROTOCOL. Policy only, not native plugin config; exact DeepSeek and Codex model IDs are unspecified, and host ACP sessions, effort, cancellation and failover remain untested. No gameplay, Docker or runtime changes; no full regression needed.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
