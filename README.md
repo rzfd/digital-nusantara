@@ -42,10 +42,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m playwright install chromium
-python scripts/verify.py
+python scripts/verify.py --static
 ```
 
-Static checks only: `python scripts/verify.py --static`. Rebuild offline HTML after runtime changes: `python scripts/build_standalone.py`. Set CHROMIUM_EXECUTABLE for system Chromium if necessary. See [QA](docs/QA.md) and [tests](tests/README.md); do not label blocked checks passed.
+Targeted QA: `python scripts/verify.py --scope traffic --task DN-001 --agent codex --record`. Full suite only with `--full` when justified. See [QA workflow](docs/QA_WORKFLOW.md), [test catalog](docs/qa/TEST_CASES.csv), and [run history](docs/qa/TEST_RUNS.csv). Rebuild offline HTML after runtime changes: `python scripts/build_standalone.py`. Set CHROMIUM_EXECUTABLE for system Chromium if necessary. See [QA](docs/QA.md) and [tests](tests/README.md); do not label blocked checks passed.
 
 ## Reference
 

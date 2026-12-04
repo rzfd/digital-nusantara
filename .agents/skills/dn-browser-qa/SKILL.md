@@ -12,3 +12,6 @@ Use scripts/verify.py and tests/README.md. Run static checks, rebuild/check bund
 
 ## Exit gate
 Record changes and actual tests in docs/HANDOFF.md. Explicitly report failures, skipped checks and blockers. No unmeasured visual, performance or release claims.
+
+## Impact-based execution (mandatory)
+Read docs/QA_WORKFLOW.md. Select only changed feature and affected dependencies; use seeded fixture instead of career restart. Use --scope or --case, --plan to inspect, and --record with task/agent. For narrow features add a focused test; no broad suite just because models rotate. Log actual results in docs/qa/TEST_RUNS.csv. Full suite is explicit only for release or justified broad impact. Unselected cases are NOT RUN for current iteration.

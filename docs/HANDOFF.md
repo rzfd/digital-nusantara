@@ -13,12 +13,16 @@ Next: P0 actual road mask/office vehicle overlap; load dn-traffic-engine, dn-wor
 ## Continuous multi-model workflow
 The owner clarified that agents will run in a repeated loop. Added LOOP_PROTOCOL.md, TASKS.json and read-only next_task.py; task statuses now come from the ledger, not this prose. Existing P0 road mask task remains TODO as DN-001. No gameplay code or stack changed. The actual provider rotation/runner is external and has not been configured or tested here. Use bounded iterations, checkpoints, two-attempt retry budget and explicit stop states.
 
+## Impact-based testing — owner decision 2026-12-04
+New features/fixes require only affected tests and dependent checks, not career restart/full replay per iteration. Added QA_WORKFLOW.md, 20 initial case IDs, append-only CSV result ledger and targeted verify.py flags. No gameplay changes; no current gameplay results invented. Full release matrix remains reserved for release/justified broad risk. Actual browser suite not rerun for this QA-policy change.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
 - Changed files and reason:
 - Decisions and approval references:
-- Commands run / exact pass-fail-blocked results:
+- Selected case IDs / impact rationale / skipped scopes:
+- Commands run / exact pass-fail-blocked results / run ID:
 - Visual evidence paths / viewport / FPS evidence:
 - Known regressions / remaining risks:
 - Next exact task / commit:

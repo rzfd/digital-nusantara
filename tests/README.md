@@ -9,4 +9,6 @@ Run from root with Python dev requirements installed. These are portable adaptat
 
 Set CHROMIUM_EXECUTABLE to an installed system Chromium if needed. Screenshots in artifacts/. Tests have not been rerun in the GitHub repository at import; report actual results, never use historical pass as current evidence. Full career from day one, actual road mask/footprints, origin persistence, performance and visual comparisons are required future coverage.
 
-Runtime served from web/; standalone tests use web/standalone.html. Run `python scripts/verify.py` for available checks, `--static` for static only. Rebuild using scripts/build_standalone.py after runtime edits.
+Runtime served from web/; standalone tests use web/standalone.html. Use `python scripts/verify.py --scope <scope>` or `--case <id>` for targeted existing checks; bare command/--static runs static only, --full runs all existing suites explicitly. Rebuild using scripts/build_standalone.py after runtime edits.
+
+Read docs/QA_WORKFLOW.md. Add focused feature tests when combined scripts are too broad; append results to docs/qa/TEST_RUNS.csv. Existing automated scopes do not certify all manual cases.

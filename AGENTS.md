@@ -30,7 +30,7 @@ Prefer develop or feature/<topic>; main is the stable baseline. Small coherent c
 
 ## 5. Mandatory definition of done
 1. Explain scope and invariants; implement actual behavior.
-2. Run syntax checks and affected automated tests, then regression suite for integration changes. Test both modular HTTP build and standalone where relevant; verify save reload in real origin. If environment blocks a check, report BLOCKED with exact error.
+2. Use impact-based QA per docs/QA_WORKFLOW.md: run static checks and tests for changed features plus affected dependencies only. Use seeded fixtures when appropriate; never restart career or replay unrelated modules for each feature. Full regression only for release or justified broad impact. Test HTTP/standalone and real-origin saves only when relevant. Record actual test results in docs/qa/TEST_RUNS.csv and selected case IDs in HANDOFF. If environment blocks a check, report BLOCKED with exact error.
 3. For every visual/motion change, capture real browser screenshots before/after and inspect them at 100% and maximum zoom, plus motion over time (recording or sequential frames). Confirm vehicle footprints stay on road, no sidewalk/building overlap, correct hit targets and HUD readability. Zero JS errors alone is not visual acceptance.
 4. Measure FPS/frame times on documented real hardware; never claim 60/120 FPS from an unmeasured run. Document regressions and limitations. No "done", "production-ready", or percentage complete without evidence.
 5. Update docs/HANDOFF.md with changed files, commands, results, failures, current branch/commit and next exact task. Do not copy assumptions into facts. Owner approval required for changes to the approved visual or stack.
