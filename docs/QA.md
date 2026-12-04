@@ -19,3 +19,5 @@ The new regression script is an initial smoke gate, NOT full matrix coverage. Ex
 Reorganization smoke: all six JS syntax checks passed. Local equivalent standalone startup, map and four vehicle images loaded in system Chromium without page errors. HTTP navigation remains blocked by browser policy. Full suite and real-origin save remain unverified.
 
 Full release matrix remains a release gate, not an every-iteration requirement.
+
+Deployment acceptance: QA-080 through QA-083 apply only to relevant Docker changes or release. One independent YAML per service, validate resolved config on host, build/start changed service and record actual evidence. No full gameplay replay for packaging changes.

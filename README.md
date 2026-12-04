@@ -6,7 +6,18 @@ Build an Indonesian ISP from RT/RW to B2B, data centers, DevOps, SRE, cloud and 
 
 ![Current playable map](web/assets/maps/kampung.webp)
 
-## Play locally
+## Run in Docker (VPS default)
+
+```bash
+git clone https://github.com/rzfd/digital-nusantara.git
+cd digital-nusantara
+git switch develop
+docker compose -f deploy/compose/web-dev.yaml up -d --build
+```
+
+Open http://localhost:5173 (or SSH tunnel/Tailscale as described in [deployment](docs/DEPLOYMENT.md)). One service per YAML: [web-dev](deploy/compose/web-dev.yaml), [web-prod](deploy/compose/web-prod.yaml), [qa](deploy/compose/qa.yaml). No aggregate Compose file. Production uses an approved stable checkout and QA runs on demand. Docker build and runtime still require validation on the target host.
+
+## Play locally (fallback)
 
 No npm, backend, database or VPS GPU required.
 
@@ -30,6 +41,7 @@ Open http://localhost:8080. Offline: open [web/standalone.html](web/standalone.h
 | docs/ | Product, stack, QA and handoff |
 | .agents/skills/ | Canonical skills for Codex/OpenCode |
 | .claude/skills/ | Claude discovery adapters |
+| deploy/ | Independent Compose YAMLs, Dockerfiles and Nginx config |
 | scripts/ | Build and quality gates |
 | tests/ | Browser regressions |
 

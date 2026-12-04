@@ -19,3 +19,7 @@
 "QA-051","save","P0","Career/sandbox switch","MANUAL / GAP","Verify in actual browser origin","Warning, state separation, export before replace"
 "QA-060","performance","P1","Frame time and FPS","MANUAL","Profile real hardware","Device/browser/GPU, duration, p50/p95/p99, measured FPS"
 "QA-070","ui","P1","Responsive UI and controls","MANUAL","Actual browser at affected viewport","No clipping or dead controls; keyboard/touch if affected"
+"QA-080","deployment","P0","Independent Compose configuration","MANUAL / HOST","python scripts/check_deploy.py --compose","Exactly one service per YAML; resolved config valid"
+"QA-081","deployment","P0","Development container startup","MANUAL / HOST","docker compose -f deploy/compose/web-dev.yaml up -d --build","Healthy index and assets; private host bind; edits visible on refresh"
+"QA-082","deployment","P0","Production container startup","MANUAL / HOST","docker compose -f deploy/compose/web-prod.yaml up -d --build","Nginx health and assets; immutable build; only webroot served; private bind"
+"QA-083","deployment","P0","One-shot QA container","MANUAL / HOST","docker compose -f deploy/compose/qa.yaml run --rm qa","Selected checks complete, exit status and host ledger/evidence persist when --record used"

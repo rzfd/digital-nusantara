@@ -1,0 +1,35 @@
+name: dn-qa
+services:
+  qa:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/qa.Dockerfile
+    user: "${DN_UID:-1000}:${DN_GID:-1000}"
+    working_dir: /workspace
+    volumes:
+      - type: bind
+        source: ../..
+        target: /workspace
+    environment:
+      HOME: /tmp
+      PYTHONDONTWRITEBYTECODE: "1"
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    shm_size: 512m
+    network_mode: none
+    restart: "no"
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 256
+    command: ["python", "scripts/verify.py", "--static"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

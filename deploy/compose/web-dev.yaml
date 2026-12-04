@@ -1,0 +1,35 @@
+name: dn-web-dev
+services:
+  web-dev:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/web-dev.Dockerfile
+    ports:
+      - "${DN_DEV_BIND:-127.0.0.1}:${DN_DEV_PORT:-5173}:8080"
+    volumes:
+      - type: bind
+        source: ../../web
+        target: /app/web
+        read_only: true
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    restart: unless-stopped
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/index.html', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import subprocess
+import sys
 root = Path(__file__).resolve().parents[1]
 web = root / "web"
 required = ["web/index.html","web/styles/game.css","web/src/core/game.js","web/src/world/artwork.js","web/src/systems/expansion.js","web/src/systems/workspace.js","web/src/systems/life.js","web/src/systems/business.js","web/assets/maps/kampung.webp","web/standalone.html","web/assets/vehicles/car-0.png","web/assets/vehicles/car-1.png","web/assets/vehicles/car-2.png","web/assets/vehicles/car-3.png"] + ["AGENTS.md", "CLAUDE.md", "docs/TECH_STACK.md", "docs/HANDOFF.md", "requirements-dev.txt"]
@@ -17,4 +18,5 @@ for path in re.findall(r'(?:src|href)="([^"]+)"', (web / "index.html").read_text
     assert (web / path).is_file(), f"Missing asset: {path}"
 for path in sorted((web / "src").rglob("*.js")):
     subprocess.run(["node","--check",str(path)],check=True)
+subprocess.run([sys.executable, str(root / "scripts/check_deploy.py")], check=True)
 print("PASS: stack, paths and JS syntax; architectural review still required")

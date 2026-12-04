@@ -30,3 +30,6 @@ The four existing browser scripts are currently combined/seeded suites, not indi
 1. Identify changed files, direct impact, and selected case IDs (including new cases).
 2. Run relevant tests only and required static checks; run broader regression only with stated justification. Record skipped scopes and blockers.
 3. Update TEST_RUNS.csv, TASKS.json and HANDOFF.md; evidence and scope are mandatory. No test rerun just because model changed.
+
+## Deployment changes only
+Use `python scripts/check_deploy.py --compose` on Docker host, build/start only the changed independent service and verify its health/assets/security settings or one-shot QA output. Record QA-080 through QA-083 as applicable. Do not rerun unrelated gameplay for Docker-only edits. Docker-free static guard is included in QA-001, but not runtime certification. See DEPLOYMENT.md.

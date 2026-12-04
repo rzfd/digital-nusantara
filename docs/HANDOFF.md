@@ -16,6 +16,9 @@ The owner clarified that agents will run in a repeated loop. Added LOOP_PROTOCOL
 ## Impact-based testing — owner decision 2026-12-04
 New features/fixes require only affected tests and dependent checks, not career restart/full replay per iteration. Added QA_WORKFLOW.md, 20 initial case IDs, append-only CSV result ledger and targeted verify.py flags. No gameplay changes; no current gameplay results invented. Full release matrix remains reserved for release/justified broad risk. Actual browser suite not rerun for this QA-policy change.
 
+## Dockerization — owner decision 2026-12-04
+Added independent deploy/compose/web-dev.yaml, web-prod.yaml and qa.yaml, one service per file and matching Dockerfiles, Nginx config, .dockerignore, sample environment variables and deployment layout guard. No gameplay logic or game engine changed. Docker Compose is now explicitly authorized for deployment; no real database/backend. Default loopback, explicit Tailscale option, QA one-shot and isolated. Added QA-080/081/082/083 to test catalog. Docker CLI/daemon unavailable in current environment; actual Compose config, image pull/build, service health and QA execution NOT RUN/BLOCKED until VPS validation. Do not restart unrelated services or deploy main automatically. Next gameplay task remains DN-001.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
