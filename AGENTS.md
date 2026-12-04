@@ -1,0 +1,33 @@
+# AGENTS.md — Mandatory engineering contract
+Applies to every file and every agent: Codex, Claude Code, OpenCode, DeepSeek, GLM and any replacement model. This repository's approved decisions, not an agent's preferences, are the source of truth.
+
+## 0. Read before touching code
+Read this file, docs/TECH_STACK.md, docs/GDD.md, docs/ART_DIRECTION.md, docs/QA.md, docs/KNOWN_ISSUES.md, docs/ROADMAP.md and docs/HANDOFF.md. Inspect git status, current branch, relevant implementation and tests. Do not assume a previous agent completed work just because it said so. Never overwrite uncommitted user work. If docs conflict with code, record the discrepancy and preserve working behavior; seek owner approval for changes in product/stack direction. User instructions may explicitly amend this contract; record approved changes in docs.
+
+## 1. Absolute stack lock
+Active baseline: HTML5, CSS, vanilla JavaScript ES2022, Canvas 2D artwork renderer, SVG for engineering schematics, localStorage and JSON saves, Python static HTTP server. No runtime dependency. Node is permitted for syntax checks only. Python Playwright is the browser test runner.
+Future 3D target is ONLY PlayCanvas + TypeScript + Vite + React (DOM HUD), with WebGL2 compatibility and optional WebGPU after testing. This is NOT the active runtime. Do not start this migration without explicit owner approval and a reviewed migration plan. No React/Vite migration, Three.js, Babylon.js, Unity, Godot, Phaser, alternate renderer, Tailwind, backend, Redis, database or container orchestration by default. Do not install new frameworks/plugins or change package manager/versions/lockfiles without recorded approval. See TECH_STACK for boundaries.
+
+## 2. Preserve product and visual identity
+- Browser first; Indonesian city builder and IT tycoon, not an admin dashboard or static UI demo.
+- Preserve the approved artwork, map layout, existing camera/pan/zoom, houses, roads, ODP placements and game mechanics. Do not replace them with boxes, generic low-poly scenes, an unrelated redesign, AI-generated screenshot-as-game, or a giant dashboard.
+- No green wash, neon overload, gratuitous gradients/glass/pills, excessive cards or unreadable HUD. World-first, neutral charcoal UI, warm natural earth colors, subtle status accents.
+- Never alter map art just to hide a renderer bug. Correct coordinate transforms, road masks, hitboxes, collision and sprite layering.
+- Preserve all 17 career contracts, 12 B2B contracts, career/sandbox, resident events, engineering systems, simulation time and save/import/export. Never silently remove, stub, disable or fake any existing behavior.
+- Feature additions must connect to economy, capacity, staffing, customer behavior and progression when relevant. No buttons that pretend to operate; no mock screenshots presented as running code.
+
+## 3. Engineering invariants
+One authoritative state and one simulation clock. Use existing save schema/key until an explicit backward-compatible migration; validate imported state. Render from state; simulation must not depend on FPS. Keep frame rendering separate from jobs/time. No double intervals/listeners, unbounded histories, race conditions, negative cash caused by unaffordable purchases, duplicate rewards, phantom customers or free infrastructure. Use shared capacity/crew constraints and meaningful failure paths. All IT simulations remain fictional, defensive and offline; no actual banking/QRIS transactions or production commands. Do not include personal or real bank infrastructure data.
+
+## 4. Git and scope discipline
+Prefer develop or feature/<topic>; main is the stable baseline. Small coherent commits with descriptive messages. Never force-push, reset --hard, erase history, delete branches, auto-merge or deploy to production without explicit authorization. Do not rewrite the whole project or upgrade dependencies merely because a different model is working. Review diff for unrelated edits. Do not commit node_modules, .venv, tokens, save data, private IPs, generated screenshots or caches except explicitly approved visual references. Keep modular source canonical; rebuild standalone only through scripts/build_standalone.py.
+
+## 5. Mandatory definition of done
+1. Explain scope and invariants; implement actual behavior.
+2. Run syntax checks and affected automated tests, then regression suite for integration changes. Test both modular HTTP build and standalone where relevant; verify save reload in real origin. If environment blocks a check, report BLOCKED with exact error.
+3. For every visual/motion change, capture real browser screenshots before/after and inspect them at 100% and maximum zoom, plus motion over time (recording or sequential frames). Confirm vehicle footprints stay on road, no sidewalk/building overlap, correct hit targets and HUD readability. Zero JS errors alone is not visual acceptance.
+4. Measure FPS/frame times on documented real hardware; never claim 60/120 FPS from an unmeasured run. Document regressions and limitations. No "done", "production-ready", or percentage complete without evidence.
+5. Update docs/HANDOFF.md with changed files, commands, results, failures, current branch/commit and next exact task. Do not copy assumptions into facts. Owner approval required for changes to the approved visual or stack.
+
+## 6. Model switching
+All models execute the same contract; no model-specific reinterpretation. Read the current handoff and git diff before resuming. Never restart or re-architect solely because prior context is absent. State what is proven, what is blocked and what remains. If context is limited, work on one coherent task and preserve existing state. Do not pretend to have run tools or tests.
