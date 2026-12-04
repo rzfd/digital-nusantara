@@ -1,1 +1,2 @@
 run_id,utc_time,task_id,agent,base_commit,worktree,case_id,scope,status,duration_s,evidence,notes
+20261204T112755Z-docker-preflight,2026-12-04T11:27:55Z,DEPLOY-001,chatgpt,d9ebb9db9c95c8a6d0c781f4828369e81d30a277,UNKNOWN,QA-080,deployment,BLOCKED,,docs/HANDOFF.md,"Docker CLI unavailable in execution environment (command -v docker returned no executable); repository YAML service-name layout inspected; resolved Compose config not executed"
