@@ -22,6 +22,9 @@ Added independent deploy/compose/web-dev.yaml, web-prod.yaml and qa.yaml, one se
 ## Browser game skill expansion — 2026-12-04
 Added 15 original browser-game skills and matching Claude adapters (31 canonical skills total), MODEL_EXECUTION.md with source map, concrete patterns, plan/review/checkpoint gates and SKILL_SOURCES.md with upstream reference mapping. No external plugin installed, no engine migration, no gameplay change. PlayCanvas remains GATED DN-008. Skill catalog and validator updated; actual discovery by each client and Python guard execution remain unverified. Next gameplay task DN-001; load relevant traffic, camera, world, game feel and QA skills, not entire catalog. No full gameplay regression for documentation-only change.
 
+## Detailed subsystem recipes
+Added SUBSYSTEM_PLAYBOOK.md for the original 16 skills: concrete state transitions, validation/failure cases, example fixtures and selective QA for networking, B2B, economy, resident life, datacenter, DevOps/SRE, cloud/security, save, visuals and handoff. Required relevant section via AGENTS.md and MODEL_EXECUTION.md. Docs-only, no game/runtime tests required; skill discovery and Python validator execution still unverified.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

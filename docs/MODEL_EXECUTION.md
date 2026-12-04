@@ -51,3 +51,5 @@ Inspect git diff --stat and actual diff. Check each YES/NO/NOT APPLICABLE with e
 
 ## Exit
 Update TASKS.json, HANDOFF.md, and actual TEST_RUNS.csv rows when tests executed. Record exact commands/results and skipped scopes. Commit only coherent reviewed changes to develop/feature. Emit control JSON per LOOP_PROTOCOL.md with actual commit or null; stop at blocked/dependency/gated/empty queue. External runner owns rotation and iteration/time/cost caps.
+
+For the existing 16 specialist skills, read the matching [subsystem implementation recipes](SUBSYSTEM_PLAYBOOK.md), including their failure cases and fixture selection. Do not load unrelated recipes or treat examples as new approved tasks.

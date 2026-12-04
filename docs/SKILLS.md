@@ -53,3 +53,5 @@ For repeated model invocations, follow [LOOP_PROTOCOL.md](LOOP_PROTOCOL.md) and 
 
 
 Read [model execution playbook](MODEL_EXECUTION.md) and [reference mapping](SKILL_SOURCES.md). Load only applicable skills per iteration. Use dn-game-playtest for browser QA and dn-docker-deployment for container changes; dn-playcanvas-migration is GATED until owner approval. Existing specialist skills remain canonical.
+
+For the original 16 skills, use [detailed subsystem playbook](SUBSYSTEM_PLAYBOOK.md) for concrete state transitions, validation, edge cases, and test recipes; no unrelated modules should be loaded or tested.
