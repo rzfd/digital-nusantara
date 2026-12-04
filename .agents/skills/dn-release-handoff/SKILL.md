@@ -1,0 +1,14 @@
+---
+name: dn-release-handoff
+description: Review commits and hand over work across Codex, Claude, OpenCode or any model.
+---
+
+# dn-release-handoff
+
+Follow root AGENTS.md and docs/TECH_STACK.md first. Read docs/HANDOFF.md before edits. All paths are repository-root relative. This skill does not authorize stack changes or production access.
+
+## Workflow
+Inspect branch/status/diff, preserve user work, use develop or feature branch. Run stack/skill guards and relevant checks. Rebuild standalone from canonical source, never edit generated HTML manually. Do not force-push, deploy or change stack. Update HANDOFF with changed files, evidence, failures, unresolved issues, branch/base and next exact task. Do not claim production readiness without evidence.
+
+## Exit gate
+Record changes and actual tests in docs/HANDOFF.md. Explicitly report failures, skipped checks and blockers. No unmeasured visual, performance or release claims.

@@ -1,4 +1,4 @@
 # Claude Code instructions
 @AGENTS.md
 
-Treat AGENTS.md as the canonical repository contract, including the stack lock and visual acceptance rules. Read the referenced docs and current handoff before modifying code. No Claude-specific stack or design exceptions.
+Read docs/SKILLS.md and docs/HANDOFF.md first. Discover project skills in .claude/skills/; each adapter directs you to the single canonical .agents/skills/ workflow. No Claude-specific stack or design exceptions. Run the same validation scripts as every other agent.

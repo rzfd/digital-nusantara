@@ -17,3 +17,6 @@ Status: owner requested a consistent stack across multiple agents. This document
 No agent may add another engine, CSS framework, package manager, backend, DB, or duplicate state manager by preference. Node 22 is for syntax checks and eventual tooling, not a required runtime server. Python 3.11+ for tooling; dev dependency pinned in requirements-dev.txt. Existing runtime is dependency-free. Do not run automatic major upgrades. Once migration is approved, pin exact npm versions, commit package-lock.json, use npm ci, and record rationale/compatibility in an ADR. Do not install PlayCanvas now simply because it is the selected future engine.
 
 Migration gate: owner approval; preserve v0.7.2 tag/branch; reproduce one kampung vertical slice with approved visual quality; prove save compatibility, all regression checks and browser performance; compare side-by-side before replacing default renderer. No second permanent renderer without approval. React owns UI, PlayCanvas owns scene, simulation owns state; no duplicated authority. Vite is not the game engine.
+
+## Layout lock
+Runtime is under `web/`, split into `src/core`, `src/world`, `src/systems`, `styles`, and `assets`. Serve only web/. Generated offline build: `web/standalone.html`. No new runtime dependencies.

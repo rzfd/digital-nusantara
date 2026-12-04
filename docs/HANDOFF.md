@@ -5,6 +5,11 @@ Verified during import: runtime blob hashes match original ZIP; node --check pas
 
 Next exact task: reproduce the orange vehicle on sidewalk in front of office; define actual road mask and vehicle footprint, implement lane clearance and test routes visually and geometrically. Do not replace map or switch engine. Run full baseline regression and save-origin tests in local/VPS environment before declaring fixed.
 
+## Repository and skills cleanup — 2026-12-04
+Base c48e1f4042f51ea47bd3bbb1469ef7948d04e26c. Structural commit f5560ba7f6b61b50ea46554a3f9ce86fd2b0ddd5. Runtime moved to web/, 16 canonical skills plus Claude discovery adapters; no gameplay logic, map geometry, asset bytes or engine migration. Index and artwork references updated; embedded sprites externalized to existing four PNGs. Offline build regenerated. Tests and deployment paths updated; use --directory web.
+Evidence: locally transformed index, artwork and standalone hashes match uploaded Git blobs; six JS syntax checks pass; four sprite byte matches verified; system Chromium standalone startup, map and four sprite loads plus click target initialization passed without page errors. HTTP ERR_BLOCKED_BY_ADMINISTRATOR; full career, road footprint, origin persistence, FPS, agent discovery and new complete runner not verified. 
+Next: P0 actual road mask/office vehicle overlap; load dn-traffic-engine, dn-world-builder and dn-browser-qa. Reorganization is not a gameplay bug fix.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

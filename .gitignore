@@ -11,3 +11,7 @@ test-results/
 *.log
 *.local
 .DS_Store
+.claude/settings.local.json
+.opencode/local/
+.vscode/
+.idea/

@@ -1,14 +1,14 @@
-# Digital Nusantara — Street Life Edition v0.7.2
+# Digital Nusantara
 
-Browser-first Indonesian IT engineering and infrastructure tycoon. Start in a kampung, build an ISP, serve businesses, operate data centers and expand nationally.
+**Street Life Edition v0.7.2 · Browser-first IT engineering tycoon**
 
-**Status:** playable integrated alpha; Canvas 2D artwork-based, not full 3D. Baseline runtime files and assets imported from the v0.7.2 source ZIP.
+Build an Indonesian ISP from RT/RW to B2B, data centers, DevOps, SRE, cloud and national infrastructure. Career and sandbox, 17 main contracts, 12 B2B contracts and community events.
 
 ![Current playable map](web/assets/maps/kampung.webp)
 
-## Quick start
+## Play locally
 
-No npm, database, backend or VPS GPU required.
+No npm, backend, database or VPS GPU required.
 
 ```bash
 git clone https://github.com/rzfd/digital-nusantara.git
@@ -16,33 +16,39 @@ cd digital-nusantara
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open http://localhost:8080. Alternatively open web/standalone.html directly. For VPS/Tailscale see [deployment](docs/DEPLOYMENT.md). Refresh after editing; this server does not provide HMR.
+Open http://localhost:8080. Offline: open [web/standalone.html](web/standalone.html) locally. Career starts with Rp5m; Karier → Mulai sandbox IT starts with Rp30m and replaces active progress (export save first).
 
-- Career: start with Rp5 million, survey homes, build ODP, configure and activate fiber; 17 main contracts.
-- Sandbox: Karier → Mulai sandbox IT; Rp30 million and an established local network. Export save first; switching replaces current progress.
-- Warga & CS: resident complaints, payments, competitor offers, community events.
-- Bisnis B2B: 12 contracts from warung and QRIS/POS to banking, healthcare and e-commerce.
-- Engineering: company, DC/VMs, DevOps, SRE, cloud, security and national expansion.
+## Repository layout
 
-## Development contract
+| Directory | Purpose |
+|---|---|
+| web/src/core/ | Game state, economy, clock |
+| web/src/world/ | Map, coordinates, camera and vehicles |
+| web/src/systems/ | Engineering, B2B and community |
+| web/styles/ | Game UI CSS |
+| web/assets/ | Map and vehicle sprites |
+| docs/ | Product, stack, QA and handoff |
+| .agents/skills/ | Canonical skills for Codex/OpenCode |
+| .claude/skills/ | Claude discovery adapters |
+| scripts/ | Build and quality gates |
+| tests/ | Browser regressions |
 
-Every agent, regardless of model/provider, MUST follow [AGENTS.md](AGENTS.md). Claude Code also reads [CLAUDE.md](CLAUDE.md); OpenCode reads AGENTS.md. Explicitly load AGENTS.md when the client does not auto-discover it.
+## Development
 
-Read [locked stack](docs/TECH_STACK.md), [GDD](docs/GDD.md), [art direction](docs/ART_DIRECTION.md), [QA](docs/QA.md), [known issues](docs/KNOWN_ISSUES.md), [roadmap](docs/ROADMAP.md) and [handoff](docs/HANDOFF.md). Historical release notes are in [BASELINE](docs/BASELINE.md).
+Read [AGENTS.md](AGENTS.md), [skills](docs/SKILLS.md), [stack lock](docs/TECH_STACK.md) and [handoff](docs/HANDOFF.md). Claude uses CLAUDE.md. Work on develop or feature branches; preserve main. No unapproved engine or dependency changes. Serve only web/, not the repository root.
 
-## Checks
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m playwright install chromium
-python scripts/build_standalone.py
-python tests/regression.py
+python scripts/verify.py
 ```
-On Ubuntu install browser OS dependencies if needed using `python -m playwright install --with-deps chromium`. Tests require browser execution permission; see QA. Never claim a skipped test passed.
 
-The repository is public at import time. Do not commit secrets, customer data, credentials or private infrastructure details. All businesses and engineering workloads in the game are fictional/simplified.
+Static checks only: `python scripts/verify.py --static`. Rebuild offline HTML after runtime changes: `python scripts/build_standalone.py`. Set CHROMIUM_EXECUTABLE for system Chromium if necessary. See [QA](docs/QA.md) and [tests](tests/README.md); do not label blocked checks passed.
 
-## Layout
+## Reference
 
-Runtime: `web/`; core: `web/src/core/`; world: `web/src/world/`; engineering and B2B: `web/src/systems/`; images: `web/assets/`; CSS: `web/styles/`. Docs, scripts and tests are outside the webroot. Do not serve the whole repository.
+[Game design](docs/GDD.md) · [Art direction](docs/ART_DIRECTION.md) · [Roadmap](docs/ROADMAP.md) · [Known issues](docs/KNOWN_ISSUES.md) · [VPS deployment](docs/DEPLOYMENT.md) · [Baseline history](docs/BASELINE.md)
+
+Integrated 2.5D alpha, not full 3D; PlayCanvas migration remains gated. Road footprints/occlusion, full career, origin persistence and FPS verification remain open. Public repository: never commit secrets or private customer data.
