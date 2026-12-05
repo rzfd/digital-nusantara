@@ -68,6 +68,13 @@ Owner requested Blender 3D asset list, visible level upgrades and Git handoff. A
 - Vehicles rotated to face -Y (glTF +Z) like every other asset. Wheels split into `<name>_visual_wheel_*` with pivot on the axle; `socket_steer*` on front axles; motors also have `socket_seat`, `socket_rider_root` (character root for ride_motor clip) and `socket_rider_hands`. Right-hand drive: `socket_door_driver` on -X side.
 - Catalog VEH-001/002/003/004 PLANNED -> DELIVERED. 7/7 builds OK; tris 362-1776. Not engine-validated (wheel spin axis = local X in Blender).
 
+## Blender P0 assets — batch 5 (NPC + ANIM) — 2026-12-05
+- 8 characters on one shared rig `dn_rig_human` (11 bones): technician, net_engineer, customer_service (STAFF L1 only), resident_man v01/v02, resident_woman v01 (hijab)/v02, merchant. 498-666 tris each, ~1.66-1.72 m tall. Each GLB carries 1 skin + 6 glTF animations (idle 48f, walk 24f, carry 24f, install_fiber 48f, repair_odp 48f, ride_motor 24f; 24 fps, loop, no root motion), verified by parsing the GLB JSON chunk. Sockets: hand_r, hand_l, head_top.
+- 6 ANIM rows delivered as single-clip GLBs (technician model + one clip) with a 2x2 frame-grid preview. ride_motor: put character root on the motor's `socket_rider_root` (0, 0.18, 0) facing the same way; checked visually against the tech motor in a combined test render (hands near grips, approximate).
+- Catalog NPC-001/002/009/011/012/014 and ANIM-001/002/007/008/009/012 PLANNED -> DELIVERED. With this batch all 39 P0 rows are DELIVERED (owner review pending; nothing marked PASS/APPROVED).
+- Known issues: blocky stylised proportions (box limbs, no fingers/face rig); STAFF L2-L5 tiers not built; animation blending, foot sliding and walk speed (~1.3 m/s intended) not engine-validated; ride_motor hand/grip contact approximate.
+- Next exact task: owner review of P0 previews (assets-src/3d/**/_preview.png) and an engine import test (PlayCanvas, gated under DN-008) before any PASS; P1/P2 rows wait for owner request.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

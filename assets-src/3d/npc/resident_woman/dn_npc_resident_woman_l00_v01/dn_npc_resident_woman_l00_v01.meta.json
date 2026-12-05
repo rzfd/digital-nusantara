@@ -1,0 +1,129 @@
+{
+  "name": "dn_npc_resident_woman_l00_v01",
+  "category": "NPC",
+  "slug": "resident_woman",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_npc_resident_woman_l00_v01.blend",
+    "glb": "dn_npc_resident_woman_l00_v01.glb",
+    "preview": "dn_npc_resident_woman_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.274,
+      -0.15,
+      0.0
+    ],
+    "max": [
+      0.274,
+      0.13,
+      1.678
+    ],
+    "size": [
+      0.548,
+      0.28,
+      1.678
+    ]
+  },
+  "triangles": {
+    "visual": 530,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_npc_resident_woman_l00_v01_rig",
+    "dn_npc_resident_woman_l00_v01_visual",
+    "dn_npc_resident_woman_l00_v01_collider"
+  ],
+  "materials": [
+    "M_shoe",
+    "M_pants_3a3340",
+    "M_shirt_7a5a8a",
+    "M_skin_c08b62",
+    "M_belt",
+    "M_hijab_b98aa6"
+  ],
+  "material_count": 6,
+  "textures": {},
+  "collider": "box sederhana 'dn_npc_resident_woman_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "hand_l": [
+      0.23,
+      -0.02,
+      0.8
+    ],
+    "hand_r": [
+      -0.23,
+      -0.02,
+      0.8
+    ],
+    "head_top": [
+      0.0,
+      0.0,
+      1.7
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NPC-012",
+  "description": "Warga perempuan: hijab mauve, tunik ungu, celana panjang",
+  "rig": "dn_rig_human (11 tulang, dipakai bersama)",
+  "clips": {
+    "idle": {
+      "frames": 48,
+      "fps": 24,
+      "duration_s": 2.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "berdiri bernapas pelan"
+    },
+    "walk": {
+      "frames": 24,
+      "fps": 24,
+      "duration_s": 1.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "jalan, 1 siklus langkah ganda; kecepatan simulasi disarankan ~1.3 m/s"
+    },
+    "carry": {
+      "frames": 24,
+      "fps": 24,
+      "duration_s": 1.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "jalan sambil membawa barang di depan dada (lengan maju, tanpa ayunan)"
+    },
+    "install_fiber": {
+      "frames": 48,
+      "fps": 24,
+      "duration_s": 2.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "kedua tangan di atas kepala memasang/menarik kabel (dipakai di tangga / dekat tiang)"
+    },
+    "repair_odp": {
+      "frames": 48,
+      "fps": 24,
+      "duration_s": 2.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "berdiri menghadap kotak ODP setinggi dada, tangan bergantian bekerja"
+    },
+    "ride_motor": {
+      "frames": 24,
+      "fps": 24,
+      "duration_s": 1.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "duduk di motor, tangan di setang; root karakter = socket rider_root motor"
+    }
+  },
+  "height_m": 1.7
+}

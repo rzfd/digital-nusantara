@@ -2,7 +2,7 @@
 Tinggi ~1.65 m, menghadap -Y. Rig 11 tulang (hips, spine, head, upperarm/forearm L/R, thigh/shin L/R).
 Klip (24 fps, in-place / tanpa root motion; gerak maju dikendalikan simulasi):
   idle 48f loop, walk 24f loop, carry 24f loop, install_fiber 48f loop, repair_odp 48f loop, ride_motor 24f loop.
-ride_motor: taruh root karakter di socket `rider_root` motor (0, 0.25, 0) dengan arah sama."""
+ride_motor: taruh root karakter di socket `rider_root` motor (0, 0.18, 0) dengan arah sama."""
 import math
 import bpy
 from mathutils import Vector, Matrix
@@ -248,7 +248,7 @@ def make_clip(rig, clip):
     elif clip == "ride_motor":
         tr = {"thigh.L": {1: 72, 25: 72}, "thigh.R": {1: 72, 25: 72}, "shin.L": {1: -82, 25: -82}, "shin.R": {1: -82, 25: -82},
               "spine": {1: 20, 13: 21, 25: 20}, "head": {1: -14, 25: -14},
-              "upperarm.L": {1: 44, 25: 44}, "upperarm.R": {1: 44, 25: 44}, "forearm.L": {1: 12, 25: 12}, "forearm.R": {1: 12, 25: 12},
+              "upperarm.L": {1: 28, 25: 28}, "upperarm.R": {1: 28, 25: 28}, "forearm.L": {1: 20, 25: 20}, "forearm.R": {1: 20, 25: 20},
               "bob": {1: 0.05, 13: 0.058, 25: 0.05}}
     _keys(rig, tr)
     act.frame_range = (1, n)

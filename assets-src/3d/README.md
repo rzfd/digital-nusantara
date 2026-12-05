@@ -24,6 +24,7 @@ Penamaan: `dn_<kategori>_<slug>_l<level>_v<varian>`; `l00` = scenery tanpa upgra
 - Kendaraan: roda terpisah dengan pivot di poros; `socket_steer*` = poros kemudi roda depan. Setir kanan, lalu lintas kiri.
 - Karakter: rig bersama `dn_rig_human` (11 tulang), klip sebagai track NLA → animasi glTF terpisah:
   `idle` 48f, `walk` 24f, `carry` 24f, `install_fiber` 48f, `repair_odp` 48f, `ride_motor` 24f (24 fps, loop, tanpa root motion).
+  Aset `anim/*` = model teknisi + satu klip; preview-nya grid 2x2 berisi 4 frame klip. Untuk `ride_motor`, taruh root karakter di `socket_rider_root` motor.
 - Jalan modular: tile 8 x 8 m (aspal 5 m + trotoar 1.5 m), socket `edge_*` di tengah tepi untuk snap grid.
 
 ## Membangun ulang
