@@ -3,6 +3,7 @@ All existing modules stay available; do not remove content to split releases.
 
 P0 — preserve v0.7.2 baseline, fix actual lane/footprint/sidewalk issue at office and throughout map, add hitbox/road-mask QA, real save tests, portable local dev. Establish visual evidence.
 P1 — layered sprites, natural vehicle/motor/pedestrian movement, technician legal parking and walking, more varied natural terrain and vegetation, neutral HUD refinements; preserve artwork.
+P1 — after P0, prioritize DN-016 measured early gameplay balance before adding new business/engineering features; dependent work waits for the pilot. See [long-term progression](LONG_TERM_PROGRESSION.md).
 P1 — deepen connected career economics, contracts for each industry, staffing, customer churn, realistic consequences, humor and automation. Keep sandbox.
 P1/P2 — [e-commerce network operations](ECOMMERCE_NETWORK.md), DN-009 → DN-010 → DN-011 after DN-006; preserve P0 order and existing payment/e-commerce contract.
 P2 — deeper server rack, VM, deployment, Kubernetes, SRE, database, cloud, defensive SOC, regional expansion. Maintain all existing gameplay and test integration.

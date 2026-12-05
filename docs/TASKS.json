@@ -65,6 +65,36 @@
       "evidence": []
     },
     {
+      "id": "DN-016",
+      "priority": "P1",
+      "title": "Audit career pacing and balance one early grinding slice",
+      "requires": [
+        "DN-001",
+        "DN-002",
+        "DN-003"
+      ],
+      "skills": [
+        "dn-game-design-docs",
+        "dn-company-economy",
+        "dn-community-life",
+        "dn-save-compatibility",
+        "dn-game-playtest",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/LONG_TERM_PROGRESSION.md; document actual quest, cashflow, job and time units; distinguish active time, sim time and idle",
+        "Use measured short playtest/seeded economy model to implement one bounded early pacing improvement; meaningful progress without artificial waits; preserve 17 career/12 B2B IDs and sandbox",
+        "QA-061 targeted fixture: affordability, sustainable recovery, one reward, progression/speed/pause and save as affected; report measured results and uncertainty, split later work only with evidence",
+        "Compare first useful milestone, meaningful decision frequency, idle share, repetitive clicks and cashflow for at least a short fresh-career session at documented speed; targets are proposals, not fixed waiting gates",
+        "No feature expansion before balance pilot; preserve current 17/12 IDs, old saves, sandbox and viable progression; propose concrete further tuning from evidence"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
       "id": "DN-004",
       "priority": "P1",
       "title": "Improve natural vehicle, pedestrian and technician motion",
@@ -116,7 +146,8 @@
       "priority": "P1",
       "title": "Deepen customer, competitor and business progression",
       "requires": [
-        "DN-003"
+        "DN-003",
+        "DN-016"
       ],
       "skills": [
         "dn-community-life",
@@ -139,7 +170,8 @@
       "priority": "P2",
       "title": "Deepen connected engineering systems",
       "requires": [
-        "DN-003"
+        "DN-003",
+        "DN-016"
       ],
       "skills": [
         "dn-datacenter-simulation",
@@ -265,7 +297,8 @@
       "priority": "P2",
       "title": "Add fictional cloud provider partnership and leased capacity contracts",
       "requires": [
-        "DN-003"
+        "DN-003",
+        "DN-016"
       ],
       "skills": [
         "dn-cloud-security",
@@ -359,33 +392,6 @@
         "Read docs/CLOUD_PARTNERS_ADS.md Stage D; optional managed ad service within existing e-commerce contract, no real ads SDK",
         "Track bounded fictional delivery, valid fees and shared capacity; throttle lower-priority ads during overload without bypassing checkout constraints",
         "QA-043: delivery and under-delivery, no duplicate fees, capacity overload/checkout priority and recovery, affected persistence"
-      ],
-      "status": "TODO",
-      "attempts": 0,
-      "checkpoint": null,
-      "blocker": null,
-      "evidence": []
-    },
-    {
-      "id": "DN-016",
-      "priority": "P1",
-      "title": "Audit career pacing and balance one early grinding slice",
-      "requires": [
-        "DN-003",
-        "DN-006"
-      ],
-      "skills": [
-        "dn-game-design-docs",
-        "dn-company-economy",
-        "dn-community-life",
-        "dn-save-compatibility",
-        "dn-game-playtest",
-        "dn-browser-qa"
-      ],
-      "acceptance": [
-        "Read docs/LONG_TERM_PROGRESSION.md; document actual quest, cashflow, job and time units; distinguish active time, sim time and idle",
-        "Use measured short playtest/seeded economy model to implement one bounded early pacing improvement; meaningful progress without artificial waits; preserve 17 career/12 B2B IDs and sandbox",
-        "QA-061 targeted fixture: affordability, sustainable recovery, one reward, progression/speed/pause and save as affected; report measured results and uncertainty, split later work only with evidence"
       ],
       "status": "TODO",
       "attempts": 0,

@@ -37,6 +37,9 @@ Owner requested provider cooperation and ads. Interpreted ads as in-game marketi
 ## Long-term grinding — design target (2026-12-05)
 Owner asked for very long progression. Added LONG_TERM_PROGRESSION.md, DN-016 scoped audit/pilot, QA-061 planned case and GDD/roadmap links. Proposed 400–600 active hours to national / 800–1,200 optional mastery; not measured, no guarantee or wall-clock gate. Base 35699b106d1c95e26aadd7b99ec8294fcf762b9f, develop. Ledger and CSV validated from fetched text. Full checkout absent; no stack/skill guards or gameplay test run, no fake TEST_RUNS rows. No runtime, existing saves, Docker or stack change. DN-001 remains next.
 
+## Balancing-first priority — owner direction 2026-12-05
+Reordered DN-016 to first P1 (requires DN-001/002/003); DN-006/007/012 depend on it so new gameplay modules wait. Added source-based baseline audit and pilot metrics to LONG_TERM_PROGRESSION.md; actual player timings not measured. Base 160d960292335e87cf9c09e8afdef9d4eebe9796; no code, economy constants, Docker, save or engine change. Validated ledger and selector from fetched text; no gameplay/stack/skill tests run because full checkout not present. P0 DN-001 remains next; DN-016 is not DONE.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
