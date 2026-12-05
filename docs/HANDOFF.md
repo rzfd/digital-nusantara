@@ -28,6 +28,9 @@ Added SUBSYSTEM_PLAYBOOK.md for the original 16 skills: concrete state transitio
 ## Hermes worker priority — owner decision
 OpenCode/DeepSeek first, Claude Code/Sonnet 5.5 high second, Codex third. Added HERMES_ORCHESTRATION.md and HERMES_WORKER_POLICY.json and linked AGENTS/LOOP_PROTOCOL. Policy only, not native plugin config; exact DeepSeek and Codex model IDs are unspecified, and host ACP sessions, effort, cancellation and failover remain untested. No gameplay, Docker or runtime changes; no full regression needed.
 
+## E-commerce network operations — planned expansion (2026-12-05)
+Owner suggested managing e-commerce networks. Added ECOMMERCE_NETWORK.md, queued DN-009/010/011 (existing contract id 11, no 13th contract), added planned QA-032/033/034; GDD and roadmap link the planned feature. Base 33ce8a213102b0afecd43a2c73737f7fca75fdf7, develop. No runtime, art, save schema, Docker or stack change. Ledger selection and unique test IDs validated locally from fetched text; full checkout unavailable for stack/skill guards; no gameplay tests run, no results appended. Next task remains DN-001; new work depends on DN-006 then sequential stages. No autonomous runner started.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

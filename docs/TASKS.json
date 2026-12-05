@@ -180,6 +180,85 @@
       "checkpoint": null,
       "blocker": null,
       "evidence": []
+    },
+    {
+      "id": "DN-009",
+      "priority": "P1",
+      "title": "Extend existing e-commerce contract with managed network commissioning",
+      "requires": [
+        "DN-006"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-company-economy",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage A and existing business.js; preserve contract ID 11 and all career/B2B contracts",
+        "Contextual topology reflects real current reachability and health; commissioning uses existing requirements, shared capacity, crew and economy",
+        "QA-032 focused test: valid activation, missing prerequisites and capacity rejection, no extra charge/reward; check affected UI and old save defaults"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-010",
+      "priority": "P2",
+      "title": "Simulate e-commerce flash sale traffic and capacity bottlenecks",
+      "requires": [
+        "DN-009"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-datacenter-simulation",
+        "dn-devops-sre",
+        "dn-company-economy",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage B; deterministic bounded flash sale on existing game clock",
+        "Show demand vs access/upstream/compute, real degraded service and correct recovery; upgrades paid/timed, QoS not extra capacity",
+        "QA-033: normal/peak, overload, wrong mitigation, paid capacity recovery, pause, no duplicate rewards, relevant save compatibility"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-011",
+      "priority": "P2",
+      "title": "Simulate e-commerce warehouse VPN and independent service failover",
+      "requires": [
+        "DN-010"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-cloud-security",
+        "dn-devops-sre",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage C; link fulfilment dependency to existing contract without adding a B2B site",
+        "Independent backup respects capacity/failure domains; warehouse VPN failure affects fulfilment and not unrelated healthy services; correct timed recovery",
+        "QA-034: targeted link, shared-domain, app/DB and warehouse VPN failure/recovery, cost, SLA and save round-trip as affected"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
     }
   ]
 }

@@ -10,6 +10,8 @@ Career starts with Rp5m, home customers and 100 Mbps uplink. 17 existing contrac
 ## Industry contracts
 Retain 12 B2B contracts: warung, coffee shop, QRIS/POS, minimarket, logistics, school, clinic, hotel, bank branch, hospital, bank HQ, payment/e-commerce. Different capacity, access, security, SLA, applications and failure scenarios. FTTH, dedicated and dual uplink; VLAN, VPN, firewall, QoS and independent backup as applicable. Shared network and application resources. No real payment processing; fictional rates and compliance abstraction.
 
+Planned depth for the existing Pasar Digital Indonesia contract: [E-commerce network operations](ECOMMERCE_NETWORK.md), including commissioning, flash sale capacity, warehouse VPN and independent failover. Not shipped; preserve the 12 contract IDs.
+
 ## Engineering gameplay
 Residential survey, ODP capacity, fiber links, configuration, activation; network faults and redundancy. Company inventory and hires. DC host/rack CPU/RAM/storage, UPS/cooling and VM capacity. Deployment, replicas, pipeline, monitoring, logs, alerting, rollback, RCA and MTTR. Cloud DB/load balancer, SOC defensive incidents. National regional DCs and backbone. Keep visual and numerical states coherent.
 
