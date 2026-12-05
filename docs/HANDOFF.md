@@ -34,6 +34,9 @@ Owner suggested managing e-commerce networks. Added ECOMMERCE_NETWORK.md, queued
 ## Cloud provider partnerships and advertising — planned expansion (2026-12-05)
 Owner requested provider cooperation and ads. Interpreted ads as in-game marketing and optional simulated merchant ad serving, not real monetization. Added CLOUD_PARTNERS_ADS.md, DN-012/013/014/015 with dependencies, QA-035/036/042/043, and GDD/roadmap links. Base 4876a73fdec2b54cc994a20d96158b20e7b6eeff, develop. Existing E().cloud and contracts remain unchanged. Ledger selector and CSV unique IDs validated locally from fetched text. Full checkout not available, so stack/skill guards and gameplay tests not run; no fake results appended. No runtime, Docker, engine or save changes. P0 DN-001 remains next. No autonomous runner started.
 
+## Long-term grinding — design target (2026-12-05)
+Owner asked for very long progression. Added LONG_TERM_PROGRESSION.md, DN-016 scoped audit/pilot, QA-061 planned case and GDD/roadmap links. Proposed 400–600 active hours to national / 800–1,200 optional mastery; not measured, no guarantee or wall-clock gate. Base 35699b106d1c95e26aadd7b99ec8294fcf762b9f, develop. Ledger and CSV validated from fetched text. Full checkout absent; no stack/skill guards or gameplay test run, no fake TEST_RUNS rows. No runtime, existing saves, Docker or stack change. DN-001 remains next.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

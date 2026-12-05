@@ -365,6 +365,33 @@
       "checkpoint": null,
       "blocker": null,
       "evidence": []
+    },
+    {
+      "id": "DN-016",
+      "priority": "P1",
+      "title": "Audit career pacing and balance one early grinding slice",
+      "requires": [
+        "DN-003",
+        "DN-006"
+      ],
+      "skills": [
+        "dn-game-design-docs",
+        "dn-company-economy",
+        "dn-community-life",
+        "dn-save-compatibility",
+        "dn-game-playtest",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/LONG_TERM_PROGRESSION.md; document actual quest, cashflow, job and time units; distinguish active time, sim time and idle",
+        "Use measured short playtest/seeded economy model to implement one bounded early pacing improvement; meaningful progress without artificial waits; preserve 17 career/12 B2B IDs and sandbox",
+        "QA-061 targeted fixture: affordability, sustainable recovery, one reward, progression/speed/pause and save as affected; report measured results and uncertainty, split later work only with evidence"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
     }
   ]
 }

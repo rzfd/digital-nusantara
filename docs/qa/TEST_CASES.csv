@@ -30,3 +30,4 @@
 "QA-036","engineering,network,business","P2","Hybrid cloud partner incident","PLANNED / GAP","Add focused seeded test in DN-013","Workload placement, shared bottleneck, independent backup capacity, outage and recovery, fee accounting"
 "QA-042","business,community,network,save","P1","Advertising campaign acquisition","PLANNED / GAP","Add focused seeded test in DN-014","Budget once, eligible leads, coverage/capacity, no free activation, pause, expiry and reload"
 "QA-043","business,engineering,network,save","P2","Simulated merchant ad serving","PLANNED / GAP","Add focused seeded test in DN-015","Valid fee accounting, under-delivery, checkout priority, recovery, no duplicate fee"
+"QA-061","business,community,save","P1","Career grinding and economy pacing slice","PLANNED / GAP","Add focused seeded playtest in DN-016","Measured active time vs simulated time; affordable progress; one reward; cashflow recovery; no forced waits; pause/speed and old save as affected"

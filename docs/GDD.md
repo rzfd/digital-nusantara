@@ -7,6 +7,8 @@ Survey → plan → buy/install → configure → test/activate → monitor → 
 ## Progression
 Career starts with Rp5m, home customers and 100 Mbps uplink. 17 existing contracts across RT/RW, company, data center, DevOps/SRE, cloud, security and national infrastructure. Sandbox starts with Rp30m and a prebuilt network; explicitly warn that it replaces current save. Do not require sandbox to progress career. Global 3D world and deeper city expansion remain future scope.
 
+Long-term pacing target (proposed, not measured): [400–600 active hours to national infrastructure; 800–1,200 hours for optional mastery](LONG_TERM_PROGRESSION.md). Expand meaningful grinding decisions, automation and portfolio goals without artificial real-world waits or resetting saves.
+
 ## Industry contracts
 Retain 12 B2B contracts: warung, coffee shop, QRIS/POS, minimarket, logistics, school, clinic, hotel, bank branch, hospital, bank HQ, payment/e-commerce. Different capacity, access, security, SLA, applications and failure scenarios. FTTH, dedicated and dual uplink; VLAN, VPN, firewall, QoS and independent backup as applicable. Shared network and application resources. No real payment processing; fictional rates and compliance abstraction.
 
