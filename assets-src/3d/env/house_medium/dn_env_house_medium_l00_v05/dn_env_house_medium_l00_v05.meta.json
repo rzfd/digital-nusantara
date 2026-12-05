@@ -1,0 +1,100 @@
+{
+  "name": "dn_env_house_medium_l00_v05",
+  "category": "ENV",
+  "slug": "house_medium",
+  "level": "l00",
+  "variant": "v05",
+  "files": {
+    "blend": "dn_env_house_medium_l00_v05.blend",
+    "glb": "dn_env_house_medium_l00_v05.glb",
+    "preview": "dn_env_house_medium_l00_v05_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -6.09,
+      -5.976,
+      0.0
+    ],
+    "max": [
+      6.09,
+      5.976,
+      6.804
+    ],
+    "size": [
+      12.18,
+      11.952,
+      6.804
+    ]
+  },
+  "triangles": {
+    "visual": 1030,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_house_medium_l00_v05_visual",
+    "dn_env_house_medium_l00_v05_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_ead7bf",
+    "M_wall_dado",
+    "M_window_frame",
+    "M_door_wood",
+    "M_glass",
+    "M_roster_dark",
+    "M_roof_terracotta",
+    "M_ridge_terracotta",
+    "M_fascia",
+    "M_porch_tile",
+    "M_post_white",
+    "M_brick_pillar",
+    "M_fence_white"
+  ],
+  "material_count": 14,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_ead7bf_col": "512x512",
+    "T_wall_ead7bf_rough": "512x512",
+    "T_wall_ead7bf_nrm": "512x512",
+    "T_door_wood_col": "512x512",
+    "T_door_wood_rough": "512x512",
+    "T_door_wood_nrm": "512x512",
+    "T_roof_terracotta_col": "1024x1024",
+    "T_roof_terracotta_rough": "1024x1024",
+    "T_roof_terracotta_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_env_house_medium_l00_v05_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -3.0,
+      -7.7,
+      0.0
+    ],
+    "fiber": [
+      4.45,
+      -3.88,
+      3.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-002",
+  "description": "Rumah menengah krem-peach, teras + pagar",
+  "footprint_m": [
+    9.4,
+    7.6
+  ],
+  "wall_height_m": 3.0,
+  "roof": "terakota",
+  "porch": true,
+  "fence": true
+}

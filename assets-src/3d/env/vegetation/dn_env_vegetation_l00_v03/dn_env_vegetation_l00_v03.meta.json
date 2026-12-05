@@ -1,0 +1,57 @@
+{
+  "name": "dn_env_vegetation_l00_v03",
+  "category": "ENV",
+  "slug": "vegetation",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_vegetation_l00_v03.blend",
+    "glb": "dn_env_vegetation_l00_v03.glb",
+    "preview": "dn_env_vegetation_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.553,
+      -0.481,
+      0.0
+    ],
+    "max": [
+      0.553,
+      0.481,
+      0.55
+    ],
+    "size": [
+      1.106,
+      0.962,
+      0.55
+    ]
+  },
+  "triangles": {
+    "visual": 70,
+    "collider": 0
+  },
+  "submeshes": [
+    "dn_env_vegetation_l00_v03_visual"
+  ],
+  "materials": [
+    "M_grass_blade",
+    "M_grass_blade_dry",
+    "M_grass_blade_dark"
+  ],
+  "material_count": 3,
+  "textures": {},
+  "collider": "tidak ada",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-013",
+  "description": "Rumpun rumput liar",
+  "note": "rumput dekoratif tanpa collider"
+}

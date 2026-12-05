@@ -1,0 +1,75 @@
+{
+  "name": "dn_env_warung_l00_v02",
+  "category": "ENV",
+  "slug": "warung",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_env_warung_l00_v02.blend",
+    "glb": "dn_env_warung_l00_v02.glb",
+    "preview": "dn_env_warung_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.7,
+      -1.3,
+      0.0
+    ],
+    "max": [
+      1.7,
+      1.3,
+      2.3
+    ],
+    "size": [
+      3.4,
+      2.6,
+      2.3
+    ]
+  },
+  "triangles": {
+    "visual": 246,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_warung_l00_v02_visual",
+    "dn_env_warung_l00_v02_collider"
+  ],
+  "materials": [
+    "M_fas_wood",
+    "M_goods_4",
+    "M_goods_3",
+    "M_goods_0",
+    "M_goods_1",
+    "M_goods_5",
+    "M_bamboo",
+    "M_tarp_blue",
+    "M_plastic_red",
+    "M_cable_black",
+    "M_dish_white"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_fas_wood_col": "512x512",
+    "T_fas_wood_rough": "512x512",
+    "T_fas_wood_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_warung_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "front": [
+      0.0,
+      -1.4,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-004",
+  "description": "Lapak warung sederhana: meja kayu di bawah terpal bertiang bambu"
+}

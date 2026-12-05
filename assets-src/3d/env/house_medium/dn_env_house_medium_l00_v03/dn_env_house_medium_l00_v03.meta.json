@@ -1,0 +1,98 @@
+{
+  "name": "dn_env_house_medium_l00_v03",
+  "category": "ENV",
+  "slug": "house_medium",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_house_medium_l00_v03.blend",
+    "glb": "dn_env_house_medium_l00_v03.glb",
+    "preview": "dn_env_house_medium_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.59,
+      -6.176,
+      0.0
+    ],
+    "max": [
+      5.59,
+      6.176,
+      6.948
+    ],
+    "size": [
+      11.18,
+      12.352,
+      6.948
+    ]
+  },
+  "triangles": {
+    "visual": 1000,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_house_medium_l00_v03_visual",
+    "dn_env_house_medium_l00_v03_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_cream",
+    "M_wall_dado",
+    "M_window_frame",
+    "M_door_wood",
+    "M_glass",
+    "M_roster_dark",
+    "M_roof_terracotta",
+    "M_ridge_terracotta",
+    "M_fascia",
+    "M_brick_pillar",
+    "M_fence_white"
+  ],
+  "material_count": 12,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_cream_col": "512x512",
+    "T_wall_cream_rough": "512x512",
+    "T_wall_cream_nrm": "512x512",
+    "T_door_wood_col": "512x512",
+    "T_door_wood_rough": "512x512",
+    "T_door_wood_nrm": "512x512",
+    "T_roof_terracotta_col": "1024x1024",
+    "T_roof_terracotta_rough": "1024x1024",
+    "T_roof_terracotta_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_env_house_medium_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -2.5,
+      -7.9,
+      0.0
+    ],
+    "fiber": [
+      3.95,
+      -4.08,
+      3.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-002",
+  "description": "Rumah menengah 8.4x8 m, pagar besi",
+  "footprint_m": [
+    8.4,
+    8.0
+  ],
+  "wall_height_m": 3.0,
+  "roof": "terakota",
+  "porch": false,
+  "fence": true
+}

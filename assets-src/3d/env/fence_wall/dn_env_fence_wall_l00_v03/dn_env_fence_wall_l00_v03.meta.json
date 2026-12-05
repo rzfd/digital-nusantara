@@ -1,0 +1,69 @@
+{
+  "name": "dn_env_fence_wall_l00_v03",
+  "category": "ENV",
+  "slug": "fence_wall",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_fence_wall_l00_v03.blend",
+    "glb": "dn_env_fence_wall_l00_v03.glb",
+    "preview": "dn_env_fence_wall_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.0,
+      -0.052,
+      0.0
+    ],
+    "max": [
+      1.0,
+      0.052,
+      1.11
+    ],
+    "size": [
+      2.0,
+      0.104,
+      1.11
+    ]
+  },
+  "triangles": {
+    "visual": 592,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_fence_wall_l00_v03_visual",
+    "dn_env_fence_wall_l00_v03_collider"
+  ],
+  "materials": [
+    "M_bamboo",
+    "M_bamboo_node"
+  ],
+  "material_count": 2,
+  "textures": {},
+  "collider": "box sederhana 'dn_env_fence_wall_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "end_e": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "end_w": [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-014",
+  "description": "Pagar bambu (segmen 2 m)",
+  "segment_length_m": 2.0,
+  "snap": "sambung ujung ke ujung (end_w -> end_e)"
+}

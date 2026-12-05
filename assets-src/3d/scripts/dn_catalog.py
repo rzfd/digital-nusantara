@@ -2,6 +2,7 @@
 
     python assets-src/3d/scripts/dn_catalog.py            # tampilkan rencana perubahan
     python assets-src/3d/scripts/dn_catalog.py --write    # tulis ke CSV
+    python assets-src/3d/scripts/dn_catalog.py --write --only ENV,NET   # batasi kategori
 
 Aturan: hanya baris dengan .glb + .blend + .meta.json lengkap yang diubah PLANNED -> DELIVERED,
 asset_path = folder famili (assets-src/3d/<kategori>/<slug>/). Tidak pernah menulis PASS/APPROVED.
@@ -28,6 +29,7 @@ def scan():
 
 def main():
     write = "--write" in sys.argv
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     found = scan()
     by_id = {}
     for name, a in found.items():
@@ -40,7 +42,13 @@ def main():
     for r in body:
         aid = r[ix["asset_id"]]
         items = by_id.get(aid)
+        if only and r[ix["category"]] not in only:
+            continue
         if not items or not all(a["complete"] for _, a in items):
+            continue
+        n_l00 = len([1 for n, _ in items if "_l00_" in n])
+        if n_l00 and n_l00 < int(r[ix["base_variant_target"]] or 1):
+            print("%-9s dilewati: %d dari %s varian" % (aid, n_l00, r[ix["base_variant_target"]]))
             continue
         fam = os.path.dirname(items[0][1]["dir"]) + "/"
         if r[ix["status"]] != "DELIVERED" or r[ix["asset_path"]] != fam:
@@ -55,11 +63,14 @@ def main():
         w.writerow(head)
         w.writerows(body)
         open(CAT, "wb").write(out.getvalue().encode("utf-8"))
+        delivered = {r[ix["asset_id"]] for r in body if r[ix["status"]] == "DELIVERED"}
         idx = io.StringIO()
         w = csv.writer(idx, lineterminator="\n")
         w.writerow(["name", "asset_id", "category", "slug", "level", "variant", "tris_visual", "size_x_m", "size_y_m", "size_z_m", "materials", "path"])
         for name in sorted(found):
             m = found[name]["meta"]
+            if m.get("asset_id") not in delivered:          # hanya aset yang barisnya DELIVERED
+                continue
             sz = m["bounds_m"]["size"]
             w.writerow([name, m.get("asset_id"), m["category"], m["slug"], m["level"], m["variant"], m["triangles"]["visual"],
                         sz[0], sz[1], sz[2], m["material_count"], found[name]["dir"] + "/"])

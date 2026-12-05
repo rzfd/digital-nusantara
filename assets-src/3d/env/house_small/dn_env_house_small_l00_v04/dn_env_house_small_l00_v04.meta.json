@@ -1,0 +1,98 @@
+{
+  "name": "dn_env_house_small_l00_v04",
+  "category": "ENV",
+  "slug": "house_small",
+  "level": "l00",
+  "variant": "v04",
+  "files": {
+    "blend": "dn_env_house_small_l00_v04.blend",
+    "glb": "dn_env_house_small_l00_v04.glb",
+    "preview": "dn_env_house_small_l00_v04_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.19,
+      -4.976,
+      0.0
+    ],
+    "max": [
+      5.19,
+      4.976,
+      6.084
+    ],
+    "size": [
+      10.38,
+      9.952,
+      6.084
+    ]
+  },
+  "triangles": {
+    "visual": 908,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_house_small_l00_v04_visual",
+    "dn_env_house_small_l00_v04_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_bone",
+    "M_wall_dado",
+    "M_window_frame",
+    "M_door_wood",
+    "M_glass",
+    "M_roster_dark",
+    "M_roof_terracotta",
+    "M_ridge_terracotta",
+    "M_fascia",
+    "M_brick_pillar",
+    "M_fence_white"
+  ],
+  "material_count": 12,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_bone_col": "512x512",
+    "T_wall_bone_rough": "512x512",
+    "T_wall_bone_nrm": "512x512",
+    "T_door_wood_col": "512x512",
+    "T_door_wood_rough": "512x512",
+    "T_door_wood_nrm": "512x512",
+    "T_roof_terracotta_col": "1024x1024",
+    "T_roof_terracotta_rough": "1024x1024",
+    "T_roof_terracotta_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_env_house_small_l00_v04_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -2.1,
+      -6.7,
+      0.0
+    ],
+    "fiber": [
+      3.55,
+      -2.88,
+      3.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-001",
+  "description": "Rumah sederhana dengan pagar besi putih & pilar bata",
+  "footprint_m": [
+    7.6,
+    5.6
+  ],
+  "wall_height_m": 3.0,
+  "roof": "terakota",
+  "porch": false,
+  "fence": true
+}

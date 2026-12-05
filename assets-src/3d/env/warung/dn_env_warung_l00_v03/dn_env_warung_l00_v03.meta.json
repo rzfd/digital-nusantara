@@ -1,0 +1,77 @@
+{
+  "name": "dn_env_warung_l00_v03",
+  "category": "ENV",
+  "slug": "warung",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_warung_l00_v03.blend",
+    "glb": "dn_env_warung_l00_v03.glb",
+    "preview": "dn_env_warung_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.9,
+      -2.05,
+      0.0
+    ],
+    "max": [
+      1.9,
+      2.05,
+      2.9
+    ],
+    "size": [
+      3.8,
+      4.1,
+      2.9
+    ]
+  },
+  "triangles": {
+    "visual": 606,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_warung_l00_v03_visual",
+    "dn_env_warung_l00_v03_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_warung_wood_lt",
+    "M_glass",
+    "M_goods_2",
+    "M_goods_4",
+    "M_goods_3",
+    "M_goods_5",
+    "M_goods_1",
+    "M_goods_0",
+    "M_zinc_roof",
+    "M_awning_blue",
+    "M_metal_gray"
+  ],
+  "material_count": 12,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_warung_wood_lt": "512x512",
+    "T_zinc": "256x256",
+    "T_awning_blue": "256x256"
+  },
+  "collider": "box sederhana 'dn_env_warung_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "front": [
+      0.0,
+      -2.9,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-004",
+  "description": "Warung kelontong varian terpal biru-putih, papan kayu terang"
+}
