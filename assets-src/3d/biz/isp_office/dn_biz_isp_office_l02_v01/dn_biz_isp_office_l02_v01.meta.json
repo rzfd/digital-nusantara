@@ -1,0 +1,90 @@
+{
+  "name": "dn_biz_isp_office_l02_v01",
+  "category": "BIZ",
+  "slug": "isp_office",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_isp_office_l02_v01.blend",
+    "glb": "dn_biz_isp_office_l02_v01.glb",
+    "preview": "dn_biz_isp_office_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -3.125,
+      -4.2,
+      0.0
+    ],
+    "max": [
+      3.125,
+      4.2,
+      7.7
+    ],
+    "size": [
+      6.25,
+      8.4,
+      7.7
+    ]
+  },
+  "triangles": {
+    "visual": 1018,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_isp_office_l02_v01_visual",
+    "dn_biz_isp_office_l02_v01_collider"
+  ],
+  "materials": [
+    "M_fas_concrete",
+    "M_musholla_wall",
+    "M_flat_roof",
+    "M_alu_frame",
+    "M_dark_plastic",
+    "M_zinc_plain",
+    "M_fas_wood",
+    "M_dish_white",
+    "M_glass",
+    "M_cloth_flag_white",
+    "M_cloth_flag_red",
+    "M_sign_text_dark",
+    "M_galvanized",
+    "M_metal_gray",
+    "M_sign_navy",
+    "M_sign_text",
+    "M_plastic_red"
+  ],
+  "material_count": 17,
+  "textures": {
+    "T_fas_concrete_col": "512x512",
+    "T_fas_concrete_rough": "512x512",
+    "T_fas_concrete_nrm": "512x512",
+    "T_musholla_wall_col": "512x512",
+    "T_musholla_wall_rough": "512x512",
+    "T_musholla_wall_nrm": "512x512",
+    "T_zinc_plain": "256x256",
+    "T_fas_wood_col": "512x512",
+    "T_fas_wood_rough": "512x512",
+    "T_fas_wood_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_isp_office_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -5.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-001",
+  "description": "Kantor ISP L2 — ruko: etalase, folding gate, papan NUSANTARA NET, toren, antena",
+  "upgrade_family": "OFFICE",
+  "tier": "L2 Ruko"
+}

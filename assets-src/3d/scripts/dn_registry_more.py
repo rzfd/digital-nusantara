@@ -29,7 +29,7 @@ def register(reg, mod, _lvl, _prop, _fas):
     # ---------------- BIZ (batch 3): famili OFFICE L1..L5
     biz = lambda fn: (lambda coll: getattr(mod("dn_kits_biz"), fn)(coll))
     reg("dn_biz_isp_office_l01_v01", "BIZ-001", biz("isp_rumahan"), "Kantor ISP L1 — ISP rumahan: rumah dengan papan nama, tiang antena sektor, parabola")
-    reg("dn_biz_isp_office_l02_v01", "BIZ-001", _lvl("office_lv1", sockets={"door": (-1.0, -6.5, 0)}),
+    reg("dn_biz_isp_office_l02_v01", "BIZ-001", _lvl("office_lv1", sockets={"door": (0.0, -5.0, 0)}),
         "Kantor ISP L2 — ruko: etalase, folding gate, papan NUSANTARA NET, toren, antena", upgrade_family="OFFICE", tier="L2 Ruko")
     reg("dn_biz_isp_office_l03_v01", "BIZ-001", _prop("office", (0, 0, 0), sockets={"door": (-2.4, -6.5, 0)}),
         "Kantor ISP L3 — kantor kecil Nusantara Net (bangunan putih, parabola di atap) seperti di peta", upgrade_family="OFFICE", tier="L3 Kantor kecil")
@@ -53,8 +53,12 @@ def register(reg, mod, _lvl, _prop, _fas):
     def npc(look, clips=None):
         def fn(coll):
             custom, clipmeta = mod("dn_kits_npc").character(coll, look, clips)
-            return dict(custom=custom, anim="NLA_TRACKS", meta={"rig": "dn_rig_human (11 tulang, dipakai bersama)", "clips": clipmeta,
-                                                                  "height_m": 1.70})
+            res = dict(custom=custom, anim="NLA_TRACKS", meta={"rig": "dn_rig_human (11 tulang, dipakai bersama)", "clips": clipmeta,
+                                                                 "height_m": 1.70})
+            if clips and len(clips) == 1:            # aset ANIM: preview = 4 frame klip
+                res["preview"] = mod("dn_preview").anim_grid(clips[0])
+                res["meta"]["preview"] = "grid 2x2 = 4 frame merata dari klip (kiri-atas -> kanan-bawah)"
+            return res
         return fn
     reg("dn_npc_technician_l01_v01", "NPC-001", npc("technician"), "Teknisi ISP (STAFF L1 junior): seragam biru tua, rompi oranye reflektif, helm putih, tas perkakas",
         upgrade_family="STAFF", tier="L1 Junior")

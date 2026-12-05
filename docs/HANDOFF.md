@@ -59,6 +59,10 @@ Owner requested Blender 3D asset list, visible level upgrades and Git handoff. A
 - Catalog NET-001/002/003/005/006/007/008/009/010/011/017/018 PLANNED -> DELIVERED. 22/22 headless builds OK (8-14 s each). Tris 38-568; rack devices use 19-inch width (0.483 m with ears), 1U = 44.5 mm.
 - Known issues: rack devices are props (not interior kits); fiber_cable is a fixed 10 m span (game may scale X or draw procedural cable between sockets); not engine-validated.
 
+## Blender P0 assets — batch 3 (BIZ) — 2026-12-05
+- BIZ-001 isp_office, OFFICE family L1-L5: L1 ISP rumahan (house + yard sign + antenna mast, new), L2 ruko, L3 kantor kecil Nusantara Net (the office on the approved map), L4 3-storey regional IT building, L5 National HQ (2-storey podium + 9-storey tower, helipad, antenna mast, new). 5/5 headless builds OK; tris 1018-2842 (within 500-8000 large-building target).
+- Catalog BIZ-001 PLANNED -> DELIVERED. Door/fiber/parking sockets are approximate placement anchors; footprint grows per level (L4 22x20 m, L5 38x39 m incl. plaza) — gameplay placement/clearance not validated.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

@@ -33,7 +33,7 @@
 "NET-016","NET","repeater","Network repeater","1","P1","","model_or_modular_kit","PLANNED",""
 "NET-017","NET","cable_spool","Gulungan kabel","1","P0","","model_or_modular_kit","DELIVERED","assets-src/3d/net/cable_spool/"
 "NET-018","NET","toolbox","Toolbox teknisi","1","P0","","model_or_modular_kit","DELIVERED","assets-src/3d/net/toolbox/"
-"BIZ-001","BIZ","isp_office","Kantor ISP / HQ","1","P0","OFFICE","model_or_modular_kit","PLANNED",""
+"BIZ-001","BIZ","isp_office","Kantor ISP / HQ","1","P0","OFFICE","model_or_modular_kit","DELIVERED","assets-src/3d/biz/isp_office/"
 "BIZ-002","BIZ","coffee_shop","Kedai kopi","1","P1","","model_or_modular_kit","PLANNED",""
 "BIZ-003","BIZ","minimarket","Minimarket","1","P1","","model_or_modular_kit","PLANNED",""
 "BIZ-004","BIZ","school","Sekolah","1","P1","","model_or_modular_kit","PLANNED",""

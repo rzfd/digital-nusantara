@@ -1,0 +1,86 @@
+{
+  "name": "dn_biz_isp_office_l04_v01",
+  "category": "BIZ",
+  "slug": "isp_office",
+  "level": "l04",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_isp_office_l04_v01.blend",
+    "glb": "dn_biz_isp_office_l04_v01.glb",
+    "preview": "dn_biz_isp_office_l04_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -11.0,
+      -10.0,
+      0.0
+    ],
+    "max": [
+      11.0,
+      10.0,
+      18.253
+    ],
+    "size": [
+      22.0,
+      20.0,
+      18.253
+    ]
+  },
+  "triangles": {
+    "visual": 1662,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_isp_office_l04_v01_visual",
+    "dn_biz_isp_office_l04_v01_collider"
+  ],
+  "materials": [
+    "M_fas_concrete",
+    "M_plinth",
+    "M_office_white",
+    "M_flat_roof",
+    "M_alu_frame",
+    "M_glass_curtain",
+    "M_steel",
+    "M_sign_navy",
+    "M_sign_text",
+    "M_galvanized",
+    "M_dish_white",
+    "M_metal_gray",
+    "M_genset_green",
+    "M_paint_white",
+    "M_cloth_flag_red",
+    "M_cloth_flag_white"
+  ],
+  "material_count": 16,
+  "textures": {
+    "T_fas_concrete_col": "512x512",
+    "T_fas_concrete_rough": "512x512",
+    "T_fas_concrete_nrm": "512x512",
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_office_white": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_isp_office_l04_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -4.5,
+      -8.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-001",
+  "description": "Kantor ISP L4 — gedung IT regional 3 lantai: pita kaca, lobi, menara atap, genset, parkir, bendera",
+  "upgrade_family": "OFFICE",
+  "tier": "L4 Gedung IT regional"
+}

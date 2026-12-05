@@ -1,4 +1,9 @@
 name,asset_id,category,slug,level,variant,tris_visual,size_x_m,size_y_m,size_z_m,materials,path
+dn_biz_isp_office_l01_v01,BIZ-001,BIZ,isp_office,l01,v01,1786,9.524,8.902,7.55,17,assets-src/3d/biz/isp_office/dn_biz_isp_office_l01_v01/
+dn_biz_isp_office_l02_v01,BIZ-001,BIZ,isp_office,l02,v01,1018,6.25,8.4,7.7,17,assets-src/3d/biz/isp_office/dn_biz_isp_office_l02_v01/
+dn_biz_isp_office_l03_v01,BIZ-001,BIZ,isp_office,l03,v01,1348,10.7,9.92,7.7,11,assets-src/3d/biz/isp_office/dn_biz_isp_office_l03_v01/
+dn_biz_isp_office_l04_v01,BIZ-001,BIZ,isp_office,l04,v01,1662,22.0,20.0,18.253,16,assets-src/3d/biz/isp_office/dn_biz_isp_office_l04_v01/
+dn_biz_isp_office_l05_v01,BIZ-001,BIZ,isp_office,l05,v01,2842,38.0,39.0,56.13,15,assets-src/3d/biz/isp_office/dn_biz_isp_office_l05_v01/
 dn_env_fence_wall_l00_v01,ENV-014,ENV,fence_wall,l00,v01,192,2.06,0.36,1.42,4,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v01/
 dn_env_fence_wall_l00_v02,ENV-014,ENV,fence_wall,l00,v02,64,2.08,0.38,2.12,2,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v02/
 dn_env_fence_wall_l00_v03,ENV-014,ENV,fence_wall,l00,v03,592,2.0,0.104,1.11,2,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v03/

@@ -1,0 +1,75 @@
+{
+  "name": "dn_biz_isp_office_l03_v01",
+  "category": "BIZ",
+  "slug": "isp_office",
+  "level": "l03",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_isp_office_l03_v01.blend",
+    "glb": "dn_biz_isp_office_l03_v01.glb",
+    "preview": "dn_biz_isp_office_l03_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.35,
+      -4.96,
+      0.0
+    ],
+    "max": [
+      5.35,
+      4.96,
+      7.7
+    ],
+    "size": [
+      10.7,
+      9.92,
+      7.7
+    ]
+  },
+  "triangles": {
+    "visual": 1348,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_isp_office_l03_v01_visual",
+    "dn_biz_isp_office_l03_v01_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_office_white",
+    "M_flat_roof",
+    "M_alu_frame",
+    "M_glass",
+    "M_sign_navy",
+    "M_sign_text",
+    "M_metal_gray",
+    "M_dish_white",
+    "M_dark_plastic",
+    "M_fence_white"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_office_white": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_isp_office_l03_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -2.4,
+      -6.5,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-001",
+  "description": "Kantor ISP L3 — kantor kecil Nusantara Net (bangunan putih, parabola di atap) seperti di peta",
+  "upgrade_family": "OFFICE",
+  "tier": "L3 Kantor kecil"
+}

@@ -14,8 +14,14 @@ def isp_rumahan(coll):
     w, d = 7.6, 6.0
 
     def extra(mb, w_, d_, zt, door_u):
-        F = BR.facade_M("front", w_, d_)
-        BL.sign_board(mb, M, F, door_u + 1.0, door_u + 4.6, zt - 0.95, zt - 0.35, "NUSANTARA NET", 0.32)
+        # papan nama berkaki dua di halaman depan (papan di dinding tertutup teritis 0.9 m dari sudut kamera isometrik)
+        sx, sy = door_u + 3.3, -d_ / 2 - 1.9
+        for px in (sx - 1.05, sx + 1.05):
+            mb.box(px - 0.04, sy - 0.04, 0, px + 0.04, sy + 0.04, 1.95, M["galv"])
+        Fs = BL.T(sx, sy + 0.06, 0)
+        BL.sign_board(mb, M, Fs, -1.25, 1.25, 1.3, 1.95, "NUSANTARA NET", 0.24, y=-0.06)
+        mb.box(-1.25 + sx, sy + 0.0, 1.12, 1.25 + sx, sy + 0.06, 1.3, M["mart_o"], sides="-y+x-x+y")
+        BL.txt(mb, "PASANG WIFI", 0.12, M["sign_text"], Fs, 0, 1.21, y=-0.07)
         # tiang antena galvanis di sisi kanan-belakang rumah (menempel dinding samping)
         bx, by = w_ / 2 + 0.25, d_ / 2 - 1.0
         BL.limb(mb, (bx, by, 0), (bx, by, zt + 4.2), 0.05, 0.04, M["galv"], seg=6, smooth=False)
@@ -33,10 +39,6 @@ def isp_rumahan(coll):
         nrm = Vector((-1, -1, 1.1)).normalized()
         Md = BL.T(*dc) @ nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
         mb.cyl(0.06, 0.0, 0.16, M["dish"], seg=14, M=Md, r_top=0.42, top=False, bottom=True, smooth=True)
-        # motor teknisi parkir & papan "PASANG WIFI" berdiri
-        mb.box(door_u + 2.6, -d_ / 2 - 1.6, 0, door_u + 2.65, -d_ / 2 - 1.55, 1.1, M["galv"])
-        mb.box(door_u + 2.1, -d_ / 2 - 1.62, 1.1, door_u + 3.15, -d_ / 2 - 1.55, 1.6, M["sign"], sides="-y+y+x-x")
-        BL.txt(mb, "WIFI", 0.22, M["sign_text"], BL.I4, door_u + 2.62, 1.35, y=-d_ / 2 - 1.63)
 
     vis, col = BR.build_house("isp_l1", coll, {k[2:]: v for k, v in M.items() if k.startswith("r_")}, w=w, d=d, roof="t", wall="wall", extra=extra)
     return dict(visual=vis, collider=col,

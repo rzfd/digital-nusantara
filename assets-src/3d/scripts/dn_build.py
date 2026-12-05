@@ -187,7 +187,7 @@ def run(name):
     meta = {"asset_id": spec["id"], "description": spec["desc"]}
     meta.update(spec["meta"])
     meta.update(res.get("meta", {}))
-    out, m, sizes = X.export(root, meta, preview_fn=P.preview, export_anim=res.get("anim", False))
+    out, m, sizes = X.export(root, meta, preview_fn=res.get("preview") or P.preview, export_anim=res.get("anim", False))
     print("DN_RESULT", name, m["triangles"], m["bounds_m"]["size"], {k: v for k, v in sizes.items()})
     return out, m
 
