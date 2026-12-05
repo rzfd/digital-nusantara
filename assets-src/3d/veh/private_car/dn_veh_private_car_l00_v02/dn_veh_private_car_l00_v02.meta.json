@@ -1,0 +1,87 @@
+{
+  "name": "dn_veh_private_car_l00_v02",
+  "category": "VEH",
+  "slug": "private_car",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_veh_private_car_l00_v02.blend",
+    "glb": "dn_veh_private_car_l00_v02.glb",
+    "preview": "dn_veh_private_car_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.03,
+      -2.365,
+      0.0
+    ],
+    "max": [
+      1.03,
+      2.365,
+      1.833
+    ],
+    "size": [
+      2.06,
+      4.73,
+      1.833
+    ]
+  },
+  "triangles": {
+    "visual": 1352,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_private_car_l00_v02_visual",
+    "dn_veh_private_car_l00_v02_collider",
+    "dn_veh_private_car_l00_v02_visual_wheel_front_l",
+    "dn_veh_private_car_l00_v02_visual_wheel_front_r",
+    "dn_veh_private_car_l00_v02_visual_wheel_rear_l",
+    "dn_veh_private_car_l00_v02_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_car_trim",
+    "M_car_body_white",
+    "M_car_glass",
+    "M_headlight",
+    "M_taillight",
+    "M_car_stripe",
+    "M_rim",
+    "M_plate",
+    "M_wheel_arch",
+    "M_tire"
+  ],
+  "material_count": 10,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_private_car_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -1.0,
+      -0.3,
+      0.0
+    ],
+    "steer_l": [
+      0.827,
+      -1.41,
+      0.433
+    ],
+    "steer_r": [
+      -0.828,
+      -1.41,
+      0.433
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-003",
+  "description": "Mobil pribadi MPV abu-abu metalik",
+  "wheels": "4 roda terpisah, pivot di poros; socket steer_l/steer_r = poros kemudi depan",
+  "body_color": "#7f878d",
+  "drive": "setir kanan, lalu lintas kiri"
+}

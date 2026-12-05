@@ -1,0 +1,92 @@
+{
+  "name": "dn_veh_tech_motor_l01_v01",
+  "category": "VEH",
+  "slug": "tech_motor",
+  "level": "l01",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_tech_motor_l01_v01.blend",
+    "glb": "dn_veh_tech_motor_l01_v01.glb",
+    "preview": "dn_veh_tech_motor_l01_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.39,
+      -0.94,
+      0.0
+    ],
+    "max": [
+      0.39,
+      0.98,
+      1.225
+    ],
+    "size": [
+      0.78,
+      1.92,
+      1.225
+    ]
+  },
+  "triangles": {
+    "visual": 482,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_tech_motor_l01_v01_visual",
+    "dn_veh_tech_motor_l01_v01_collider",
+    "dn_veh_tech_motor_l01_v01_visual_wheel_front",
+    "dn_veh_tech_motor_l01_v01_visual_wheel_rear"
+  ],
+  "materials": [
+    "M_motor_2a3f66",
+    "M_motor_seat",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_tire",
+    "M_rim",
+    "M_besi_hitam",
+    "M_toolbox_red",
+    "M_cable_black",
+    "M_dark_plastic"
+  ],
+  "material_count": 11,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_tech_motor_l01_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "rider_hands": [
+      0.0,
+      -0.55,
+      1.02
+    ],
+    "rider_root": [
+      0.0,
+      0.18,
+      0.0
+    ],
+    "seat": [
+      0.0,
+      0.5,
+      0.85
+    ],
+    "steer": [
+      -0.0,
+      -0.67,
+      0.263
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-001",
+  "description": "Motor teknisi FLEET L1: motor matic biru tua, rak belakang, toolbox + gulungan kabel",
+  "upgrade_family": "FLEET",
+  "tier": "L1 Motor teknisi",
+  "wheels": "roda terpisah, pivot di poros; socket steer = poros kemudi depan",
+  "seat_height_m": 0.85
+}

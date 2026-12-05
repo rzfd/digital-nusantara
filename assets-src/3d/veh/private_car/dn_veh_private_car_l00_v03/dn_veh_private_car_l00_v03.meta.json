@@ -1,0 +1,86 @@
+{
+  "name": "dn_veh_private_car_l00_v03",
+  "category": "VEH",
+  "slug": "private_car",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_veh_private_car_l00_v03.blend",
+    "glb": "dn_veh_private_car_l00_v03.glb",
+    "preview": "dn_veh_private_car_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.01,
+      -2.34,
+      0.0
+    ],
+    "max": [
+      1.01,
+      2.34,
+      1.652
+    ],
+    "size": [
+      2.02,
+      4.68,
+      1.652
+    ]
+  },
+  "triangles": {
+    "visual": 1156,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_private_car_l00_v03_visual",
+    "dn_veh_private_car_l00_v03_collider",
+    "dn_veh_private_car_l00_v03_visual_wheel_front_l",
+    "dn_veh_private_car_l00_v03_visual_wheel_front_r",
+    "dn_veh_private_car_l00_v03_visual_wheel_rear_l",
+    "dn_veh_private_car_l00_v03_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_car_body_white",
+    "M_car_glass",
+    "M_car_stripe",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_plate",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 9,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_private_car_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -1.0,
+      -0.3,
+      0.0
+    ],
+    "steer_l": [
+      0.79,
+      -1.42,
+      0.322
+    ],
+    "steer_r": [
+      -0.79,
+      -1.42,
+      0.322
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-003",
+  "description": "Mobil sedan lama merah marun",
+  "wheels": "4 roda terpisah, pivot di poros; socket steer_l/steer_r = poros kemudi depan",
+  "body_color": "#7a2a26",
+  "drive": "setir kanan, lalu lintas kiri"
+}

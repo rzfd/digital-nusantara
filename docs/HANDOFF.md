@@ -63,6 +63,11 @@ Owner requested Blender 3D asset list, visible level upgrades and Git handoff. A
 - BIZ-001 isp_office, OFFICE family L1-L5: L1 ISP rumahan (house + yard sign + antenna mast, new), L2 ruko, L3 kantor kecil Nusantara Net (the office on the approved map), L4 3-storey regional IT building, L5 National HQ (2-storey podium + 9-storey tower, helipad, antenna mast, new). 5/5 headless builds OK; tris 1018-2842 (within 500-8000 large-building target).
 - Catalog BIZ-001 PLANNED -> DELIVERED. Door/fiber/parking sockets are approximate placement anchors; footprint grows per level (L4 22x20 m, L5 38x39 m incl. plaza) — gameplay placement/clearance not validated.
 
+## Blender P0 assets — batch 4 (VEH) — 2026-12-05
+- 7 assets: tech_motor FLEET L1 (rear rack + toolbox + cable coil) and L2 (large logo box), resident_motor, private_car v01 white / v02 metallic grey / v03 older maroon sedan, isp_van FLEET L4. FLEET L3 pickup and L5 truck are not P0 rows and were not built.
+- Vehicles rotated to face -Y (glTF +Z) like every other asset. Wheels split into `<name>_visual_wheel_*` with pivot on the axle; `socket_steer*` on front axles; motors also have `socket_seat`, `socket_rider_root` (character root for ride_motor clip) and `socket_rider_hands`. Right-hand drive: `socket_door_driver` on -X side.
+- Catalog VEH-001/002/003/004 PLANNED -> DELIVERED. 7/7 builds OK; tris 362-1776. Not engine-validated (wheel spin axis = local X in Blender).
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

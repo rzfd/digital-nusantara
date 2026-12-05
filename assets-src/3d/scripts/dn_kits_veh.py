@@ -83,13 +83,14 @@ def motor(coll, body_hex, kit=None):
             mb.box(-1.12, -0.28, 0.91, -0.42, 0.28, 1.5, LM["white_p"], bottom=True)
             mb.box(-1.13, -0.29, 1.47, -0.41, 0.29, 1.52, LM["sign"], bottom=True)
             for sy in (-1, 1):
-                Tm = Matrix.Translation((-0.77, sy * 0.285, 1.17)) @ Matrix.Rotation(sy * math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi if sy > 0 else 0, 4, "Z")
+                Tm = Matrix.Translation((-0.77, sy * 0.285, 1.17)) @ Matrix.Rotation(-sy * math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi if sy > 0 else 0, 4, "Z")
                 mb.box(-0.32, -0.1, 0, 0.32, 0.1, 0.004, LM["sign"], Tm, sides="")
                 BL.add_text(mb, "NUSANTARA NET", 0.075, LM["sign_text"], Tm @ Matrix.Translation((0, 0, 0.006)))
         k = mb.finish(coll)
         objs.append(k)
     ob, col, extras, sockets = _finish_vehicle(objs, coll, "motor", two_wheel=True, dims=None)
     sockets["seat"] = (0.0, 0.5, 0.85)
+    sockets["rider_root"] = (0.0, 0.18, 0.0)      # root karakter untuk klip ride_motor
     sockets["rider_hands"] = (0.0, -0.55, 1.02)
     return dict(visual=ob, collider=col, extra=extras, sockets=sockets,
                 meta={"wheels": "roda terpisah, pivot di poros; socket steer = poros kemudi depan", "seat_height_m": 0.85})

@@ -1,0 +1,91 @@
+{
+  "name": "dn_veh_isp_van_l04_v01",
+  "category": "VEH",
+  "slug": "isp_van",
+  "level": "l04",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_isp_van_l04_v01.blend",
+    "glb": "dn_veh_isp_van_l04_v01.glb",
+    "preview": "dn_veh_isp_van_l04_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.02,
+      -2.7,
+      0.0
+    ],
+    "max": [
+      1.02,
+      2.7,
+      2.442
+    ],
+    "size": [
+      2.04,
+      5.4,
+      2.442
+    ]
+  },
+  "triangles": {
+    "visual": 1776,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_isp_van_l04_v01_visual",
+    "dn_veh_isp_van_l04_v01_collider",
+    "dn_veh_isp_van_l04_v01_visual_wheel_front_l",
+    "dn_veh_isp_van_l04_v01_visual_wheel_front_r",
+    "dn_veh_isp_van_l04_v01_visual_wheel_rear_l",
+    "dn_veh_isp_van_l04_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_paint_white",
+    "M_glass",
+    "M_dark_plastic",
+    "M_sign_text",
+    "M_tire",
+    "M_rim",
+    "M_steel",
+    "M_beacon",
+    "M_sign_navy"
+  ],
+  "material_count": 9,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_isp_van_l04_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -1.0,
+      -1.6,
+      0.0
+    ],
+    "rear_door": [
+      0.0,
+      2.8,
+      0.0
+    ],
+    "steer_l": [
+      0.9,
+      -1.85,
+      0.322
+    ],
+    "steer_r": [
+      -0.9,
+      -1.85,
+      0.322
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-004",
+  "description": "Van ISP FLEET L4: van boks putih, rak tangga, rotator, logo NUSANTARA NET",
+  "upgrade_family": "FLEET",
+  "tier": "L4 Van teknisi",
+  "wheels": "4 roda terpisah, pivot di poros"
+}
