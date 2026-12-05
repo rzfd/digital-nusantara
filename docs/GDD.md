@@ -15,6 +15,8 @@ Planned depth for the existing Pasar Digital Indonesia contract: [E-commerce net
 ## Engineering gameplay
 Residential survey, ODP capacity, fiber links, configuration, activation; network faults and redundancy. Company inventory and hires. DC host/rack CPU/RAM/storage, UPS/cooling and VM capacity. Deployment, replicas, pipeline, monitoring, logs, alerting, rollback, RCA and MTTR. Cloud DB/load balancer, SOC defensive incidents. National regional DCs and backbone. Keep visual and numerical states coherent.
 
+Planned: [cloud provider partnerships and in-game ads](CLOUD_PARTNERS_ADS.md). Compare fictional cloud leases vs own DC, hybrid workload and incidents, office marketing leads, and managed merchant ad delivery. No real ads or provider APIs.
+
 ## Human gameplay
 Residents have personalities, mood, bills, discount, reputation. Eight existing events: weak WiFi, gamer latency, billing, competitor offers, outage, congestion, hotspot event and roadwork. Humor grounded in Indonesian daily life, not harassment or caricature. Wrong diagnoses have consequences; genuine technical incidents must recover technically. Future: technician leave, sales overpromises, Friday release, viral complaints, actual churn, seasonal demand and tenders. Distinguish planned from shipped.
 

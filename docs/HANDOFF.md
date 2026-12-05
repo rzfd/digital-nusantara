@@ -31,6 +31,9 @@ OpenCode/DeepSeek first, Claude Code/Sonnet 5.5 high second, Codex third. Added 
 ## E-commerce network operations — planned expansion (2026-12-05)
 Owner suggested managing e-commerce networks. Added ECOMMERCE_NETWORK.md, queued DN-009/010/011 (existing contract id 11, no 13th contract), added planned QA-032/033/034; GDD and roadmap link the planned feature. Base 33ce8a213102b0afecd43a2c73737f7fca75fdf7, develop. No runtime, art, save schema, Docker or stack change. Ledger selection and unique test IDs validated locally from fetched text; full checkout unavailable for stack/skill guards; no gameplay tests run, no results appended. Next task remains DN-001; new work depends on DN-006 then sequential stages. No autonomous runner started.
 
+## Cloud provider partnerships and advertising — planned expansion (2026-12-05)
+Owner requested provider cooperation and ads. Interpreted ads as in-game marketing and optional simulated merchant ad serving, not real monetization. Added CLOUD_PARTNERS_ADS.md, DN-012/013/014/015 with dependencies, QA-035/036/042/043, and GDD/roadmap links. Base 4876a73fdec2b54cc994a20d96158b20e7b6eeff, develop. Existing E().cloud and contracts remain unchanged. Ledger selector and CSV unique IDs validated locally from fetched text. Full checkout not available, so stack/skill guards and gameplay tests not run; no fake results appended. No runtime, Docker, engine or save changes. P0 DN-001 remains next. No autonomous runner started.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

@@ -259,6 +259,112 @@
       "checkpoint": null,
       "blocker": null,
       "evidence": []
+    },
+    {
+      "id": "DN-012",
+      "priority": "P2",
+      "title": "Add fictional cloud provider partnership and leased capacity contracts",
+      "requires": [
+        "DN-003"
+      ],
+      "skills": [
+        "dn-cloud-security",
+        "dn-datacenter-simulation",
+        "dn-company-economy",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage A; preserve existing cloud progression, own DC, contract IDs and stack",
+        "Implement one bounded provider lease with quote, timed provisioning, entitlement, cost and renewal/cancel; no real cloud API",
+        "QA-035 seeded fixture: paid plan, rejected insufficient cash, timed entitlement, no duplicate billing, pause and affected save/UI"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-013",
+      "priority": "P2",
+      "title": "Add hybrid workload placement and cloud partner failure simulation",
+      "requires": [
+        "DN-012",
+        "DN-011"
+      ],
+      "skills": [
+        "dn-cloud-security",
+        "dn-network-simulation",
+        "dn-datacenter-simulation",
+        "dn-devops-sre",
+        "dn-company-economy",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage B; integrate seeded existing e-commerce workload with leased capacity and own DC",
+        "Shared link/compute limits and independent failure domains govern real health, provisioning, migration and fees; no duplicate capacity",
+        "QA-036: partner failure, insufficient backup, shared bottleneck, correct recovery, fee and capacity accounting"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-014",
+      "priority": "P1",
+      "title": "Add fictional ad campaigns for customer acquisition",
+      "requires": [
+        "DN-006"
+      ],
+      "skills": [
+        "dn-company-economy",
+        "dn-community-life",
+        "dn-network-simulation",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage C; optional office marketing actually spends budget and produces eligible leads, never instant active customers",
+        "Use existing survey, ODP, paid installation and capacity; bounded campaign on current game clock with spend and conversion metrics",
+        "QA-042: eligible/ineligible leads, budget, no duplicate charge or customers, insufficient capacity, pause/expiry/reload"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-015",
+      "priority": "P2",
+      "title": "Add simulated merchant advertising delivery and revenue",
+      "requires": [
+        "DN-014",
+        "DN-010"
+      ],
+      "skills": [
+        "dn-b2b-industries",
+        "dn-company-economy",
+        "dn-network-simulation",
+        "dn-devops-sre",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage D; optional managed ad service within existing e-commerce contract, no real ads SDK",
+        "Track bounded fictional delivery, valid fees and shared capacity; throttle lower-priority ads during overload without bypassing checkout constraints",
+        "QA-043: delivery and under-delivery, no duplicate fees, capacity overload/checkout priority and recovery, affected persistence"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
     }
   ]
 }
