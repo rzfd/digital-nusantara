@@ -9,6 +9,7 @@ P1/P2 — [e-commerce network operations](ECOMMERCE_NETWORK.md), DN-009 → DN-0
 P2 — deeper server rack, VM, deployment, Kubernetes, SRE, database, cloud, defensive SOC, regional expansion. Maintain all existing gameplay and test integration.
 P1/P2 — [cloud partnerships and advertising](CLOUD_PARTNERS_ADS.md): DN-012 procurement, DN-013 hybrid failover, DN-014 acquisition campaigns, DN-015 simulated merchant ads. Optional; preserve existing career and contract IDs.
 P1 — [long-term progression and grinding](LONG_TERM_PROGRESSION.md), DN-016: audit real pacing and balance one early slice; split further stages after evidence. Long-duration targets are unverified.
+3D asset preparation — owner requested Blender models with upgrade levels. [Asset catalogue and upgrade brief](ASSET_3D_UPGRADES.md); P0 art slice first. Asset production is independent of the runtime migration gate.
 Gated — PlayCanvas 3D migration only with explicit approval per TECH_STACK. One approved playable vertical slice first, then expand. No v1.0 claim before quality gates.
 
 Work across modules when requested; P0 priorities must not be skipped merely to add features. Report real completion, never invented percentages.

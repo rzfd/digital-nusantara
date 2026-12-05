@@ -40,6 +40,9 @@ Owner asked for very long progression. Added LONG_TERM_PROGRESSION.md, DN-016 sc
 ## Balancing-first priority — owner direction 2026-12-05
 Reordered DN-016 to first P1 (requires DN-001/002/003); DN-006/007/012 depend on it so new gameplay modules wait. Added source-based baseline audit and pilot metrics to LONG_TERM_PROGRESSION.md; actual player timings not measured. Base 160d960292335e87cf9c09e8afdef9d4eebe9796; no code, economy constants, Docker, save or engine change. Validated ledger and selector from fetched text; no gameplay/stack/skill tests run because full checkout not present. P0 DN-001 remains next; DN-016 is not DONE.
 
+## 3D asset production brief — owner direction 2026-12-05
+Owner requested Blender 3D asset list, visible level upgrades and Git handoff. Added 112 stable model/kit/clip families in ASSET_3D_CATALOG.csv, ASSET_3D_UPGRADES.md with 16 upgrade families, modular production and GLB handoff; roadmap link. Assets are PLANNED; no delivered files asserted. Base 751f5d4c5adcd3a45c63850da0f3fb0837f0609e. Owner direction is full 3D eventually; DN-008 remains GATED pending reviewed migration plan, no engine/runtime or dependency change. No gameplay balancing, asset import or FPS test run; validated catalogue structure and unique IDs. Existing task order, stack and Docker unchanged.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
