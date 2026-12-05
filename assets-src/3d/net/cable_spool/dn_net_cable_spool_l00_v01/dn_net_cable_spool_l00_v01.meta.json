@@ -1,0 +1,64 @@
+{
+  "name": "dn_net_cable_spool_l00_v01",
+  "category": "NET",
+  "slug": "cable_spool",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_cable_spool_l00_v01.blend",
+    "glb": "dn_net_cable_spool_l00_v01.glb",
+    "preview": "dn_net_cable_spool_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.287,
+      -0.726,
+      0.0
+    ],
+    "max": [
+      0.287,
+      0.726,
+      0.9
+    ],
+    "size": [
+      0.574,
+      1.452,
+      0.9
+    ]
+  },
+  "triangles": {
+    "visual": 307,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_cable_spool_l00_v01_visual",
+    "dn_net_cable_spool_l00_v01_collider"
+  ],
+  "materials": [
+    "M_spool_wood",
+    "M_cable_black",
+    "M_galvanized",
+    "M_warning_yellow"
+  ],
+  "material_count": 4,
+  "textures": {
+    "T_spool_wood_col": "512x512",
+    "T_spool_wood_rough": "512x512",
+    "T_spool_wood_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_net_cable_spool_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-017",
+  "description": "Haspel kayu gulungan kabel FO",
+  "form": "haspel kayu kabel FO d=0.9 m",
+  "carry": "dua orang / didorong"
+}

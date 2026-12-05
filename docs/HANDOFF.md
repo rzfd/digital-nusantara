@@ -54,6 +54,11 @@ Owner requested Blender 3D asset list, visible level upgrades and Git handoff. A
 - Blender crash note: exporting glTF from a freshly created scene (scenes.new + temp_override) crashed Blender 5.3 in BKE_base_eval_flags; exporter now runs on the active scene of a fresh headless process.
 - Next exact task: batch 2 (NET P0 rows), then BIZ, VEH, NPC+ANIM; owner review of delivered previews before any PASS/APPROVED.
 
+## Blender P0 assets — batch 2 (NET) — 2026-12-05
+- Same branch/workflow as batch 0+1. 22 assets: fiber_pole, power_pole, odp_pole L1/L2/L3 (8/16/32 port), odc, olt L1-L5 (4/8/16/32 port, modular chassis), network_rack (42U with patch panel/switch/OLT/router/ODF/UPS), router L1-L5 (SOHO/SMB/Enterprise/Core/Backbone), ont, switch, fiber_cable (10 m span, sockets anchor_a/b), cable_spool, toolbox.
+- Catalog NET-001/002/003/005/006/007/008/009/010/011/017/018 PLANNED -> DELIVERED. 22/22 headless builds OK (8-14 s each). Tris 38-568; rack devices use 19-inch width (0.483 m with ears), 1U = 44.5 mm.
+- Known issues: rack devices are props (not interior kits); fiber_cable is a fixed 10 m span (game may scale X or draw procedural cable between sockets); not engine-validated.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

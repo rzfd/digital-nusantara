@@ -1,0 +1,70 @@
+{
+  "name": "dn_net_ont_l00_v01",
+  "category": "NET",
+  "slug": "ont",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_ont_l00_v01.blend",
+    "glb": "dn_net_ont_l00_v01.glb",
+    "preview": "dn_net_ont_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.111,
+      -0.162,
+      0.0
+    ],
+    "max": [
+      0.111,
+      0.162,
+      0.161
+    ],
+    "size": [
+      0.222,
+      0.324,
+      0.161
+    ]
+  },
+  "triangles": {
+    "visual": 88,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_ont_l00_v01_visual",
+    "dn_net_ont_l00_v01_collider"
+  ],
+  "materials": [
+    "M_device_white",
+    "M_led_green",
+    "M_port_dark",
+    "M_fiber_patch_yellow"
+  ],
+  "material_count": 4,
+  "textures": {},
+  "collider": "box sederhana 'dn_net_ont_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "fiber_in": [
+      0.07,
+      0.06,
+      0.018
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-009",
+  "description": "Modem ONT GPON + WiFi dengan patch fiber kuning",
+  "form": "ONT GPON + WiFi, 4x LAN",
+  "size_m": [
+    0.18,
+    0.12,
+    0.032
+  ]
+}

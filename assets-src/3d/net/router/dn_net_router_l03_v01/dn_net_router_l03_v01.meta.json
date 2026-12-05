@@ -1,0 +1,69 @@
+{
+  "name": "dn_net_router_l03_v01",
+  "category": "NET",
+  "slug": "router",
+  "level": "l03",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_router_l03_v01.blend",
+    "glb": "dn_net_router_l03_v01.glb",
+    "preview": "dn_net_router_l03_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.242,
+      -0.213,
+      0.0
+    ],
+    "max": [
+      0.242,
+      0.213,
+      0.045
+    ],
+    "size": [
+      0.484,
+      0.426,
+      0.045
+    ]
+  },
+  "triangles": {
+    "visual": 64,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_router_l03_v01_visual",
+    "dn_net_router_l03_v01_collider"
+  ],
+  "materials": [
+    "M_device_gray",
+    "M_device_black",
+    "M_port_dark",
+    "M_sfp_blue",
+    "M_led_green"
+  ],
+  "material_count": 5,
+  "textures": {},
+  "collider": "box sederhana 'dn_net_router_l03_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "wan": [
+      0.0,
+      0.1,
+      0.02
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-008",
+  "description": "Router tier L3 (Enterprise)",
+  "form": "rack 1U enterprise, 8x RJ45 + 4x SFP+",
+  "rack_units": 1,
+  "upgrade_family": "ROUTER",
+  "tier": "L3 Enterprise"
+}

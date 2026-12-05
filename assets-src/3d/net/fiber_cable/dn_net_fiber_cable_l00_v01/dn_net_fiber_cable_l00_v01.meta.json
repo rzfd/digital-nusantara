@@ -1,0 +1,71 @@
+{
+  "name": "dn_net_fiber_cable_l00_v01",
+  "category": "NET",
+  "slug": "fiber_cable",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_fiber_cable_l00_v01.blend",
+    "glb": "dn_net_fiber_cable_l00_v01.glb",
+    "preview": "dn_net_fiber_cable_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.001,
+      -0.017,
+      6.16
+    ],
+    "max": [
+      5.001,
+      0.017,
+      6.62
+    ],
+    "size": [
+      10.002,
+      0.034,
+      0.46
+    ]
+  },
+  "triangles": {
+    "visual": 258,
+    "collider": 0
+  },
+  "submeshes": [
+    "dn_net_fiber_cable_l00_v01_visual"
+  ],
+  "materials": [
+    "M_cable_black",
+    "M_galvanized",
+    "M_warning_yellow"
+  ],
+  "material_count": 3,
+  "textures": {},
+  "collider": "tidak ada",
+  "sockets": {
+    "anchor_a": [
+      -5.0,
+      0.0,
+      6.6
+    ],
+    "anchor_b": [
+      5.0,
+      0.0,
+      6.6
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-011",
+  "description": "Kabel fiber udara: bentang 10 m dengan lendutan, klem dead-end di kedua ujung",
+  "span_m": 10.0,
+  "sag_m": 0.35,
+  "anchor_height_m": 6.6,
+  "note": "pivot di tanah di tengah bentang; game boleh men-skala sumbu X untuk bentang lain atau menggambar kabel prosedural dari dua socket"
+}
