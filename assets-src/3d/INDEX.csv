@@ -78,11 +78,15 @@ dn_env_warung_l00_v03,ENV-004,ENV,warung,l00,v03,606,3.8,4.1,2.9,12,assets-src/3
 dn_net_cable_spool_l00_v01,NET-017,NET,cable_spool,l00,v01,307,0.574,1.452,0.9,4,assets-src/3d/net/cable_spool/dn_net_cable_spool_l00_v01/
 dn_net_fiber_cable_l00_v01,NET-011,NET,fiber_cable,l00,v01,258,10.002,0.034,0.46,3,assets-src/3d/net/fiber_cable/dn_net_fiber_cable_l00_v01/
 dn_net_fiber_pole_l00_v01,NET-001,NET,fiber_pole,l00,v01,382,3.6,0.594,7.0,6,assets-src/3d/net/fiber_pole/dn_net_fiber_pole_l00_v01/
+dn_net_fiber_terminal_l00_v01,NET-012,NET,fiber_terminal,l00,v01,224,0.142,0.102,0.651,5,assets-src/3d/net/fiber_terminal/dn_net_fiber_terminal_l00_v01/
+dn_net_manhole_l00_v01,NET-013,NET,manhole,l00,v01,310,1.3,1.3,0.085,4,assets-src/3d/net/manhole/dn_net_manhole_l00_v01/
+dn_net_microwave_antenna_l00_v01,NET-015,NET,microwave_antenna,l00,v01,184,1.24,0.46,1.601,4,assets-src/3d/net/microwave_antenna/dn_net_microwave_antenna_l00_v01/
 dn_net_network_rack_l00_v01,NET-007,NET,network_rack,l00,v01,558,0.6,1.0,2.004,11,assets-src/3d/net/network_rack/dn_net_network_rack_l00_v01/
 dn_net_odc_l00_v01,NET-005,NET,odc,l00,v01,178,1.4,0.8,1.8,6,assets-src/3d/net/odc/dn_net_odc_l00_v01/
 dn_net_odp_pole_l01_v01,NET-003,NET,odp_pole,l01,v01,192,1.892,1.436,6.5,7,assets-src/3d/net/odp_pole/dn_net_odp_pole_l01_v01/
 dn_net_odp_pole_l02_v01,NET-003,NET,odp_pole,l02,v01,400,2.176,1.94,7.5,6,assets-src/3d/net/odp_pole/dn_net_odp_pole_l02_v01/
 dn_net_odp_pole_l03_v01,NET-003,NET,odp_pole,l03,v01,488,2.55,2.166,9.0,8,assets-src/3d/net/odp_pole/dn_net_odp_pole_l03_v01/
+dn_net_odp_wall_l01_v01,NET-004,NET,odp_wall,l01,v01,416,0.916,0.424,1.354,6,assets-src/3d/net/odp_wall/dn_net_odp_wall_l01_v01/
 dn_net_olt_l01_v01,NET-006,NET,olt,l01,v01,56,0.484,0.254,0.045,5,assets-src/3d/net/olt/dn_net_olt_l01_v01/
 dn_net_olt_l02_v01,NET-006,NET,olt,l02,v01,64,0.484,0.306,0.045,5,assets-src/3d/net/olt/dn_net_olt_l02_v01/
 dn_net_olt_l03_v01,NET-006,NET,olt,l03,v01,80,0.484,0.406,0.045,5,assets-src/3d/net/olt/dn_net_olt_l03_v01/
@@ -90,6 +94,7 @@ dn_net_olt_l04_v01,NET-006,NET,olt,l04,v01,112,0.484,0.454,0.089,5,assets-src/3d
 dn_net_olt_l05_v01,NET-006,NET,olt,l05,v01,568,0.484,0.562,0.445,6,assets-src/3d/net/olt/dn_net_olt_l05_v01/
 dn_net_ont_l00_v01,NET-009,NET,ont,l00,v01,88,0.222,0.324,0.161,4,assets-src/3d/net/ont/dn_net_ont_l00_v01/
 dn_net_power_pole_l00_v01,NET-002,NET,power_pole,l00,v01,358,2.2,1.24,11.0,5,assets-src/3d/net/power_pole/dn_net_power_pole_l00_v01/
+dn_net_repeater_l00_v01,NET-016,NET,repeater,l00,v01,120,0.64,0.64,3.301,7,assets-src/3d/net/repeater/dn_net_repeater_l00_v01/
 dn_net_router_l01_v01,NET-008,NET,router,l01,v01,162,0.22,0.162,0.195,4,assets-src/3d/net/router/dn_net_router_l01_v01/
 dn_net_router_l02_v01,NET-008,NET,router,l02,v01,38,0.33,0.204,0.04,5,assets-src/3d/net/router/dn_net_router_l02_v01/
 dn_net_router_l03_v01,NET-008,NET,router,l03,v01,64,0.484,0.426,0.045,5,assets-src/3d/net/router/dn_net_router_l03_v01/
@@ -97,6 +102,11 @@ dn_net_router_l04_v01,NET-008,NET,router,l04,v01,124,0.484,0.612,0.178,4,assets-
 dn_net_router_l05_v01,NET-008,NET,router,l05,v01,352,0.484,0.762,0.712,5,assets-src/3d/net/router/dn_net_router_l05_v01/
 dn_net_switch_l00_v01,NET-010,NET,switch,l00,v01,94,0.484,0.306,0.045,5,assets-src/3d/net/switch/dn_net_switch_l00_v01/
 dn_net_toolbox_l00_v01,NET-018,NET,toolbox,l00,v01,78,0.468,0.236,0.3,3,assets-src/3d/net/toolbox/dn_net_toolbox_l00_v01/
+dn_net_tower_l01_v01,NET-014,NET,tower,l01,v01,108,1.7,1.088,12.0,5,assets-src/3d/net/tower/dn_net_tower_l01_v01/
+dn_net_tower_l02_v01,NET-014,NET,tower,l02,v01,544,6.0,6.0,22.67,5,assets-src/3d/net/tower/dn_net_tower_l02_v01/
+dn_net_tower_l03_v01,NET-014,NET,tower,l03,v01,2692,8.0,8.05,33.69,11,assets-src/3d/net/tower/dn_net_tower_l03_v01/
+dn_net_tower_l04_v01,NET-014,NET,tower,l04,v01,3510,11.1,11.146,46.21,12,assets-src/3d/net/tower/dn_net_tower_l04_v01/
+dn_net_tower_l05_v01,NET-014,NET,tower,l05,v01,5212,18.1,18.146,56.21,15,assets-src/3d/net/tower/dn_net_tower_l05_v01/
 dn_npc_customer_service_l01_v01,NPC-009,NPC,customer_service,l01,v01,568,0.548,0.293,1.67,9,assets-src/3d/npc/customer_service/dn_npc_customer_service_l01_v01/
 dn_npc_merchant_l00_v01,NPC-014,NPC,merchant,l00,v01,526,0.548,0.27,1.662,8,assets-src/3d/npc/merchant/dn_npc_merchant_l00_v01/
 dn_npc_net_engineer_l01_v01,NPC-002,NPC,net_engineer,l01,v01,550,0.548,0.35,1.662,8,assets-src/3d/npc/net_engineer/dn_npc_net_engineer_l01_v01/

@@ -1,0 +1,88 @@
+{
+  "name": "dn_net_tower_l04_v01",
+  "category": "NET",
+  "slug": "tower",
+  "level": "l04",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_tower_l04_v01.blend",
+    "glb": "dn_net_tower_l04_v01.glb",
+    "preview": "dn_net_tower_l04_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.55,
+      -5.573,
+      0.0
+    ],
+    "max": [
+      5.55,
+      5.573,
+      46.21
+    ],
+    "size": [
+      11.1,
+      11.146,
+      46.21
+    ]
+  },
+  "triangles": {
+    "visual": 3510,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_tower_l04_v01_visual",
+    "dn_net_tower_l04_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_tower_red",
+    "M_galvanized",
+    "M_tower_white",
+    "M_dish_white",
+    "M_aviation_red",
+    "M_radome_white",
+    "M_dark_plastic",
+    "M_office_white",
+    "M_odp_box",
+    "M_sign_navy",
+    "M_sign_text"
+  ],
+  "material_count": 12,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_office_white": "512x512"
+  },
+  "collider": "box sederhana 'dn_net_tower_l04_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "equipment": [
+      -3.0,
+      3.0,
+      0.0
+    ],
+    "fiber": [
+      0.0,
+      -5.5,
+      0.0
+    ],
+    "gate": [
+      0.0,
+      -5.8,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-014",
+  "description": "TOWER L4: lattice 42 m, 2 platform sektor, 4 microwave, shelter, pagar 11 m",
+  "upgrade_family": "TOWER",
+  "tier": "L4 Tower besar (lattice 42 m)",
+  "height_m": 46.1
+}

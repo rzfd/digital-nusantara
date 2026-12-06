@@ -1,0 +1,84 @@
+{
+  "name": "dn_net_odp_wall_l01_v01",
+  "category": "NET",
+  "slug": "odp_wall",
+  "level": "l01",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_odp_wall_l01_v01.blend",
+    "glb": "dn_net_odp_wall_l01_v01.glb",
+    "preview": "dn_net_odp_wall_l01_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.458,
+      -0.212,
+      0.0
+    ],
+    "max": [
+      0.458,
+      0.212,
+      1.354
+    ],
+    "size": [
+      0.916,
+      0.424,
+      1.354
+    ]
+  },
+  "triangles": {
+    "visual": 416,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_odp_wall_l01_v01_visual",
+    "dn_net_odp_wall_l01_v01_collider"
+  ],
+  "materials": [
+    "M_galvanized",
+    "M_odc_cabinet",
+    "M_label_blue",
+    "M_text_white",
+    "M_dark_plastic",
+    "M_cable_black"
+  ],
+  "material_count": 6,
+  "textures": {},
+  "collider": "box sederhana 'dn_net_odp_wall_l01_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "drop": [
+      0.0,
+      -0.06,
+      0.03
+    ],
+    "feeder": [
+      0.0,
+      -0.05,
+      0.9
+    ],
+    "wall": [
+      0.0,
+      0.02,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-004",
+  "description": "ODP tembok 8 port: kotak ODP di pelat dudukan dinding, 3 kabel drop, feeder dari atas",
+  "upgrade_family": "ODP",
+  "tier": "L1 8 port (pasang di tembok)",
+  "mount": "y = 0 = muka dinding; pasang ~2.2 m di atas tanah",
+  "size_m": [
+    0.35,
+    0.11,
+    0.46
+  ]
+}

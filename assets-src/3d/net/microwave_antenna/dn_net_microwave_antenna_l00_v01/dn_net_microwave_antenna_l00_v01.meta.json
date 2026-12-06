@@ -1,0 +1,71 @@
+{
+  "name": "dn_net_microwave_antenna_l00_v01",
+  "category": "NET",
+  "slug": "microwave_antenna",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_microwave_antenna_l00_v01.blend",
+    "glb": "dn_net_microwave_antenna_l00_v01.glb",
+    "preview": "dn_net_microwave_antenna_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.62,
+      -0.23,
+      0.0
+    ],
+    "max": [
+      0.62,
+      0.23,
+      1.601
+    ],
+    "size": [
+      1.24,
+      0.46,
+      1.601
+    ]
+  },
+  "triangles": {
+    "visual": 184,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_microwave_antenna_l00_v01_visual",
+    "dn_net_microwave_antenna_l00_v01_collider"
+  ],
+  "materials": [
+    "M_galvanized",
+    "M_radome_white",
+    "M_device_white",
+    "M_cable_black"
+  ],
+  "material_count": 4,
+  "textures": {},
+  "collider": "box sederhana 'dn_net_microwave_antenna_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "boresight": [
+      0.0,
+      -1.0,
+      0.9
+    ],
+    "mount": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-015",
+  "description": "Antena microwave 1.2 m (radome) + ODU pada pipa dudukan",
+  "form": "antena microwave point-to-point 1.2 m (radome) + ODU, pada pipa dudukan 1.6 m",
+  "mount": "pasang di menara (TOWER L3+) atau atap gedung; arah pancar = -Y"
+}

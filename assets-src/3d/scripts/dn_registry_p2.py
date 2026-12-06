@@ -37,3 +37,20 @@ def register(reg, mod, _fas):
     reg("dn_ecom_digital_billboard_l05_v01", "ECOM-010", biz("ads", 5), "Iklan ADS L5: layar LED raksasa 14x7.8 m di rangka baja + kabin kontrol",
         upgrade_family="ADS", tier="L5 National ad platform")
     reg("dn_ecom_promo_booth_l00_v01", "ECOM-011", biz("promo_booth"), "Booth promosi tenda 3x3 m: meja daftar, modem contoh, roll-up banner")
+
+    # ---- NET P1
+    net = lambda fn, *a: (lambda coll: getattr(mod("dn_kits_p1_net"), fn)(coll, *a))
+    reg("dn_net_odp_wall_l01_v01", "NET-004", net("odp_wall"), "ODP tembok 8 port: kotak ODP di pelat dudukan dinding, 3 kabel drop, feeder dari atas",
+        upgrade_family="ODP", tier="L1 8 port (tembok)")
+    reg("dn_net_fiber_terminal_l00_v01", "NET-012", net("fiber_terminal"), "Fiber termination box indoor (roset) dengan adaptor SC + patch cord kuning")
+    reg("dn_net_manhole_l00_v01", "NET-013", net("manhole"), "Manhole kabel fiber: bingkai beton rata tanah, tutup besi cor bertulisan FO")
+    reg("dn_net_microwave_antenna_l00_v01", "NET-015", net("microwave_antenna"), "Antena microwave 1.2 m (radome) + ODU pada pipa dudukan")
+    reg("dn_net_repeater_l00_v01", "NET-016", net("repeater"), "Repeater nirkabel di tiang 3.2 m: kotak IP65, 2 antena panel, panel surya kecil")
+    reg("dn_net_tower_l01_v01", "NET-014", net("tower", 1), "TOWER L1: tiang pipa 12 m, 2 antena sektor, kabinet", upgrade_family="TOWER", tier="L1 Tiang sederhana")
+    reg("dn_net_tower_l02_v01", "NET-014", net("tower", 2), "TOWER L2: monopole 20 m, platform 3 sektor, 2 kabinet, pagar", upgrade_family="TOWER", tier="L2 Menara kecil")
+    reg("dn_net_tower_l03_v01", "NET-014", _fas("bts_tower", (0, 0, 0), sockets={"gate": (0, -4.2, 0), "equipment": (-2.5, 2.4, 0)}),
+        "TOWER L3: menara BTS lattice 30 m merah-putih, shelter, microwave, pagar (sama dengan peta kampung)", upgrade_family="TOWER", tier="L3 Tower regional")
+    reg("dn_net_tower_l04_v01", "NET-014", net("tower", 4), "TOWER L4: lattice 42 m, 2 platform sektor, 4 microwave, shelter, pagar 11 m",
+        upgrade_family="TOWER", tier="L4 Tower besar")
+    reg("dn_net_tower_l05_v01", "NET-014", net("tower", 5), "TOWER L5: backbone hub — lattice 52 m, 3 platform, 8 microwave, gedung perangkat, genset, pagar 18 m",
+        upgrade_family="TOWER", tier="L5 Backbone hub")

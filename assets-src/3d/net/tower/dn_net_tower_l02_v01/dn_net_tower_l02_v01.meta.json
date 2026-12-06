@@ -1,0 +1,75 @@
+{
+  "name": "dn_net_tower_l02_v01",
+  "category": "NET",
+  "slug": "tower",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_net_tower_l02_v01.blend",
+    "glb": "dn_net_tower_l02_v01.glb",
+    "preview": "dn_net_tower_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -3.0,
+      -3.0,
+      0.0
+    ],
+    "max": [
+      3.0,
+      3.0,
+      22.67
+    ],
+    "size": [
+      6.0,
+      6.0,
+      22.67
+    ]
+  },
+  "triangles": {
+    "visual": 544,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_net_tower_l02_v01_visual",
+    "dn_net_tower_l02_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_galvanized",
+    "M_dish_white",
+    "M_aviation_red",
+    "M_odp_box"
+  ],
+  "material_count": 5,
+  "textures": {
+    "T_concrete": "512x512"
+  },
+  "collider": "box sederhana 'dn_net_tower_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "equipment": [
+      2.0,
+      -2.0,
+      0.0
+    ],
+    "gate": [
+      0.0,
+      -3.2,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NET-014",
+  "description": "TOWER L2: monopole 20 m, platform 3 sektor, 2 kabinet, pagar",
+  "upgrade_family": "TOWER",
+  "tier": "L2 Menara kecil (monopole 20 m)",
+  "height_m": 22.6
+}

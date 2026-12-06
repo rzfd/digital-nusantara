@@ -91,6 +91,12 @@ Owner requested Blender 3D asset list, visible level upgrades and Git handoff. A
 - Known: 32 m tiles need a 4 x 4 road-tile slot in the game grid; v06 waterfall face points downstream (+Y) so it is hidden from the default camera unless the tile is rotated; weir/foam static.
 - Next exact task: owner review of the 17 P1 previews before any PASS/APPROVED; remaining P1/P2 rows wait for owner request.
 
+## Blender remaining P1/P2 rows — 2026-12-06 (in progress)
+- Owner request 2026-12-06 "gas bikin semuanya": build every remaining PLANNED P1/P2 row, batch by batch, one commit per batch, same branch feature/blender-assets-p0. Builders: assets-src/3d/scripts/dn_kits_p1_*.py, registry dn_registry_p2.py (hooked from dn_build.py). All brands fictional (NUSA / NUSANTARA NET); no real logos, QR codes or bank data.
+- Batch 6 BIZ+ADS: coffee_shop, minimarket, school (design-library sekolah), clinic (design-library klinik; lib/build_properti.py synced with the design workspace freestanding-sign fix), bank_branch, logistics_warehouse, qris_pos (random-square pattern, not a QR), ADS L1-L5 (ECOM-009 spanduk/billboard, ECOM-010 LED/dual digital/giant LED), promo_booth. 13/13 builds OK. Fixed: painted metal sheet made non-metallic (shaded side rendered black); warehouse office block offset 6 cm (coplanar wall z-fight rendered black).
+- Batch 7 NET: odp_wall (ODP L1 wall), fiber_terminal, manhole, microwave_antenna, repeater, TOWER L1-L5 (12 m pole, 20 m monopole, 30 m lattice = design-library bts_tower, 42 m lattice, 52 m backbone hub). 10/10 builds OK; tris 108-5212.
+- Next exact task: remaining batches (VEH, NPC+ANIM, DC, BIZ P2 + ECOM P2), then owner review of previews before any PASS/APPROVED.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:
