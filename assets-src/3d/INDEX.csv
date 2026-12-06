@@ -115,7 +115,13 @@ dn_npc_resident_man_l00_v02,NPC-011,NPC,resident_man,l00,v02,498,0.548,0.27,1.66
 dn_npc_resident_woman_l00_v01,NPC-012,NPC,resident_woman,l00,v01,530,0.548,0.28,1.678,6,assets-src/3d/npc/resident_woman/dn_npc_resident_woman_l00_v01/
 dn_npc_resident_woman_l00_v02,NPC-012,NPC,resident_woman,l00,v02,518,0.548,0.28,1.67,6,assets-src/3d/npc/resident_woman/dn_npc_resident_woman_l00_v02/
 dn_npc_technician_l01_v01,NPC-001,NPC,technician,l01,v01,666,0.548,0.32,1.715,10,assets-src/3d/npc/technician/dn_npc_technician_l01_v01/
+dn_veh_ambulance_l00_v01,VEH-007,VEH,ambulance,l00,v01,1812,2.22,5.27,2.643,13,assets-src/3d/veh/ambulance/dn_veh_ambulance_l00_v01/
+dn_veh_angkot_l00_v01,VEH-006,VEH,angkot,l00,v01,1914,1.92,4.03,2.074,14,assets-src/3d/veh/angkot/dn_veh_angkot_l00_v01/
+dn_veh_city_bus_l00_v01,VEH-010,VEH,city_bus,l00,v01,3032,2.82,11.986,3.491,13,assets-src/3d/veh/city_bus/dn_veh_city_bus_l00_v01/
+dn_veh_courier_car_l00_v01,VEH-009,VEH,courier_car,l00,v01,2914,2.02,4.24,2.074,11,assets-src/3d/veh/courier_car/dn_veh_courier_car_l00_v01/
 dn_veh_isp_van_l04_v01,VEH-004,VEH,isp_van,l04,v01,1776,2.04,5.4,2.442,9,assets-src/3d/veh/isp_van/dn_veh_isp_van_l04_v01/
+dn_veh_logistics_truck_l05_v01,VEH-008,VEH,logistics_truck,l05,v01,2416,2.62,7.86,3.44,17,assets-src/3d/veh/logistics_truck/dn_veh_logistics_truck_l05_v01/
+dn_veh_pickup_l03_v01,VEH-005,VEH,pickup,l03,v01,2302,2.08,5.22,2.153,16,assets-src/3d/veh/pickup/dn_veh_pickup_l03_v01/
 dn_veh_private_car_l00_v01,VEH-003,VEH,private_car,l00,v01,1352,2.06,4.73,1.833,10,assets-src/3d/veh/private_car/dn_veh_private_car_l00_v01/
 dn_veh_private_car_l00_v02,VEH-003,VEH,private_car,l00,v02,1352,2.06,4.73,1.833,10,assets-src/3d/veh/private_car/dn_veh_private_car_l00_v02/
 dn_veh_private_car_l00_v03,VEH-003,VEH,private_car,l00,v03,1156,2.02,4.68,1.652,9,assets-src/3d/veh/private_car/dn_veh_private_car_l00_v03/

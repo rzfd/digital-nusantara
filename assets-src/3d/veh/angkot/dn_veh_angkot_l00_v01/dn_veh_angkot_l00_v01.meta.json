@@ -1,0 +1,96 @@
+{
+  "name": "dn_veh_angkot_l00_v01",
+  "category": "VEH",
+  "slug": "angkot",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_angkot_l00_v01.blend",
+    "glb": "dn_veh_angkot_l00_v01.glb",
+    "preview": "dn_veh_angkot_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.96,
+      -2.015,
+      0.0
+    ],
+    "max": [
+      0.96,
+      2.015,
+      2.074
+    ],
+    "size": [
+      1.92,
+      4.03,
+      2.074
+    ]
+  },
+  "triangles": {
+    "visual": 1914,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_angkot_l00_v01_visual",
+    "dn_veh_angkot_l00_v01_collider",
+    "dn_veh_angkot_l00_v01_visual_wheel_front_l",
+    "dn_veh_angkot_l00_v01_visual_wheel_front_r",
+    "dn_veh_angkot_l00_v01_visual_wheel_rear_l",
+    "dn_veh_angkot_l00_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_veh_body_3f8fc8",
+    "M_car_glass",
+    "M_seat_dark",
+    "M_chassis",
+    "M_brand_yellow",
+    "M_dark_plastic",
+    "M_text_white",
+    "M_galvanized",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_wheel_arch",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 14,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_angkot_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -0.9,
+      -1.4,
+      0.0
+    ],
+    "door_passenger": [
+      1.0,
+      -0.3,
+      0.0
+    ],
+    "steer_l": [
+      0.727,
+      -1.345,
+      0.394
+    ],
+    "steer_r": [
+      -0.728,
+      -1.345,
+      0.394
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-006",
+  "description": "Angkot biru muda trayek KAMPUNG - PASAR (fiktif), pintu samping terbuka, rak atap",
+  "length_m": 4.0,
+  "route_sign": "KAMPUNG - PASAR (fiktif)",
+  "drive": "setir kanan; pintu penumpang di kiri (+X setelah rotasi)"
+}

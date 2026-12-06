@@ -54,3 +54,14 @@ def register(reg, mod, _fas):
         upgrade_family="TOWER", tier="L4 Tower besar")
     reg("dn_net_tower_l05_v01", "NET-014", net("tower", 5), "TOWER L5: backbone hub — lattice 52 m, 3 platform, 8 microwave, gedung perangkat, genset, pagar 18 m",
         upgrade_family="TOWER", tier="L5 Backbone hub")
+
+    # ---- VEH P1/P2
+    veh = lambda fn: (lambda coll: getattr(mod("dn_kits_p1_veh"), fn)(coll))
+    reg("dn_veh_pickup_l03_v01", "VEH-005", veh("pickup"), "Pickup teknisi FLEET L3: rak tangga, toolbox, haspel kabel, rotator, logo NUSANTARA NET",
+        upgrade_family="FLEET", tier="L3 Pickup")
+    reg("dn_veh_angkot_l00_v01", "VEH-006", veh("angkot"), "Angkot biru muda trayek KAMPUNG - PASAR (fiktif), pintu samping terbuka, rak atap")
+    reg("dn_veh_ambulance_l00_v01", "VEH-007", veh("ambulance"), "Ambulans boks putih, strip merah-kuning, salib merah, light bar merah-biru")
+    reg("dn_veh_logistics_truck_l05_v01", "VEH-008", veh("logistics_truck"), "Truk instalasi FLEET L5: bak datar, crane lipat, 2 haspel kabel fiber besar",
+        upgrade_family="FLEET", tier="L5 Truk instalasi")
+    reg("dn_veh_courier_car_l00_v01", "VEH-009", veh("courier_car"), "Mobil kurir panel van NUSA EKSPRES (fiktif)")
+    reg("dn_veh_city_bus_l00_v01", "VEH-010", veh("city_bus"), "Bus kota 12 m hijau TRANS NUSANTARA (fiktif), pintu kiri, display trayek")

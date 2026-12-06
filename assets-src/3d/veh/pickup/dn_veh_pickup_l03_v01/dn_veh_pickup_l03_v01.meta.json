@@ -1,0 +1,104 @@
+{
+  "name": "dn_veh_pickup_l03_v01",
+  "category": "VEH",
+  "slug": "pickup",
+  "level": "l03",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_pickup_l03_v01.blend",
+    "glb": "dn_veh_pickup_l03_v01.glb",
+    "preview": "dn_veh_pickup_l03_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.04,
+      -2.61,
+      0.0
+    ],
+    "max": [
+      1.04,
+      2.61,
+      2.153
+    ],
+    "size": [
+      2.08,
+      5.22,
+      2.153
+    ]
+  },
+  "triangles": {
+    "visual": 2302,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_pickup_l03_v01_visual",
+    "dn_veh_pickup_l03_v01_collider",
+    "dn_veh_pickup_l03_v01_visual_wheel_front_l",
+    "dn_veh_pickup_l03_v01_visual_wheel_front_r",
+    "dn_veh_pickup_l03_v01_visual_wheel_rear_l",
+    "dn_veh_pickup_l03_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_veh_body_eeece6",
+    "M_car_glass",
+    "M_galvanized",
+    "M_steel",
+    "M_brand_red",
+    "M_cable_black",
+    "M_spool_wood",
+    "M_dark_plastic",
+    "M_beacon_orange",
+    "M_paint_navy",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_wheel_arch",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 16,
+  "textures": {
+    "T_spool_wood_col": "512x512",
+    "T_spool_wood_rough": "512x512",
+    "T_spool_wood_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_veh_pickup_l03_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -1.1,
+      -0.9,
+      0.0
+    ],
+    "steer_l": [
+      0.807,
+      -1.89,
+      0.423
+    ],
+    "steer_r": [
+      -0.808,
+      -1.89,
+      0.423
+    ],
+    "tailgate": [
+      0.0,
+      2.6,
+      0.6
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-005",
+  "description": "Pickup teknisi FLEET L3: rak tangga, toolbox, haspel kabel, rotator, logo NUSANTARA NET",
+  "upgrade_family": "FLEET",
+  "tier": "L3 Pickup",
+  "drive": "setir kanan",
+  "length_m": 5.0,
+  "wheels": "4 roda terpisah, pivot di poros; socket steer_l/steer_r"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "dn_veh_city_bus_l00_v01",
+  "category": "VEH",
+  "slug": "city_bus",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_city_bus_l00_v01.blend",
+    "glb": "dn_veh_city_bus_l00_v01.glb",
+    "preview": "dn_veh_city_bus_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.41,
+      -5.993,
+      0.0
+    ],
+    "max": [
+      1.41,
+      5.993,
+      3.491
+    ],
+    "size": [
+      2.82,
+      11.986,
+      3.491
+    ]
+  },
+  "triangles": {
+    "visual": 3032,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_city_bus_l00_v01_visual",
+    "dn_veh_city_bus_l00_v01_collider",
+    "dn_veh_city_bus_l00_v01_visual_wheel_front_l",
+    "dn_veh_city_bus_l00_v01_visual_wheel_front_r",
+    "dn_veh_city_bus_l00_v01_visual_wheel_rear_l",
+    "dn_veh_city_bus_l00_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_veh_body_2f7a5a",
+    "M_car_glass",
+    "M_brand_yellow",
+    "M_dark_plastic",
+    "M_beacon_orange",
+    "M_text_white",
+    "M_galvanized",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_wheel_arch",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 13,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_city_bus_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_front": [
+      1.7,
+      -4.4,
+      0.0
+    ],
+    "door_mid": [
+      1.7,
+      0.6,
+      0.0
+    ],
+    "steer_l": [
+      1.227,
+      -4.068,
+      0.591
+    ],
+    "steer_r": [
+      -1.228,
+      -4.068,
+      0.591
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-010",
+  "description": "Bus kota 12 m hijau TRANS NUSANTARA (fiktif), pintu kiri, display trayek",
+  "length_m": 12.0,
+  "brand": "fiktif (TRANS NUSANTARA)",
+  "doors": "kiri kendaraan (lalu lintas kiri)"
+}

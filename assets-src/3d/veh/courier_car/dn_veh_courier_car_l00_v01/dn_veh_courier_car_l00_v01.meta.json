@@ -1,0 +1,92 @@
+{
+  "name": "dn_veh_courier_car_l00_v01",
+  "category": "VEH",
+  "slug": "courier_car",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_veh_courier_car_l00_v01.blend",
+    "glb": "dn_veh_courier_car_l00_v01.glb",
+    "preview": "dn_veh_courier_car_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.01,
+      -2.12,
+      0.0
+    ],
+    "max": [
+      1.01,
+      2.12,
+      2.074
+    ],
+    "size": [
+      2.02,
+      4.24,
+      2.074
+    ]
+  },
+  "triangles": {
+    "visual": 2914,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_veh_courier_car_l00_v01_visual",
+    "dn_veh_courier_car_l00_v01_collider",
+    "dn_veh_courier_car_l00_v01_visual_wheel_front_l",
+    "dn_veh_courier_car_l00_v01_visual_wheel_front_r",
+    "dn_veh_courier_car_l00_v01_visual_wheel_rear_l",
+    "dn_veh_courier_car_l00_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_veh_body_e7e5df",
+    "M_car_glass",
+    "M_brand_red",
+    "M_text_white",
+    "M_brand_yellow",
+    "M_car_trim",
+    "M_headlight",
+    "M_taillight",
+    "M_wheel_arch",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 11,
+  "textures": {},
+  "collider": "box sederhana 'dn_veh_courier_car_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door_driver": [
+      -1.0,
+      -0.6,
+      0.0
+    ],
+    "rear_door": [
+      0.0,
+      2.3,
+      0.0
+    ],
+    "steer_l": [
+      0.777,
+      -1.44,
+      0.404
+    ],
+    "steer_r": [
+      -0.778,
+      -1.44,
+      0.404
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "VEH-009",
+  "description": "Mobil kurir panel van NUSA EKSPRES (fiktif)",
+  "length_m": 4.2,
+  "brand": "fiktif (NUSA EKSPRES)"
+}
