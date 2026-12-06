@@ -1,0 +1,98 @@
+{
+  "name": "dn_biz_hotel_l00_v01",
+  "category": "BIZ",
+  "slug": "hotel",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_hotel_l00_v01.blend",
+    "glb": "dn_biz_hotel_l00_v01.glb",
+    "preview": "dn_biz_hotel_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -14.0,
+      -12.5,
+      0.0
+    ],
+    "max": [
+      14.0,
+      12.5,
+      25.95
+    ],
+    "size": [
+      28.0,
+      25.0,
+      25.95
+    ]
+  },
+  "triangles": {
+    "visual": 3634,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_hotel_l00_v01_visual",
+    "dn_biz_hotel_l00_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_wall_modern_cream",
+    "M_alu_dark",
+    "M_glass_modern",
+    "M_steel",
+    "M_concrete_slab",
+    "M_wall_modern_white",
+    "M_glass_partition",
+    "M_paint_gold",
+    "M_paint_navy",
+    "M_asphalt",
+    "M_cooling_white",
+    "M_pot_terracotta",
+    "M_grass_blade_dark"
+  ],
+  "material_count": 14,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_wall_modern_cream_col": "512x512",
+    "T_wall_modern_cream_rough": "512x512",
+    "T_wall_modern_cream_nrm": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_biz_hotel_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -8.0,
+      0.0
+    ],
+    "dropoff": [
+      0.0,
+      -11.5,
+      0.0
+    ],
+    "fiber": [
+      10.7,
+      -6.7,
+      23.4
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-006",
+  "description": "Hotel 7 lantai HOTEL NUSA INDAH (fiktif): lobi kaca, balkon kaca, porte-cochere, papan atap",
+  "floors": 7,
+  "rooms_hint": 72,
+  "brand": "fiktif (HOTEL NUSA INDAH)"
+}

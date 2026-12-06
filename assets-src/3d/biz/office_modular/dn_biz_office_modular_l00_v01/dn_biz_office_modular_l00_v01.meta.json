@@ -1,0 +1,98 @@
+{
+  "name": "dn_biz_office_modular_l00_v01",
+  "category": "BIZ",
+  "slug": "office_modular",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_office_modular_l00_v01.blend",
+    "glb": "dn_biz_office_modular_l00_v01.glb",
+    "preview": "dn_biz_office_modular_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -13.6,
+      -11.0,
+      0.0
+    ],
+    "max": [
+      13.6,
+      11.0,
+      21.3
+    ],
+    "size": [
+      27.2,
+      22.0,
+      21.3
+    ]
+  },
+  "triangles": {
+    "visual": 1316,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_office_modular_l00_v01_visual",
+    "dn_biz_office_modular_l00_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_stone_cladding",
+    "M_alu_dark",
+    "M_glass_modern",
+    "M_steel",
+    "M_wall_modern_grey",
+    "M_concrete_slab",
+    "M_wall_modern_white",
+    "M_paint_navy",
+    "M_text_white",
+    "M_grille_light",
+    "M_cooling_white",
+    "M_dark_plastic"
+  ],
+  "material_count": 13,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_stone_cladding_col": "512x512",
+    "T_stone_cladding_rough": "512x512",
+    "T_stone_cladding_nrm": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_grille_light": "256x256"
+  },
+  "collider": "box sederhana 'dn_biz_office_modular_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -8.0,
+      0.0
+    ],
+    "fiber": [
+      9.9,
+      -3.2,
+      0.5
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-012",
+  "description": "Gedung kantor modular 5 lantai x 4 bay (4.8 m), inti tangga/lift",
+  "module": {
+    "bay_m": 4.8,
+    "depth_m": 14.0,
+    "floor_h_m": 3.6,
+    "floors": 5,
+    "bays": 4
+  },
+  "note": "tambah lantai/bay dengan parameter builder office_modular(floors, bays)"
+}

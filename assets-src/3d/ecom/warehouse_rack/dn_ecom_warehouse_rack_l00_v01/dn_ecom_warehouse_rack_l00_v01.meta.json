@@ -1,0 +1,72 @@
+{
+  "name": "dn_ecom_warehouse_rack_l00_v01",
+  "category": "ECOM",
+  "slug": "warehouse_rack",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_warehouse_rack_l00_v01.blend",
+    "glb": "dn_ecom_warehouse_rack_l00_v01.glb",
+    "preview": "dn_ecom_warehouse_rack_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -2.745,
+      -0.6,
+      0.0
+    ],
+    "max": [
+      2.745,
+      0.6,
+      6.14
+    ],
+    "size": [
+      5.49,
+      1.2,
+      6.14
+    ]
+  },
+  "triangles": {
+    "visual": 634,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_warehouse_rack_l00_v01_visual",
+    "dn_ecom_warehouse_rack_l00_v01_collider"
+  ],
+  "materials": [
+    "M_rack_upright_blue",
+    "M_pallet_wood",
+    "M_cardboard",
+    "M_parcel_tape",
+    "M_rack_beam_orange"
+  ],
+  "material_count": 5,
+  "textures": {},
+  "collider": "box sederhana 'dn_ecom_warehouse_rack_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "pick_front": [
+      0.0,
+      -1.2,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-002",
+  "description": "Rak palet 2 bay x 4 level (biru/oranye) berisi palet & kardus",
+  "bays": 2,
+  "levels": 4,
+  "size_m": [
+    5.4,
+    1.1,
+    5.0
+  ]
+}

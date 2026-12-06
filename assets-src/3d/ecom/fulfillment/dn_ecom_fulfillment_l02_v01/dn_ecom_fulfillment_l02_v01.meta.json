@@ -1,0 +1,121 @@
+{
+  "name": "dn_ecom_fulfillment_l02_v01",
+  "category": "ECOM",
+  "slug": "fulfillment",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_fulfillment_l02_v01.blend",
+    "glb": "dn_ecom_fulfillment_l02_v01.glb",
+    "preview": "dn_ecom_fulfillment_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -14.0,
+      -17.0,
+      0.0
+    ],
+    "max": [
+      14.0,
+      17.0,
+      9.45
+    ],
+    "size": [
+      28.0,
+      34.0,
+      9.45
+    ]
+  },
+  "triangles": {
+    "visual": 1140,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_fulfillment_l02_v01_visual",
+    "dn_ecom_fulfillment_l02_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_wall_modern_grey",
+    "M_metal_wall",
+    "M_metal_roof",
+    "M_galvanized",
+    "M_dock_shelter_foam",
+    "M_roller_door",
+    "M_rubber_black",
+    "M_led_glow",
+    "M_warning_yellow",
+    "M_wall_modern_white",
+    "M_glass_modern",
+    "M_alu_dark",
+    "M_concrete_slab",
+    "M_steel",
+    "M_paint_orange_ecom",
+    "M_text_white",
+    "M_asphalt"
+  ],
+  "material_count": 18,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_metal_wall": "512x512",
+    "T_metal_roof": "512x512",
+    "T_roller_door": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_ecom_fulfillment_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "dock_1": [
+      -7.83,
+      -11.5,
+      0.0
+    ],
+    "dock_2": [
+      -2.5,
+      -11.5,
+      0.0
+    ],
+    "dock_3": [
+      2.83,
+      -11.5,
+      0.0
+    ],
+    "door": [
+      9.0,
+      -10.0,
+      0.0
+    ],
+    "fiber": [
+      11.7,
+      -8.7,
+      7.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-001",
+  "description": "WAREHOUSE L2 Gudang regional: 24x18 m, 3 dok, kantor 2 lantai",
+  "upgrade_family": "WAREHOUSE",
+  "tier": "L2 Gudang regional",
+  "footprint_m": [
+    24.0,
+    18.0
+  ],
+  "docks": 3,
+  "dock_height_m": 1.2,
+  "brand": "fiktif (NUSA)"
+}

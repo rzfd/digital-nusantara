@@ -1,0 +1,89 @@
+{
+  "name": "dn_ecom_forklift_l00_v01",
+  "category": "ECOM",
+  "slug": "forklift",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_forklift_l00_v01.blend",
+    "glb": "dn_ecom_forklift_l00_v01.glb",
+    "preview": "dn_ecom_forklift_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.57,
+      -1.68,
+      0.0
+    ],
+    "max": [
+      0.57,
+      1.68,
+      2.317
+    ],
+    "size": [
+      1.14,
+      3.36,
+      2.317
+    ]
+  },
+  "triangles": {
+    "visual": 770,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_forklift_l00_v01_visual",
+    "dn_ecom_forklift_l00_v01_collider",
+    "dn_ecom_forklift_l00_v01_visual_wheel_front_l",
+    "dn_ecom_forklift_l00_v01_visual_wheel_front_r",
+    "dn_ecom_forklift_l00_v01_visual_wheel_rear_l",
+    "dn_ecom_forklift_l00_v01_visual_wheel_rear_r"
+  ],
+  "materials": [
+    "M_veh_body_e0a92a",
+    "M_dark_plastic",
+    "M_steel",
+    "M_warning_yellow",
+    "M_text_dark",
+    "M_tire",
+    "M_rim"
+  ],
+  "material_count": 7,
+  "textures": {},
+  "collider": "box sederhana 'dn_ecom_forklift_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "forks": [
+      0.0,
+      -1.5,
+      0.15
+    ],
+    "seat": [
+      0.0,
+      0.3,
+      0.95
+    ],
+    "steer_l": [
+      0.457,
+      -0.154,
+      0.297
+    ],
+    "steer_r": [
+      -0.457,
+      -0.154,
+      0.297
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-005",
+  "description": "Forklift counterbalance kuning, roda terpisah",
+  "length_m": 3.35,
+  "capacity_hint_kg": 2500,
+  "note": "forklift counterbalance; garpu di depan"
+}

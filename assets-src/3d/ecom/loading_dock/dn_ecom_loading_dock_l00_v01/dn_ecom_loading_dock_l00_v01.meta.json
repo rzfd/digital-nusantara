@@ -1,0 +1,91 @@
+{
+  "name": "dn_ecom_loading_dock_l00_v01",
+  "category": "ECOM",
+  "slug": "loading_dock",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_loading_dock_l00_v01.blend",
+    "glb": "dn_ecom_loading_dock_l00_v01.glb",
+    "preview": "dn_ecom_loading_dock_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.0,
+      -6.125,
+      0.0
+    ],
+    "max": [
+      5.0,
+      6.125,
+      6.0
+    ],
+    "size": [
+      10.0,
+      12.25,
+      6.0
+    ]
+  },
+  "triangles": {
+    "visual": 160,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_loading_dock_l00_v01_visual",
+    "dn_ecom_loading_dock_l00_v01_collider"
+  ],
+  "materials": [
+    "M_metal_wall",
+    "M_wall_modern_grey",
+    "M_concrete",
+    "M_dock_shelter_foam",
+    "M_roller_door",
+    "M_rubber_black",
+    "M_led_glow",
+    "M_steel",
+    "M_warning_yellow",
+    "M_asphalt"
+  ],
+  "material_count": 10,
+  "textures": {
+    "T_metal_wall": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_concrete": "512x512",
+    "T_roller_door": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_ecom_loading_dock_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -0.4,
+      1.2
+    ],
+    "truck_bay": [
+      0.0,
+      -8.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-006",
+  "description": "Modul loading dock: shelter, pintu rol, leveler, bumper, tangga",
+  "dock_height_m": 1.2,
+  "door_m": [
+    3.0,
+    3.4
+  ],
+  "note": "modul dok tunggal untuk ditempel di gudang"
+}

@@ -1,0 +1,101 @@
+{
+  "name": "dn_ecom_fulfillment_l01_v01",
+  "category": "ECOM",
+  "slug": "fulfillment",
+  "level": "l01",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_fulfillment_l01_v01.blend",
+    "glb": "dn_ecom_fulfillment_l01_v01.glb",
+    "preview": "dn_ecom_fulfillment_l01_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -8.0,
+      -11.0,
+      0.0
+    ],
+    "max": [
+      8.0,
+      11.0,
+      7.15
+    ],
+    "size": [
+      16.0,
+      22.0,
+      7.15
+    ]
+  },
+  "triangles": {
+    "visual": 690,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_fulfillment_l01_v01_visual",
+    "dn_ecom_fulfillment_l01_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_wall_modern_grey",
+    "M_metal_wall",
+    "M_metal_roof",
+    "M_galvanized",
+    "M_dark_plastic",
+    "M_roller_door",
+    "M_steel",
+    "M_paint_orange_ecom",
+    "M_text_white",
+    "M_asphalt"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_metal_wall": "512x512",
+    "T_metal_roof": "512x512",
+    "T_roller_door": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_ecom_fulfillment_l01_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "dock_1": [
+      0.0,
+      -7.5,
+      0.0
+    ],
+    "door": [
+      3.0,
+      -6.0,
+      0.0
+    ],
+    "fiber": [
+      5.7,
+      -4.7,
+      5.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-001",
+  "description": "WAREHOUSE L1 Gudang kecil: gudang seng 12x10 m, 1 pintu rol",
+  "upgrade_family": "WAREHOUSE",
+  "tier": "L1 Gudang kecil",
+  "footprint_m": [
+    12.0,
+    10.0
+  ],
+  "docks": 1,
+  "dock_height_m": 0.12,
+  "brand": "fiktif (NUSA)"
+}

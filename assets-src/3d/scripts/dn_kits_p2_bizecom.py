@@ -342,7 +342,11 @@ def fulfillment(coll, level):
     dz = 1.2 if level > 1 else 0.12
     for k in range(front):
         u = x0 + 1.5 + (k + 0.5) * span / front
-        dock_door(mb, M, u, y0, w=3.0 if level > 1 else 3.6, h=3.4 if level > 1 else 4.0, z0=dz)
+        if level > 1:
+            dock_door(mb, M, u, y0, w=3.0, h=3.4, z0=dz)
+        else:                                               # gudang kecil: pintu rol di permukaan tanah
+            mb.box(u - 1.95, y0 - 0.08, 0.12, u + 1.95, y0, 4.3, M["dark"], sides="-y+x-x")
+            mb.box(u - 1.8, y0 - 0.1, 0.12, u + 1.8, y0 - 0.08, 4.0, M["roller"], sides="-y")
     if level > 1:
         mb.box(x0, y0 - 1.6, 0.12, x0 + span + 3.0, y0, 1.2, M["concrete"])
         mb.box(x0, y0 - 1.6, 1.2, x0 + span + 3.0, y0 - 1.55, 1.25, M["warn"], sides="-y")
@@ -361,9 +365,9 @@ def fulfillment(coll, level):
         oy0 = y0 - 0.2
         block(mb, M, ox0, oy0, ox1, oy0 + 6.0, 0.12, floors, 3.5, style="ribbon", fin_step=1.75, par=0.6)
     # papan nama
-    sw = min(w * 0.45, 4.0 + len(S["name"]) * 0.55)
-    BZ.signboard(mb, M, Matrix.Translation((0, y0, 0)), x0 + sw / 2 + 2.0, h - 1.4 if level > 1 else h - 1.0, sw,
-                 1.0 if level > 1 else 0.7, S["name"], 0.55 if level > 1 else 0.38, M["orange"], M["text_w"], depth=0.15)
+    sw = min(w * 0.5, 2.0 + len(S["name"]) * (0.45 + level * 0.12))
+    sh = min(2.2, 0.8 + level * 0.3)
+    roof_sign(mb, M, x0 + sw / 2 + 2.0, y0 + 0.6, h + 0.05, sw, sh, S["name"], sh * 0.55, M["orange"], M["text_w"])
     # atap: panel surya
     for r in range(S["solar"]):
         for c in range(int((w - 6) / 2.4)):
