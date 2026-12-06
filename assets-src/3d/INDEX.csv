@@ -13,6 +13,7 @@ dn_biz_isp_office_l05_v01,BIZ-001,BIZ,isp_office,l05,v01,2842,38.0,39.0,56.13,15
 dn_env_balai_rw_l00_v01,ENV-007,ENV,balai_rw,l00,v01,2414,12.924,12.162,7.068,20,assets-src/3d/env/balai_rw/dn_env_balai_rw_l00_v01/
 dn_env_bridge_l00_v01,ENV-010,ENV,bridge,l00,v01,960,16.4,8.44,2.92,7,assets-src/3d/env/bridge/dn_env_bridge_l00_v01/
 dn_env_bridge_l00_v02,ENV-010,ENV,bridge,l00,v02,1440,16.1,2.816,3.139,4,assets-src/3d/env/bridge/dn_env_bridge_l00_v02/
+dn_env_bridge_l00_v03,ENV-010,ENV,bridge,l00,v03,1888,32.4,8.44,4.37,7,assets-src/3d/env/bridge/dn_env_bridge_l00_v03/
 dn_env_fence_wall_l00_v01,ENV-014,ENV,fence_wall,l00,v01,192,2.06,0.36,1.42,4,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v01/
 dn_env_fence_wall_l00_v02,ENV-014,ENV,fence_wall,l00,v02,64,2.08,0.38,2.12,2,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v02/
 dn_env_fence_wall_l00_v03,ENV-014,ENV,fence_wall,l00,v03,592,2.0,0.104,1.11,2,assets-src/3d/env/fence_wall/dn_env_fence_wall_l00_v03/
@@ -37,6 +38,9 @@ dn_env_river_modular_l00_v01,ENV-011,ENV,river_modular,l00,v01,2050,16.0,16.0,1.
 dn_env_river_modular_l00_v02,ENV-011,ENV,river_modular,l00,v02,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v02/
 dn_env_river_modular_l00_v03,ENV-011,ENV,river_modular,l00,v03,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v03/
 dn_env_river_modular_l00_v04,ENV-011,ENV,river_modular,l00,v04,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v04/
+dn_env_river_modular_l00_v05,ENV-011,ENV,river_modular,l00,v05,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v05/
+dn_env_river_modular_l00_v06,ENV-011,ENV,river_modular,l00,v06,4248,32.0,32.0,3.6,6,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v06/
+dn_env_river_modular_l00_v07,ENV-011,ENV,river_modular,l00,v07,1486,32.0,32.0,3.6,5,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v07/
 dn_env_road_modular_l00_v01,ENV-008,ENV,road_modular,l00,v01,54,8.0,8.0,0.152,5,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v01/
 dn_env_road_modular_l00_v02,ENV-008,ENV,road_modular,l00,v02,116,8.0,8.0,0.15,4,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v02/
 dn_env_road_modular_l00_v03,ENV-008,ENV,road_modular,l00,v03,52,8.0,8.0,0.152,5,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v03/

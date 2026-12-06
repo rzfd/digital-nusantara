@@ -1,0 +1,92 @@
+{
+  "name": "dn_env_bridge_l00_v03",
+  "category": "ENV",
+  "slug": "bridge",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_bridge_l00_v03.blend",
+    "glb": "dn_env_bridge_l00_v03.glb",
+    "preview": "dn_env_bridge_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -16.2,
+      -4.22,
+      -2.6
+    ],
+    "max": [
+      16.2,
+      4.22,
+      1.77
+    ],
+    "size": [
+      32.4,
+      8.44,
+      4.37
+    ]
+  },
+  "triangles": {
+    "visual": 1888,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_bridge_l00_v03_visual",
+    "dn_env_bridge_l00_v03_collider"
+  ],
+  "materials": [
+    "M_asphalt",
+    "M_sidewalk_concrete",
+    "M_curb",
+    "M_bridge_concrete",
+    "M_road_mark",
+    "M_paving_joint",
+    "M_bridge_rail"
+  ],
+  "material_count": 7,
+  "textures": {
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024",
+    "T_sidewalk_concrete_col": "512x512",
+    "T_sidewalk_concrete_rough": "512x512",
+    "T_sidewalk_concrete_nrm": "512x512",
+    "T_bridge_concrete_col": "512x512",
+    "T_bridge_concrete_rough": "512x512",
+    "T_bridge_concrete_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_bridge_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "edge_e": [
+      16.0,
+      0.0,
+      0.0
+    ],
+    "edge_w": [
+      -16.0,
+      0.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-010",
+  "description": "Jembatan beton jalan 8 m bentang 32 m untuk sungai besar bertalud: 2 pilar di air, pagar pipa putih",
+  "span_m": 32.0,
+  "road_width_m": 5.0,
+  "sidewalk_width_m": 1.5,
+  "deck_rise_m": 0.8,
+  "piers_x_m": [
+    -5.5,
+    5.5
+  ],
+  "place_on": "dn_env_river_modular_l00_v07 (sungai besar bertalud) dengan origin sama (sungai sepanjang Y, jembatan sepanjang X)",
+  "snap": "ujung dek z = 0 di x = +-16 m, menyambung dengan tile jalan lurus (marka putus selaras)"
+}

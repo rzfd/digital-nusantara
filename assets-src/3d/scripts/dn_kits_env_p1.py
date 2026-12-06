@@ -40,6 +40,7 @@ def mats():
     M["dyke"] = C.material("M_pematang", "#7c7444", 0.95)
     M["chan"] = C.material("M_irrigation_concrete", "#9c978c", 0.9)
     M["chan_w"] = C.material("M_irrigation_water", "#4b5f4f", 0.12)
+    M["cascade"] = C.material("M_weir_cascade", "#d9e6e3", 0.35, image=C.tex_noise("T_weir_cascade", "#d5e3e0", amount=0.18, seed=105, blur=1, streaks=0.8))
     M["sign_g"] = C.material("M_sign_green", "#1f5a3a", 0.5)
     M["sign_w"] = C.material("M_sign_white", "#f2f0ea", 0.5)
     M["text_w"] = C.material("M_text_white", "#f6f3ea", 0.5)
@@ -152,6 +153,11 @@ def river_field(kind, X, Y):
         tx, ty = _meander_dt(t, amp) / RT, np.ones_like(X)
         m = np.hypot(tx, ty)
         tx, ty = tx / m, ty / m
+    elif kind == "widen":                               # transisi kali kecil (tepi -Y) -> sungai (tepi +Y)
+        t = (Y + H) / RT
+        k = NARROW - (NARROW - 1) * smooth01(t, 0.15, 0.85)
+        s = np.abs(X) * k
+        tx, ty = np.zeros_like(X), np.ones_like(X)
     elif kind == "bend":                                # masuk dari tepi -Y, keluar ke tepi +X; poros di (+H, -H)
         dx, dy = X - H, Y + H
         r = np.hypot(dx, dy) + 1e-9
@@ -250,18 +256,22 @@ def river(coll, kind, size=512, seed=0):
         p.use_smooth = p.material_index == 0
     sockets = {"straight": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0)},
                "narrow": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0)},
+               "widen": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0)},
                "bend": {"edge_s": (0, -H, 0), "edge_e": (H, 0, 0)},
                "junction": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0), "edge_w": (-H, 0, 0)}}[kind]
     ww = round(2 * swl, 2)
     width = {"narrow": {"water_width_m": round(ww / NARROW, 2)},
              "junction": {"water_width_m": ww, "branch_water_width_m": round(ww / NARROW, 2)}}.get(kind, {"water_width_m": ww})
     meta = {"tile_m": [RT, RT], "grid": "2 x 2 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
-            "water_level_z_m": WZ, "width_class": "kali kecil (~5 m)" if kind == "narrow" else "sungai (~10 m)",
+            "water_level_z_m": WZ,
+            "width_class": {"narrow": "kali kecil (~5 m)", "widen": "transisi kali kecil (~5 m, tepi -Y) -> sungai (~10 m, tepi +Y)"}.get(kind, "sungai (~10 m)"),
+            "progression": "kampung" if kind == "narrow" else "kampung -> kelurahan" if kind == "widen" else "kelurahan / kecamatan",
             "bank": "tebing tanah %.1f-%.1f m dari garis tengah (kali kecil: setengahnya)" % (BANK_FOOT, BANK_TOP),
-            "flow": {"straight": "-Y -> +Y, kelok S", "narrow": "-Y -> +Y, kelok S", "bend": "masuk tepi -Y, keluar tepi +X",
+            "flow": {"straight": "-Y -> +Y, kelok S", "narrow": "-Y -> +Y, kelok S", "widen": "-Y -> +Y, melebar", "bend": "masuk tepi -Y, keluar tepi +X",
                      "junction": "utama -Y -> +Y; anak sungai (kali kecil) masuk dari tepi -X"}[kind],
             "connects": {"junction": "edge_s/edge_n -> sungai (v01/v02); edge_w -> kali kecil (v04)",
-                         "narrow": "edge_s/edge_n -> kali kecil v04 atau edge_w pertemuan v03"}.get(kind, "edge_* -> sungai v01/v02/v03 (lebar ~10 m)"),
+                         "narrow": "edge_s/edge_n -> kali kecil v04 atau edge_w pertemuan v03",
+                         "widen": "edge_s -> kali kecil v04; edge_n -> sungai v01/v02/v03"}.get(kind, "edge_* -> sungai v01/v02/v03 (lebar ~10 m)"),
             "seamless": "profil tebing identik di setiap tepi; kelok, tepian bergelombang dan riak diredam ke nol di tepi tile",
             "collider": "tidak ada: area air ditandai tidak bisa dilewati di grid game",
             "known_issues": ["Tekstur air di-bake per tile (512 px): riak tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
@@ -270,18 +280,177 @@ def river(coll, kind, size=512, seed=0):
     return dict(visual=ob, collider=None, sockets=sockets, preview=preview_ground(-1.6), meta=meta)
 
 
+# ---------------------------------------------------------------- sungai besar bertalud (tile 32 m) + transisi
+RT2, H2 = 32.0, 16.0      # tile sungai besar = 4 x 4 tile jalan
+WZ_BIG = -1.2             # muka air sungai besar (lebih rendah: turun lewat bendung di tile transisi)
+T_FOOT, T_TOP, T_PATH = 10.5, 12.0, 13.5   # kaki talud, bibir talud, tepi jalan inspeksi (m dari garis tengah)
+T_BED = -1.8
+WEIR_T = 0.8              # posisi bendung di tile transisi (0..1 sepanjang arus)
+
+
+def talud_bed(d):
+    """Penampang sungai besar: talud beton miring 1.5 m (z 0 -> -1.8), dasar melengkung sampai -2.6."""
+    d = np.abs(np.asarray(d, np.float64))
+    slope = T_BED * (T_TOP - d) / (T_TOP - T_FOOT)
+    u = np.clip(d / T_FOOT, 0, 1)
+    inner = T_BED - 0.8 * (1 - u * u)
+    return np.where(d >= T_TOP, 0.0, np.where(d >= T_FOOT, slope, inner))
+
+
+def big_field(kind, X, Y):
+    """Tinggi tanah, bobot talud c (0 = tebing alami, 1 = talud beton) dan muka air per titik."""
+    t = (Y + H2) / RT2
+    if kind == "big":
+        c = np.ones_like(X)
+        h = talud_bed(X)
+        wz = np.full_like(X, WZ_BIG)
+        k = np.full_like(X, 0.5)
+    else:                                                # "big_transition": sungai 10 m (tepi -Y) -> sungai besar (tepi +Y)
+        k = 1 - 0.5 * smooth01(t, 0.0, 0.55)
+        c = smooth01(t, 0.5, 0.85)
+        dn = np.abs(X) * k + _bank_noise(X, Y * 0.5) * (1 - c)
+        h = (1 - c) * river_bed(dn) + c * talud_bed(X)
+        yw = H2 * (2 * WEIR_T - 1) + 0.3
+        wz = np.where(Y < yw, WZ, WZ_BIG)
+    return h, c, wz, k, t
+
+
+def river_big(coll, kind, size=1024, seed=0):
+    M = mats()
+    px = RT2 / size
+    cols = -H2 + (np.arange(size) + 0.5) * px
+    rows = H2 - (np.arange(size) + 0.5) * px
+    X, Y = np.meshgrid(cols, rows)
+    h, c, wz, k, t = big_field(kind, X, Y)
+    dX = np.abs(X)
+    edge_d = np.minimum(H2 - dX, H2 - np.abs(Y))
+    fade = smooth01(edge_d, 0.3, 1.8)
+    depth = np.maximum(wz - h, 0)
+    # garis air per baris (jarak dari garis tengah ke titik pertama yang kering) -> jarak bertanda untuk bake
+    wet = depth > 0
+    dwl = np.where(wet.any(1), (np.argmax(~wet[:, size // 2:], axis=1) + 0.5) * px, 0.0)
+    sd = dX - dwl[:, None]
+
+    # ---- tekstur tanah: rumput, tanah tebing alami, talud beton berblok, jalan inspeksi, lumut di bawah air
+    gr = TR.grass([0.50, 0.55, 0.24], size=size, seed=81 + seed, dry_amt=0.3)
+    so = TR.soil_bank(size=size, seed=82 + seed)
+    tc = TR.concrete("#a7a297", size=size, seed=83 + seed, stain=0.25, speck=0.12)
+    pc = TR.concrete("#bdb7ab", size=size, seed=84 + seed, stain=0.08, speck=0.06)
+    nb = TR.fbm(size, 320 + seed, base=12, octaves=4)
+    edge_soil = 6.75 + (nb - 0.5) * 0.9 * fade
+    m_soil = (1 - smooth01(dX * k, edge_soil - 0.35, edge_soil + 0.35)) * (1 - c)
+    m_tal = c * (1 - smooth01(dX, T_TOP - 0.03, T_TOP + 0.03))
+    m_path = c * smooth01(dX, T_TOP - 0.03, T_TOP + 0.03) * (1 - smooth01(dX, T_PATH - 0.03, T_PATH + 0.03))
+    jy = (np.abs(((Y + H2) % 2.0) - 1.0) > 0.975).astype(np.float64)          # nat blok talud tiap 2 m
+    jx = (np.abs(dX - (T_FOOT + T_TOP) / 2) < 0.025).astype(np.float64)
+    joint = np.clip(jy + jx, 0, 1) * (dX > T_FOOT) * (dX < T_TOP)
+    tcol = tc["col"] * (1 - 0.35 * joint[..., None])
+    pj = (np.abs(((Y + H2) % 1.5) - 0.75) > 0.735).astype(np.float64) * m_path   # nat pelat jalan inspeksi
+    col = gr["col"]
+    col = col * (1 - m_soil[..., None]) + so["col"] * m_soil[..., None]
+    col = col * (1 - m_tal[..., None]) + tcol * m_tal[..., None]
+    col = col * (1 - m_path[..., None]) + pc["col"] * (1 - 0.3 * pj[..., None]) * m_path[..., None]
+    msub = np.clip(depth / 0.3, 0, 1) * 0.85
+    under = TR.srgb("#4d4634") * (1 - c[..., None]) + TR.srgb("#4f5a3e") * c[..., None]   # lumpur / lumut talud
+    col = col * (1 - msub[..., None]) + under * msub[..., None]
+    rough = gr["rough"] * (1 - m_soil - m_tal - m_path) + so["rough"] * m_soil + tc["rough"] * m_tal + pc["rough"] * m_path
+    hgt = gr["height"] * (1 - m_soil - m_tal - m_path) + so["height"] * m_soil + (tc["height"] - 0.6 * joint) * m_tal + pc["height"] * m_path
+    mg = TR.pbr("M_river_ground_" + kind, {"col": col, "rough": rough, "height": hgt}, normal=0.5, relief=5)
+
+    # ---- air: metode sama + riak + buih bendung
+    ux, uy = np.zeros_like(X, np.float32), -np.ones_like(X, np.float32)
+    wcol, wrough, wnrm = AK.bake(sd, ux, uy, depth, px, 0.0, seed=91 + seed, fade=fade, grain_m=0.12, nrm_k=22.0)
+    crest, wave_h = _waves(X, Y, t, depth, fade, seed, n_waves=20)
+    hi = (0.20 * crest)[..., None]
+    wcol = wcol * (1 - hi) + TR.srgb("#cfe3e0") * hi
+    wcol = wcol * (1 - 0.06 * np.clip(-wave_h, 0, 1))[..., None]
+    gyh, gxh = np.gradient(wave_h * 0.5)
+    nv = wnrm * 2 - 1 + np.stack([-gxh * 10.0, gyh * 10.0, np.zeros_like(gxh)], -1)
+    nv /= np.linalg.norm(nv, axis=-1, keepdims=True)
+    wnrm = nv * 0.5 + 0.5
+    wrough = np.clip(wrough + 0.25 * crest[..., None], 0, 1)
+    yw = H2 * (2 * WEIR_T - 1)
+    if kind == "big_transition":                         # buih putih di bawah bendung, memudar ke hilir
+        fn = TR.fbm(size, 530 + seed, base=40, octaves=4)
+        dy = Y - (yw + 0.3)
+        fb = np.where(dy > 0, np.exp(-dy / 2.2), 0) * np.clip((fn - 0.25) * 2.2, 0, 1) * (depth > 0.05)
+        fb = np.clip(fb * 1.3, 0, 1)
+        wcol = wcol * (1 - fb[..., None]) + TR.srgb("#eef2ee") * fb[..., None]
+        wrough = np.clip(wrough + 0.6 * fb[..., None], 0, 1)
+    mw = AK.make_material("M_river_water_" + kind, "T_river_water_" + kind, wcol, wrough, wnrm)
+
+    # ---- mesh tanah: grid 0.5 m melintang (kena tepat bibir/kaki talud), 4 m (lurus) / 1 m (transisi) memanjang
+    mb = C.MB("river_" + kind, tex_m=RT2)
+    gx = np.linspace(-H2, H2, 65)
+    gy = np.linspace(-H2, H2, 9 if kind == "big" else 33)
+    GX, GY = np.meshgrid(gx, gy)
+    Z = big_field(kind, GX, GY)[0]
+    for j in range(len(gy) - 1):
+        for i in range(len(gx) - 1):
+            q = [(GX[j, i], GY[j, i], Z[j, i]), (GX[j, i + 1], GY[j, i + 1], Z[j, i + 1]),
+                 (GX[j + 1, i + 1], GY[j + 1, i + 1], Z[j + 1, i + 1]), (GX[j + 1, i], GY[j + 1, i], Z[j + 1, i])]
+            f = mb.face_uv(q, [((p[0] + H2) / RT2, (p[1] + H2) / RT2) for p in q], mg)
+            f.smooth = True
+    def wquad(y0, y1, z):
+        mb.face_uv([(-H2, y0, z), (H2, y0, z), (H2, y1, z), (-H2, y1, z)],
+                   [(0, (y0 + H2) / RT2), (1, (y0 + H2) / RT2), (1, (y1 + H2) / RT2), (0, (y1 + H2) / RT2)], mw)
+    if kind == "big":
+        wquad(-H2, H2, WZ_BIG)
+        rail_y0 = -H2
+    else:
+        wquad(-H2, yw + 0.3, WZ)
+        wquad(yw + 0.3, H2, WZ_BIG)
+        # bendung: mercu beton melintang + tirai air terjun (menghadap hilir +Y)
+        mb.box(-T_TOP + 0.1, yw - 0.35, -2.6, T_TOP - 0.1, yw + 0.3, WZ + 0.05, M["bridge"], sides="-y+y")
+        mb.face_dir([(-11.7, yw + 0.31, WZ), (11.7, yw + 0.31, WZ), (11.0, yw + 0.31, WZ_BIG), (-11.0, yw + 0.31, WZ_BIG)],
+                    M["cascade"], (0, 1, 0))
+        rail_y0 = -H2 + RT2 * 0.8
+    # pagar pipa di bibir talud + lubang pembuangan (drainase) di talud
+    for sx in (-1, 1):
+        xr = sx * (T_TOP + 0.2)
+        ys = np.clip(np.arange(rail_y0, H2 + 0.01, 2.0), -H2 + 0.1, H2 - 0.1)   # tiang tidak keluar dari tile
+        for y in ys:
+            mb.box(xr - 0.08, y - 0.08, 0, xr + 0.08, y + 0.08, 1.0, M["bridge"])
+        for zz in (0.55, 0.92):
+            mb.box(xr - 0.035, ys[0], zz, xr + 0.035, ys[-1], zz + 0.06, M["galv"], sides="-y+x+y-x")
+        for y in np.arange(rail_y0 + 4.0, H2 - 1.0, 8.0):
+            dd = T_TOP - 1.5 * 0.45 / 1.8
+            mb.box(sx * dd - 0.22, y - 0.22, -0.65, sx * dd + 0.22, y + 0.22, -0.25, M["dark"], sides="-y+x+y-x")
+    ob = mb.finish(coll)
+    ob.location = (0, 0, 0)
+    for p in ob.data.polygons:
+        p.use_smooth = p.material_index == 0
+    meta = {"tile_m": [RT2, RT2], "grid": "4 x 4 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
+            "water_level_z_m": WZ_BIG if kind == "big" else {"upstream_-Y": WZ, "downstream_+Y": WZ_BIG},
+            "water_width_m": 22.0 if kind == "big" else {"upstream_-Y": round(2 * _waterline(), 2), "downstream_+Y": 22.0},
+            "width_class": "sungai besar bertalud (~22 m)" if kind == "big" else "transisi sungai (~10 m, tepi -Y) -> sungai besar (~22 m, tepi +Y)",
+            "progression": "kota" if kind == "big" else "kecamatan -> kota",
+            "section": "talud beton miring %.1f-%.1f m dari garis tengah, jalan inspeksi beton sampai %.1f m, pagar pipa di bibir talud" % (T_FOOT, T_TOP, T_PATH),
+            "flow": "-Y -> +Y",
+            "connects": "edge_s/edge_n -> sungai besar v07 atau tepi +Y transisi v06" if kind == "big" else
+                        "edge_s -> sungai v01 (tile 16 m, origin di (0, -24) relatif tile ini); edge_n -> sungai besar v07",
+            "seamless": "penampang identik di tepi tile; riak/buih diredam ke nol di tepi",
+            "collider": "tidak ada: area air ditandai tidak bisa dilewati di grid game",
+            "known_issues": ["Tekstur air di-bake per tile (1024 px): riak tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
+                             "Tile 32 m: grid game harus menyediakan slot 4 x 4 tile jalan."]}
+    if kind == "big_transition":
+        meta["weir"] = "bendung beton di y = %.1f m: muka air turun %.1f -> %.1f m, buih di hilir; tirai air terjun menghadap +Y" % (yw, WZ, WZ_BIG)
+    return dict(visual=ob, collider=None, sockets={"edge_s": (0, -H2, 0), "edge_n": (0, H2, 0)}, preview=preview_ground(-2.8), meta=meta)
+
+
 # ================================================================ JEMBATAN (ENV-010)
-def _arch(x, rise=0.45):
-    x = np.clip(np.abs(x) / H, 0, 1)
+def _arch(x, rise=0.45, half=H):
+    x = np.clip(np.abs(x) / half, 0, 1)
     return rise * 0.5 * (1 + np.cos(math.pi * x))
 
 
-def bridge_road(coll):
-    """Jembatan beton untuk jalan 8 m (aspal 5 m + trotoar 1.5 m), bentang 16 m sepanjang X, dek sedikit melengkung."""
+def bridge_road(coll, span=RT, rise=0.45, piers=(0.0,), abut=6.2, pier_z=-1.5, abut_z=-1.0):
+    """Jembatan beton untuk jalan 8 m (aspal 5 m + trotoar 1.5 m), bentang `span` sepanjang X, dek sedikit melengkung."""
     M = mats()
     RW, SW, CH, AZ = K.RW, K.SW, K.CURB_H, K.AZ
+    hs = span / 2
     mb = C.MB("bridge_road", tex_m=4.0)
-    seg = [(-H + i, -H + i + 1) for i in range(int(RT))]
+    seg = [(-hs + i, -hs + i + 1) for i in range(int(span))]
     hw = RW + SW
     for (x0, x1) in seg:
         mb.face([(x0, -RW, AZ), (x1, -RW, AZ), (x1, RW, AZ), (x0, RW, AZ)], M["asphalt"])
@@ -293,18 +462,18 @@ def bridge_road(coll):
         mb.box(x0, -hw - 0.15, -0.35, x1, hw + 0.15, 0.0, M["bridge"], sides="-y+y", top=False, bottom=True)
         # marka putus 2 m / jeda 2 m, selaras dengan tile jalan (dash pada -7..-5, -3..-1, 1..3, 5..7)
         c = (x0 + x1) / 2
-        if ((c + H) % 4.0) >= 1.0 and ((c + H) % 4.0) <= 3.0:
+        if ((c + hs) % 4.0) >= 1.0 and ((c + hs) % 4.0) <= 3.0:
             mb.face([(x0, -0.07, AZ + 0.003), (x1, -0.07, AZ + 0.003), (x1, 0.07, AZ + 0.003), (x0, 0.07, AZ + 0.003)], M["mark"])
     # nat paving trotoar tiap 1 m
-    for xi in range(-int(H) + 1, int(H)):
+    for xi in range(-int(hs) + 1, int(hs)):
         for s in (-1, 1):
             ya, yb = sorted((s * RW, s * hw))
             mb.face([(xi - 0.015, ya, CH + 0.002), (xi + 0.015, ya, CH + 0.002), (xi + 0.015, yb, CH + 0.002), (xi - 0.015, yb, CH + 0.002)], M["joint"])
     # pagar: tiang beton tiap 2 m + 2 pipa putih, pilar ujung lebih besar
     for s in (-1, 1):
         yr = s * (hw + 0.02)
-        for xi in range(-int(H), int(H) + 1, 2):
-            big = abs(xi) in (6, 8)
+        for xi in range(-int(hs), int(hs) + 1, 2):
+            big = abs(xi) in (int(hs) - 2, int(hs))
             r = 0.2 if big else 0.09
             mb.box(xi - r, yr - r, CH, xi + r, yr + r, 1.05 if big else 0.95, M["bridge"] if big else M["rail_w"])
         for (x0, x1) in seg:
@@ -312,23 +481,26 @@ def bridge_road(coll):
                 mb.box(x0, yr - 0.04, zz, x1, yr + 0.04, zz + 0.07, M["rail_w"], sides="-y+y")
     # lengkung dek: geser semua verteks dek mengikuti _arch(x)
     for v in mb.bm.verts:
-        v.co.z += float(_arch(v.co.x))
-    # pilar tengah + kepala jembatan (abutment) di tebing
-    zb0 = float(_arch(0.0)) - 0.35
-    mb.box(-0.35, -hw + 0.3, -1.5, 0.35, hw - 0.3, zb0, M["bridge"], sides="-y+x+y-x", top=False)
+        v.co.z += float(_arch(v.co.x, rise, hs))
+    # pilar (dinding pilar + kolom bulat di kedua ujung) + kepala jembatan (abutment) di tebing
+    for xp in piers:
+        zb0 = float(_arch(xp, rise, hs)) - 0.35
+        mb.box(xp - 0.35, -hw + 0.3, pier_z, xp + 0.35, hw - 0.3, zb0, M["bridge"], sides="-y+x+y-x", top=False)
+        for s in (-1, 1):
+            mb.cyl(0.35, pier_z, zb0, M["bridge"], seg=10, M=Matrix.Translation((xp, s * (hw - 0.3), 0)), top=False, smooth=True)
     for s in (-1, 1):
-        mb.cyl(0.35, -1.5, zb0, M["bridge"], seg=10, M=Matrix.Translation((0, s * (hw - 0.3), 0)), top=False, smooth=True)
-    for s in (-1, 1):
-        xa = s * 6.2
-        zt = float(_arch(xa)) - 0.35
-        mb.box(xa - 0.4, -hw - 0.15, -1.0, xa + 0.4, hw + 0.15, zt, M["bridge"], sides="-y+x+y-x", top=False)
+        xa = s * abut
+        zt = float(_arch(xa, rise, hs)) - 0.35
+        mb.box(xa - 0.4, -hw - 0.15, abut_z, xa + 0.4, hw + 0.15, zt, M["bridge"], sides="-y+x+y-x", top=False)
     ob = mb.finish(coll)
     ob.location = (0, 0, 0)
-    col = C.make_collider(ob, "bridge_collider", coll, dims=(RT, 2 * hw + 0.3, 1.5))
-    return dict(visual=ob, collider=col, sockets={"edge_w": (-H, 0, 0), "edge_e": (H, 0, 0)}, preview=preview_ground(-1.5), meta={
-        "span_m": RT, "road_width_m": 2 * RW, "sidewalk_width_m": SW, "deck_rise_m": 0.45,
-        "place_on": "dn_env_river_modular_l00_v01 dengan origin sama (sungai sepanjang Y, jembatan sepanjang X)",
-        "snap": "ujung dek z = 0 di x = +-8 m, menyambung dengan tile jalan lurus (marka putus selaras)"})
+    col = C.make_collider(ob, "bridge_collider", coll, dims=(span, 2 * hw + 0.3, 1.5))
+    big = span > RT
+    return dict(visual=ob, collider=col, sockets={"edge_w": (-hs, 0, 0), "edge_e": (hs, 0, 0)}, preview=preview_ground(pier_z), meta={
+        "span_m": span, "road_width_m": 2 * RW, "sidewalk_width_m": SW, "deck_rise_m": rise, "piers_x_m": list(piers),
+        "place_on": ("dn_env_river_modular_l00_v07 (sungai besar bertalud)" if big else "dn_env_river_modular_l00_v01")
+                    + " dengan origin sama (sungai sepanjang Y, jembatan sepanjang X)",
+        "snap": "ujung dek z = 0 di x = +-%g m, menyambung dengan tile jalan lurus (marka putus selaras)" % hs})
 
 
 def bridge_foot(coll):

@@ -83,6 +83,9 @@
   "road_width_m": 5.0,
   "sidewalk_width_m": 1.5,
   "deck_rise_m": 0.45,
+  "piers_x_m": [
+    0.0
+  ],
   "place_on": "dn_env_river_modular_l00_v01 dengan origin sama (sungai sepanjang Y, jembatan sepanjang X)",
   "snap": "ujung dek z = 0 di x = +-8 m, menyambung dengan tile jalan lurus (marka putus selaras)"
 }

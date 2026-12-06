@@ -1,0 +1,103 @@
+{
+  "name": "dn_env_river_modular_l00_v06",
+  "category": "ENV",
+  "slug": "river_modular",
+  "level": "l00",
+  "variant": "v06",
+  "files": {
+    "blend": "dn_env_river_modular_l00_v06.blend",
+    "glb": "dn_env_river_modular_l00_v06.glb",
+    "preview": "dn_env_river_modular_l00_v06_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -16.0,
+      -16.0,
+      -2.6
+    ],
+    "max": [
+      16.0,
+      16.0,
+      1.0
+    ],
+    "size": [
+      32.0,
+      32.0,
+      3.6
+    ]
+  },
+  "triangles": {
+    "visual": 4248,
+    "collider": 0
+  },
+  "submeshes": [
+    "dn_env_river_modular_l00_v06_visual"
+  ],
+  "materials": [
+    "M_river_ground_big_transition",
+    "M_river_water_big_transition",
+    "M_bridge_concrete",
+    "M_weir_cascade",
+    "M_galvanized",
+    "M_dark_plastic"
+  ],
+  "material_count": 6,
+  "textures": {
+    "T_river_ground_big_transition_col": "1024x1024",
+    "T_river_ground_big_transition_rough": "1024x1024",
+    "T_river_ground_big_transition_nrm": "1024x1024",
+    "T_river_water_big_transition_col": "1024x1024",
+    "T_river_water_big_transition_rough": "1024x1024",
+    "T_river_water_big_transition_nrm": "1024x1024",
+    "T_bridge_concrete_col": "512x512",
+    "T_bridge_concrete_rough": "512x512",
+    "T_bridge_concrete_nrm": "512x512",
+    "T_weir_cascade": "512x512"
+  },
+  "collider": "tidak ada: area air ditandai tidak bisa dilewati di grid game",
+  "sockets": {
+    "edge_n": [
+      0.0,
+      16.0,
+      0.0
+    ],
+    "edge_s": [
+      0.0,
+      -16.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import.",
+    "Tekstur air di-bake per tile (1024 px): riak tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
+    "Tile 32 m: grid game harus menyediakan slot 4 x 4 tile jalan."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-011",
+  "description": "Sungai modular tile 32x32 m: transisi sungai ~10 m -> sungai besar bertalud ~22 m, bendung beton + buih",
+  "tile_m": [
+    32.0,
+    32.0
+  ],
+  "grid": "4 x 4 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
+  "water_level_z_m": {
+    "upstream_-Y": -0.4,
+    "downstream_+Y": -1.2
+  },
+  "water_width_m": {
+    "upstream_-Y": 10.15,
+    "downstream_+Y": 22.0
+  },
+  "width_class": "transisi sungai (~10 m, tepi -Y) -> sungai besar (~22 m, tepi +Y)",
+  "progression": "kecamatan -> kota",
+  "section": "talud beton miring 10.5-12.0 m dari garis tengah, jalan inspeksi beton sampai 13.5 m, pagar pipa di bibir talud",
+  "flow": "-Y -> +Y",
+  "connects": "edge_s -> sungai v01 (tile 16 m, origin di (0, -24) relatif tile ini); edge_n -> sungai besar v07",
+  "seamless": "penampang identik di tepi tile; riak/buih diredam ke nol di tepi",
+  "weir": "bendung beton di y = 9.6 m: muka air turun -0.4 -> -1.2 m, buih di hilir; tirai air terjun menghadap +Y"
+}
