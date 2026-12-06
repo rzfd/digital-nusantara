@@ -1,0 +1,104 @@
+{
+  "name": "dn_biz_minimarket_l00_v01",
+  "category": "BIZ",
+  "slug": "minimarket",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_minimarket_l00_v01.blend",
+    "glb": "dn_biz_minimarket_l00_v01.glb",
+    "preview": "dn_biz_minimarket_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -6.25,
+      -9.6,
+      0.0
+    ],
+    "max": [
+      6.25,
+      9.6,
+      5.3
+    ],
+    "size": [
+      12.5,
+      19.2,
+      5.3
+    ]
+  },
+  "triangles": {
+    "visual": 998,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_minimarket_l00_v01_visual",
+    "dn_biz_minimarket_l00_v01_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_modern_white",
+    "M_alu_dark",
+    "M_glass_modern",
+    "M_steel",
+    "M_brand_blue",
+    "M_brand_red",
+    "M_brand_yellow",
+    "M_text_white",
+    "M_concrete_slab",
+    "M_paint_navy",
+    "M_screen_black",
+    "M_galon_blue",
+    "M_asphalt",
+    "M_parking_line",
+    "M_ac_unit",
+    "M_dark_plastic",
+    "M_water_tank"
+  ],
+  "material_count": 18,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_biz_minimarket_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -2.8,
+      -8.3,
+      0.0
+    ],
+    "fiber": [
+      5.8,
+      -5.2,
+      4.0
+    ],
+    "parking": [
+      0.0,
+      -10.8,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-003",
+  "description": "Minimarket 12x11 m: etalase kaca penuh, pita brand biru-merah MINIMART NUSA (fiktif), kanopi, ATM, parkir",
+  "footprint_m": [
+    12.4,
+    19.2
+  ],
+  "brand": "fiktif (MINIMART NUSA)",
+  "contract": "B2B minimarket: POS/QRIS fiktif + CCTV"
+}

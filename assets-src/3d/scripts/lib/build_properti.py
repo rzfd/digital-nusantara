@@ -502,15 +502,26 @@ def klinik(coll, loc):
     sign = C.material("M_sign_white", "#f4f2ec", 0.5)
     red = C.material("M_cross_red", "#c8322b", 0.5)
     txt = C.material("M_sign_text_dark", "#2a3b57", 0.5)
+    post = C.material("M_sign_post", "#8d9396", 0.5, metal=0.5)
+
     def extra(mb, w, d, zt, door_u):
-        F = BR.facade_M("front", w, d)
-        mb.box(-1.0, -0.14, zt - 1.05, 3.2, -0.02, zt - 0.35, sign, F, sides="-y+x-x")
-        tm = C.text_mesh("KLINIK", size=0.5, extrude=0.015)
-        T = F @ Matrix.Translation((1.35, -0.16, zt - 0.7)) @ Matrix.Rotation(math.radians(90), 4, "X")
+        # Papan nama berkaki dua di halaman depan, di kanan teras. Papan di dinding tertutup
+        # teritis 0.9 m dari sudut CAM_ISO (kasus yang sama dengan kantor ISP L1 di repo).
+        F = BR.facade_M("front", w, d)          # u sepanjang fasad depan, -y = keluar dari dinding
+        su, sy = door_u + 4.5, -2.4             # tengah papan (u), jarak dari dinding (m)
+        bw, z0, z1 = 1.4, 1.15, 1.9             # setengah lebar papan, bawah/atas papan
+        for pu in (su - bw + 0.15, su + bw - 0.15):
+            mb.box(pu - 0.04, sy - 0.04, 0, pu + 0.04, sy + 0.04, z1 + 0.05, post, F)
+        mb.box(su - bw, sy - 0.03, z0, su + bw, sy + 0.03, z1, sign, F, sides="-y+y+x-x")
+        mb.box(su - bw, sy - 0.035, z0, su + bw, sy - 0.03, z0 + 0.06, red, F, sides="-y")   # lis merah bawah
+        # salib merah di kiri papan
+        cu, cz = su - bw + 0.42, (z0 + z1) / 2 + 0.02
+        mb.box(cu - 0.08, sy - 0.05, cz - 0.26, cu + 0.08, sy - 0.03, cz + 0.26, red, F, sides="-y+x-x")
+        mb.box(cu - 0.26, sy - 0.05, cz - 0.08, cu + 0.26, sy - 0.03, cz + 0.08, red, F, sides="-y")
+        tm = C.text_mesh("KLINIK", size=0.4, extrude=0.015)
+        T = F @ Matrix.Translation((su + 0.3, sy - 0.035, (z0 + z1) / 2 + 0.02)) @ Matrix.Rotation(math.radians(90), 4, "X")
         mb.add_mesh(tm, txt, T)
         bpy.data.meshes.remove(tm)
-        mb.box(-0.85, -0.17, zt - 0.95, -0.25, -0.14, zt - 0.45, red, F, sides="-y")
-        mb.box(-0.68, -0.18, zt - 1.0, -0.42, -0.15, zt - 0.4, red, F, sides="-y")
     import bpy
     ob, col = BR.build_house("klinik_a", coll, MR, w=10.0, d=8.0, roof="t", wall="wall2", porch=True, loc=loc, extra=extra)
     col.name = "klinik_a_collider"

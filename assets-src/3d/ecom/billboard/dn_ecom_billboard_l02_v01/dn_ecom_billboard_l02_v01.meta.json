@@ -1,0 +1,73 @@
+{
+  "name": "dn_ecom_billboard_l02_v01",
+  "category": "ECOM",
+  "slug": "billboard",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_ecom_billboard_l02_v01.blend",
+    "glb": "dn_ecom_billboard_l02_v01.glb",
+    "preview": "dn_ecom_billboard_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -3.2,
+      -0.825,
+      0.0
+    ],
+    "max": [
+      3.2,
+      0.825,
+      10.22
+    ],
+    "size": [
+      6.4,
+      1.65,
+      10.22
+    ]
+  },
+  "triangles": {
+    "visual": 1976,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_ecom_billboard_l02_v01_visual",
+    "dn_ecom_billboard_l02_v01_collider"
+  ],
+  "materials": [
+    "M_galvanized",
+    "M_brand_blue",
+    "M_text_white",
+    "M_brand_yellow",
+    "M_led_glow"
+  ],
+  "material_count": 5,
+  "textures": {},
+  "collider": "box sederhana 'dn_ecom_billboard_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "front": [
+      0.0,
+      -2.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ECOM-009",
+  "description": "Iklan ADS L2: billboard cetak 6x3 m tiang tunggal, catwalk + lampu sorot",
+  "upgrade_family": "ADS",
+  "tier": "L2 Billboard",
+  "panel_m": [
+    6.0,
+    3.0
+  ],
+  "height_m": 10.2,
+  "brand": "fiktif (NUSANTARA NET)"
+}

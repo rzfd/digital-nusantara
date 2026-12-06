@@ -1,0 +1,102 @@
+{
+  "name": "dn_biz_bank_branch_l00_v01",
+  "category": "BIZ",
+  "slug": "bank_branch",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_bank_branch_l00_v01.blend",
+    "glb": "dn_biz_bank_branch_l00_v01.glb",
+    "preview": "dn_biz_bank_branch_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -7.498,
+      -10.4,
+      0.0
+    ],
+    "max": [
+      7.498,
+      10.4,
+      8.95
+    ],
+    "size": [
+      14.996,
+      20.8,
+      8.95
+    ]
+  },
+  "triangles": {
+    "visual": 1872,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_bank_branch_l00_v01_visual",
+    "dn_biz_bank_branch_l00_v01_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_modern_white",
+    "M_alu_dark",
+    "M_glass_modern",
+    "M_steel",
+    "M_paint_navy",
+    "M_paint_gold",
+    "M_concrete_slab",
+    "M_screen_black",
+    "M_galvanized",
+    "M_cloth_flag_red",
+    "M_cloth_flag_white",
+    "M_asphalt",
+    "M_parking_line",
+    "M_ac_unit",
+    "M_dark_plastic"
+  ],
+  "material_count": 16,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_biz_bank_branch_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -8.9,
+      0.0
+    ],
+    "fiber": [
+      6.3,
+      5.2,
+      6.5
+    ],
+    "parking": [
+      0.0,
+      -12.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-008",
+  "description": "Bank cabang 2 lantai: portiko 4 kolom, pita navy-emas BANK NUSA (fiktif), ATM 24 jam, tiang bendera, parkir",
+  "footprint_m": [
+    13.6,
+    20.8
+  ],
+  "brand": "fiktif (BANK NUSA)",
+  "contract": "B2B bank: link redundan + SLA (simulasi fiktif, tanpa data bank asli)"
+}
