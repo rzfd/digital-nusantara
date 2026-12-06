@@ -1,0 +1,101 @@
+{
+  "name": "dn_env_balai_rw_l00_v01",
+  "category": "ENV",
+  "slug": "balai_rw",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_env_balai_rw_l00_v01.blend",
+    "glb": "dn_env_balai_rw_l00_v01.glb",
+    "preview": "dn_env_balai_rw_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -6.462,
+      -7.45,
+      0.0
+    ],
+    "max": [
+      6.462,
+      4.712,
+      7.068
+    ],
+    "size": [
+      12.924,
+      12.162,
+      7.068
+    ]
+  },
+  "triangles": {
+    "visual": 2414,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_balai_rw_l00_v01_visual",
+    "dn_env_balai_rw_l00_v01_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_porch_tile",
+    "M_wall_bone",
+    "M_window_frame",
+    "M_glass",
+    "M_wall_dado",
+    "M_roster_dark",
+    "M_fascia",
+    "M_post_white",
+    "M_roof_terracotta",
+    "M_ridge_terracotta",
+    "M_plastic_chair",
+    "M_table_wood",
+    "M_whiteboard",
+    "M_notice_cork",
+    "M_galvanized",
+    "M_sign_green",
+    "M_text_white",
+    "M_cloth_flag_red",
+    "M_cloth_flag_white"
+  ],
+  "material_count": 20,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_bone_col": "512x512",
+    "T_wall_bone_rough": "512x512",
+    "T_wall_bone_nrm": "512x512",
+    "T_roof_terracotta_col": "1024x1024",
+    "T_roof_terracotta_rough": "1024x1024",
+    "T_roof_terracotta_nrm": "1024x1024"
+  },
+  "collider": "box sederhana 'dn_env_balai_rw_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -6.65,
+      0.0
+    ],
+    "fiber": [
+      5.7,
+      3.35,
+      3.2
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-007",
+  "description": "Balai warga RW: pendopo semi-terbuka 11x7.5 m, atap limas terakota, kursi plastik, papan nama, tiang bendera",
+  "footprint_m": [
+    11.0,
+    7.5
+  ],
+  "roof": "limas terakota",
+  "open_sides": "depan terbuka, samping setengah tinggi"
+}

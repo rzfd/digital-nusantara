@@ -1,0 +1,98 @@
+{
+  "name": "dn_env_house_modern_l00_v02",
+  "category": "ENV",
+  "slug": "house_modern",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_env_house_modern_l00_v02.blend",
+    "glb": "dn_env_house_modern_l00_v02.glb",
+    "preview": "dn_env_house_modern_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -4.52,
+      -6.635,
+      0.0
+    ],
+    "max": [
+      4.52,
+      6.635,
+      8.65
+    ],
+    "size": [
+      9.04,
+      13.27,
+      8.65
+    ]
+  },
+  "triangles": {
+    "visual": 740,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_house_modern_l00_v02_visual",
+    "dn_env_house_modern_l00_v02_collider"
+  ],
+  "materials": [
+    "M_plinth",
+    "M_wall_modern_white",
+    "M_concrete_slab",
+    "M_wall_modern_grey",
+    "M_alu_dark",
+    "M_glass_modern",
+    "M_wood_slat",
+    "M_steel",
+    "M_ac_unit",
+    "M_fence_black",
+    "M_water_tank",
+    "M_solar_heater",
+    "M_carport_floor"
+  ],
+  "material_count": 13,
+  "textures": {
+    "T_plinth_col": "512x512",
+    "T_plinth_rough": "512x512",
+    "T_plinth_nrm": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_wood_slat_col": "512x512",
+    "T_wood_slat_rough": "512x512",
+    "T_wood_slat_nrm": "512x512",
+    "T_carport_floor": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_house_modern_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      -0.3,
+      -5.8,
+      0.0
+    ],
+    "fiber": [
+      -3.8,
+      -3.8,
+      3.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-003",
+  "description": "Rumah minimalis 2 lantai: lantai atas menjorok di atas carport, atap datar + parapet, kisi kayu, toren + pemanas surya",
+  "footprint_m": [
+    8.0,
+    10.0
+  ],
+  "roof": "atap datar beton + parapet",
+  "floors": 2
+}

@@ -1,0 +1,85 @@
+{
+  "name": "dn_env_mushola_l00_v01",
+  "category": "ENV",
+  "slug": "mushola",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_env_mushola_l00_v01.blend",
+    "glb": "dn_env_mushola_l00_v01.glb",
+    "preview": "dn_env_mushola_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -5.378,
+      -6.025,
+      0.0
+    ],
+    "max": [
+      5.378,
+      6.025,
+      12.8
+    ],
+    "size": [
+      10.756,
+      12.05,
+      12.8
+    ]
+  },
+  "triangles": {
+    "visual": 2376,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_mushola_l00_v01_visual",
+    "dn_env_mushola_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fas_concrete",
+    "M_musholla_wall",
+    "M_trim_green",
+    "M_paint_white",
+    "M_glass",
+    "M_fas_wood_dark",
+    "M_dome_green",
+    "M_sign_green",
+    "M_gold",
+    "M_galvanized"
+  ],
+  "material_count": 10,
+  "textures": {
+    "T_fas_concrete_col": "512x512",
+    "T_fas_concrete_rough": "512x512",
+    "T_fas_concrete_nrm": "512x512",
+    "T_musholla_wall_col": "512x512",
+    "T_musholla_wall_rough": "512x512",
+    "T_musholla_wall_nrm": "512x512",
+    "T_fas_wood_dark_col": "512x512",
+    "T_fas_wood_dark_rough": "512x512",
+    "T_fas_wood_dark_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_mushola_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -7.7,
+      0.0
+    ],
+    "fiber": [
+      4.0,
+      0.0,
+      3.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-006",
+  "description": "Mushola 8x8 m: kubah hijau, menara, teras dengan tangga, papan nama"
+}

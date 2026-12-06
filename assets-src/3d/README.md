@@ -1,4 +1,4 @@
-# assets-src/3d — sumber aset 3D Digital Nusantara (P0)
+# assets-src/3d — sumber aset 3D Digital Nusantara (P0 + kit lingkungan P1)
 
 Aset original untuk vertical slice 3D isometrik (lihat `docs/ASSET_3D_CATALOG.csv` dan `docs/ASSET_3D_UPGRADES.md`).
 Semua model dibuat prosedural dengan script bpy di folder ini (Blender 5.3). Tidak ada aset unduhan, tidak ada generator model AI.
@@ -26,6 +26,10 @@ Penamaan: `dn_<kategori>_<slug>_l<level>_v<varian>`; `l00` = scenery tanpa upgra
   `idle` 48f, `walk` 24f, `carry` 24f, `install_fiber` 48f, `repair_odp` 48f, `ride_motor` 24f (24 fps, loop, tanpa root motion).
   Aset `anim/*` = model teknisi + satu klip; preview-nya grid 2x2 berisi 4 frame klip. Untuk `ride_motor`, taruh root karakter di `socket_rider_root` motor.
 - Jalan modular: tile 8 x 8 m (aspal 5 m + trotoar 1.5 m), socket `edge_*` di tengah tepi untuk snap grid.
+- Kit lingkungan P1 (`dn_kits_env_p1.py`): sungai modular, jembatan dan lahan memakai tile 16 x 16 m (= 2 x 2 tile jalan),
+  pivot di tengah tile, z = 0 = permukaan tanah. Sungai: muka air z = -0.40, profil tebing identik di setiap tepi tile
+  (lurus / belok / pertemuan bisa disambung bebas), tanpa collider (tandai area air di grid game). Jembatan diletakkan di atas
+  `river_modular_v01` dengan origin sama. Tekstur air dibuat dengan metode yang sama dengan sungai peta kampung (`lib/air_kampung.py`).
 
 ## Membangun ulang
 Satu aset per proses Blender headless (hemat memori; jangan jalankan build berat lewat MCP/GUI):

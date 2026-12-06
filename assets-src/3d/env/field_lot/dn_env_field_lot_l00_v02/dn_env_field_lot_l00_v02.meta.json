@@ -1,0 +1,83 @@
+{
+  "name": "dn_env_field_lot_l00_v02",
+  "category": "ENV",
+  "slug": "field_lot",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_env_field_lot_l00_v02.blend",
+    "glb": "dn_env_field_lot_l00_v02.glb",
+    "preview": "dn_env_field_lot_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -8.0,
+      -8.0,
+      -0.354
+    ],
+    "max": [
+      8.0,
+      8.0,
+      1.95
+    ],
+    "size": [
+      16.0,
+      16.0,
+      2.304
+    ]
+  },
+  "triangles": {
+    "visual": 1928,
+    "collider": 0
+  },
+  "submeshes": [
+    "dn_env_field_lot_l00_v02_visual"
+  ],
+  "materials": [
+    "M_lot_ground",
+    "M_rubble",
+    "M_brick_broken",
+    "M_concrete",
+    "M_paint_red",
+    "M_galvanized",
+    "M_sign_white",
+    "M_text_dark",
+    "M_grass_blade",
+    "M_grass_blade_dry",
+    "M_grass_blade_dark"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_lot_ground_col": "512x512",
+    "T_lot_ground_rough": "512x512",
+    "T_lot_ground_nrm": "512x512",
+    "T_rubble_col": "512x512",
+    "T_rubble_rough": "512x512",
+    "T_rubble_nrm": "512x512",
+    "T_concrete": "512x512"
+  },
+  "collider": "tidak ada: lahan datar, tanda sebagai tile bisa dibangun di grid game",
+  "sockets": {
+    "entry": [
+      0.0,
+      -8.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-016",
+  "description": "Lahan kosong 16x16 m: rumput kering + tanah, puing, patok batas, papan TANAH DIJUAL",
+  "tile_m": [
+    16.0,
+    16.0
+  ],
+  "walkable": "ya; lahan kosong siap dibangun (placeholder lot)"
+}
