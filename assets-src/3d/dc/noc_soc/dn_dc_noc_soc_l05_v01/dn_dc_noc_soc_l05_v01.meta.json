@@ -1,0 +1,86 @@
+{
+  "name": "dn_dc_noc_soc_l05_v01",
+  "category": "DC",
+  "slug": "noc_soc",
+  "level": "l05",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_noc_soc_l05_v01.blend",
+    "glb": "dn_dc_noc_soc_l05_v01.glb",
+    "preview": "dn_dc_noc_soc_l05_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -8.075,
+      -5.745,
+      0.0
+    ],
+    "max": [
+      8.075,
+      5.745,
+      4.2
+    ],
+    "size": [
+      16.15,
+      11.49,
+      4.2
+    ]
+  },
+  "triangles": {
+    "visual": 2460,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_noc_soc_l05_v01_visual",
+    "dn_dc_noc_soc_l05_v01_collider"
+  ],
+  "materials": [
+    "M_concrete_slab",
+    "M_raised_floor",
+    "M_wall_panel_light",
+    "M_desk_frame_dark",
+    "M_monitor_bezel",
+    "M_screen_dash_noc",
+    "M_screen_dash_noc2",
+    "M_screen_map",
+    "M_screen_dash_soc",
+    "M_desk_top_light",
+    "M_paint_dc_green"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_raised_floor": "256x256",
+    "T_screen_noc": "512x256",
+    "T_screen_noc2": "512x256",
+    "T_screen_map": "512x256",
+    "T_screen_soc": "512x256"
+  },
+  "collider": "box sederhana 'dn_dc_noc_soc_l05_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -2.0,
+      0.0
+    ],
+    "network": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-011",
+  "description": "NOC L5 National command center",
+  "upgrade_family": "NOC",
+  "tier": "L5 National command center",
+  "contents": "national command center 16x11 m: dinding layar melengkung 5 segmen (30 layar), 18 meja di 3 baris bertingkat",
+  "cutaway": "lantai + dinding +Y dan -X saja (diorama), atap tidak dimodelkan"
+}

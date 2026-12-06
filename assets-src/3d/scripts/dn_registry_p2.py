@@ -105,3 +105,61 @@ def register(reg, mod, _fas):
                          ("ANIM-011", "rack_work", "Bekerja pada rack server")):
         reg("dn_anim_%s_l00_v01" % clip, aid, npc("technician", [clip], clip),
             "Klip animasi '%s' (%s) pada rig bersama dn_rig_human, didemokan dengan model teknisi" % (clip, d))
+
+    # ---- DC (batch 10)
+    dc = lambda fn, *a: (lambda coll: getattr(mod("dn_kits_p1_dc"), fn)(coll, *a))
+    DCT = {1: "L1 Server room", 2: "L2 Mini DC", 3: "L3 Regional DC", 4: "L4 Enterprise DC", 5: "L5 Hyperscale DC"}
+    for lv, d in ((1, "ruang server 8x6 m dengan AC luar"), (2, "mini DC 14x10 m, 4 chiller atap, genset, pagar"),
+                  (3, "regional DC 26x18 m, 6 chiller, 2 genset, trafo, tangki solar, pos satpam"),
+                  (4, "enterprise DC 38x24 m + kantor kaca 3 lantai, 10 chiller, 4 genset, 2 trafo"),
+                  (5, "hyperscale: 2 hall 60x34 m, 18 chiller, 8 genset, 3 trafo, panel surya, kantor 3 lantai")):
+        reg("dn_dc_datacenter_l%02d_v01" % lv, "DC-001", dc("datacenter", lv), "Gedung DATA CENTER %s: %s" % (DCT[lv], d),
+            upgrade_family="DC", tier=DCT[lv])
+    CLT = {1: "L1 Private server", 2: "L2 Private cloud", 3: "L3 Hybrid cloud", 4: "L4 Multi-cloud", 5: "L5 National cloud"}
+    for lv, d in ((1, "kantor 2 lantai, rack terlihat di balik kaca"), (2, "kantor 2 lantai + annex DC + jembatan"),
+                  (3, "kantor 3 lantai + annex + parabola atap"), (4, "kantor 4 lantai + annex + pita provider (fiktif)"),
+                  (5, "menara 7 lantai + 2 hall, genset, trafo, panel surya, helipad")):
+        reg("dn_dc_cloud_partner_l%02d_v01" % lv, "DC-002", dc("cloud_partner", lv), "Gedung cloud partner %s: %s" % (CLT[lv], d),
+            upgrade_family="CLOUD", tier=CLT[lv])
+    fams = (("server", "DC-004", "SERVER", ("Mini PC", "Tower", "Rack-mounted", "Blade", "High-density cluster")),
+            ("storage", "DC-005", "STORAGE", ("HDD", "NAS", "SAN", "All-flash", "Distributed storage")),
+            ("ups", "DC-006", "UPS", ("Mini UPS", "Tower UPS", "Rack UPS", "Industrial UPS", "Redundant UPS")),
+            ("cooling", "DC-007", "COOLING", ("Kipas", "AC", "Precision cooling", "Hot/cold aisle", "Liquid cooling")),
+            ("noc", "DC-011", "NOC", ("Meja monitoring", "Ruang kecil", "Operations center", "NOC + SOC", "National command center")))
+    for fn, aid, fam, tiers in fams:
+        slug = "noc_soc" if fn == "noc" else fn
+        for lv, t in enumerate(tiers, 1):
+            reg("dn_dc_%s_l%02d_v01" % (slug, lv), aid, dc(fn, lv), "%s L%d %s" % (fam, lv, t), upgrade_family=fam, tier="L%d %s" % (lv, t))
+    for name, aid, fn, d in (("server_rack", "DC-003", "server_rack", "Rack server 42U 0.6x1.1x2.0 m, muka campuran, PDU A/B"),
+                             ("generator", "DC-008", "generator", "Genset kontainer silent di pondasi beton"),
+                             ("fuel_tank", "DC-009", "fuel_tank_prop", "Tangki solar horizontal 4 m di bak tanggul beton"),
+                             ("transformer", "DC-010", "transformer_prop", "Trafo listrik dengan sirip radiator, isolator, pagar"),
+                             ("workstation", "DC-012", "workstation", "Meja workstation engineer 2 monitor + kursi"),
+                             ("monitor_wall", "DC-013", "monitor_wall", "Monitor wall 3x3 dengan rangka berdiri"),
+                             ("devops_workstation", "DC-014", "devops_workstation", "Workstation DevOps meja L, 3 monitor, laptop, mini server"),
+                             ("solar_panel", "DC-015", "solar_array", "Panel surya modular 2x5 modul miring 15 derajat")):
+        reg("dn_dc_%s_l00_v01" % name, aid, dc(fn), d)
+
+
+    # ---- BIZ P2 + ECOM P2 (batch 11)
+    be = lambda fn, *a, **k: (lambda coll: getattr(mod("dn_kits_p2_bizecom"), fn)(coll, *a, **k))
+    reg("dn_biz_hotel_l00_v01", "BIZ-006", be("hotel"), "Hotel 7 lantai HOTEL NUSA INDAH (fiktif): lobi kaca, balkon kaca, porte-cochere, papan atap")
+    reg("dn_biz_hospital_l00_v01", "BIZ-007", be("hospital"), "Rumah sakit 4 lantai RS NUSANTARA SEHAT (fiktif): pita kaca, salib merah atap, helipad, sayap IGD + teluk ambulans")
+    reg("dn_biz_bank_hq_l00_v01", "BIZ-009", be("bank_hq"), "Kantor pusat BANK NUSA (fiktif): podium granit 2 lantai + menara kaca 11 lantai, mahkota navy-emas, kolam, tiang bendera")
+    reg("dn_biz_ecommerce_office_l00_v01", "BIZ-011", be("ecommerce_office"), "Kantor e-commerce BELANJA NUSA (fiktif): 4 lantai sirip oranye, titik ambil paket + loker, parkir motor kurir")
+    reg("dn_biz_office_modular_l00_v01", "BIZ-012", be("office_modular", 5, 4), "Gedung kantor modular 5 lantai x 4 bay (4.8 m), inti tangga/lift")
+    reg("dn_biz_office_modular_l00_v02", "BIZ-012", be("office_modular", 9, 3), "Gedung kantor modular 9 lantai x 3 bay (varian tinggi dari modul yang sama)")
+    WHT = {1: "L1 Gudang kecil", 2: "L2 Gudang regional", 3: "L3 Fulfillment center", 4: "L4 Automated warehouse", 5: "L5 National hub"}
+    for lv, d in ((1, "gudang seng 12x10 m, 1 pintu rol"), (2, "24x18 m, 3 dok, kantor 2 lantai"), (3, "40x28 m, 6 dok, halaman trailer"),
+                  (4, "56x36 m, 8 dok, panel surya, jembatan conveyor ke annex sortir"),
+                  (5, "84x46 m, 14 dok depan+belakang, annex sortir, menara kontrol, pos gerbang, panel surya")):
+        reg("dn_ecom_fulfillment_l%02d_v01" % lv, "ECOM-001", be("fulfillment", lv), "WAREHOUSE %s: %s" % (WHT[lv], d),
+            upgrade_family="WAREHOUSE", tier=WHT[lv])
+    for name, aid, fn, d in (("warehouse_rack", "ECOM-002", "warehouse_rack", "Rak palet 2 bay x 4 level (biru/oranye) berisi palet & kardus"),
+                             ("conveyor", "ECOM-003", "conveyor", "Segmen conveyor belt lurus 4 m dengan paket"),
+                             ("parcel", "ECOM-004", "parcels", "Set 6 kardus paket S/M/L dengan lakban & label polos"),
+                             ("forklift", "ECOM-005", "forklift", "Forklift counterbalance kuning, roda terpisah"),
+                             ("loading_dock", "ECOM-006", "loading_dock", "Modul loading dock: shelter, pintu rol, leveler, bumper, tangga"),
+                             ("shipping_counter", "ECOM-007", "shipping_counter", "Loket pengiriman NUSA EKSPRES (fiktif): meja, timbangan, POS, rak paket"),
+                             ("scanner", "ECOM-008", "scanner", "Scanner genggam + dudukan charger")):
+        reg("dn_ecom_%s_l00_v01" % name, aid, be(fn), d)

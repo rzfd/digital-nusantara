@@ -80,8 +80,8 @@ def flat_roof(mb, M, x0, y0, x1, y1, z, par=0.6, m_par=None, m_slab=None):
     m_par = m_par or M["wall_w"]
     mb.box(x0 - 0.1, y0 - 0.1, z, x1 + 0.1, y1 + 0.1, z + 0.15, m_slab or M["slab"], bottom=True)
     t = 0.18
-    for (a, b, c, d) in ((x0 - 0.1, y0 - 0.1, x1 + 0.1, y0 + t), (x0 - 0.1, y1 - t, x1 + 0.1, y1 + 0.1),
-                         (x0 - 0.1, y0 - 0.1, x0 + t, y1 + 0.1), (x1 - t, y0 - 0.1, x1 + 0.1, y1 + 0.1)):
+    for (a, b, c, d) in ((x0 - 0.1, y0 - 0.1, x1 + 0.1, y0 + t), (x0 - 0.1, y1 - t, x1 + 0.1, y1 + 0.1),   # sisi Y penuh,
+                         (x0 - 0.1, y0 + t, x0 + t, y1 - t), (x1 - t, y0 + t, x1 + 0.1, y1 - t)):          # sisi X di antaranya (tanpa tumpang tindih)
         mb.box(a, b, z + 0.15, c, d, z + 0.15 + par, m_par)
 
 

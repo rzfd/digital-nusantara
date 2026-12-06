@@ -1,0 +1,89 @@
+{
+  "name": "dn_dc_cloud_partner_l02_v01",
+  "category": "DC",
+  "slug": "cloud_partner",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_cloud_partner_l02_v01.blend",
+    "glb": "dn_dc_cloud_partner_l02_v01.glb",
+    "preview": "dn_dc_cloud_partner_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -12.5,
+      -8.0,
+      0.0
+    ],
+    "max": [
+      12.5,
+      8.0,
+      8.1
+    ],
+    "size": [
+      25.0,
+      16.0,
+      8.1
+    ]
+  },
+  "triangles": {
+    "visual": 1170,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_cloud_partner_l02_v01_visual",
+    "dn_dc_cloud_partner_l02_v01_collider"
+  ],
+  "materials": [
+    "M_concrete",
+    "M_glass_modern",
+    "M_wall_modern_white",
+    "M_alu_dark",
+    "M_concrete_slab",
+    "M_paint_dc_green",
+    "M_text_white",
+    "M_wall_modern_grey",
+    "M_grille_light",
+    "M_cooling_white",
+    "M_dark_plastic"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_concrete": "512x512",
+    "T_wall_modern_white_col": "512x512",
+    "T_wall_modern_white_rough": "512x512",
+    "T_wall_modern_white_nrm": "512x512",
+    "T_wall_modern_grey_col": "512x512",
+    "T_wall_modern_grey_rough": "512x512",
+    "T_wall_modern_grey_nrm": "512x512",
+    "T_grille_light": "256x256"
+  },
+  "collider": "box sederhana 'dn_dc_cloud_partner_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -5.5,
+      0.0
+    ],
+    "fiber": [
+      4.7,
+      -4.2,
+      7.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-002",
+  "description": "Gedung cloud partner L2 Private cloud: kantor 2 lantai + annex DC + jembatan",
+  "upgrade_family": "CLOUD",
+  "tier": "L2 Private cloud",
+  "floors": 2,
+  "note": "CLOUD = tier layanan; model memperlihatkan modul tambahan per tier (annex, dish, kampus)"
+}

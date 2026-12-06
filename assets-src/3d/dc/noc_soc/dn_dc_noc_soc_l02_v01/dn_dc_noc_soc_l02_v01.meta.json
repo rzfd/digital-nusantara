@@ -1,0 +1,83 @@
+{
+  "name": "dn_dc_noc_soc_l02_v01",
+  "category": "DC",
+  "slug": "noc_soc",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_noc_soc_l02_v01.blend",
+    "glb": "dn_dc_noc_soc_l02_v01.glb",
+    "preview": "dn_dc_noc_soc_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -2.575,
+      -2.075,
+      0.0
+    ],
+    "max": [
+      2.575,
+      2.075,
+      3.0
+    ],
+    "size": [
+      5.15,
+      4.15,
+      3.0
+    ]
+  },
+  "triangles": {
+    "visual": 502,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_noc_soc_l02_v01_visual",
+    "dn_dc_noc_soc_l02_v01_collider"
+  ],
+  "materials": [
+    "M_concrete_slab",
+    "M_floor_carpet_grey",
+    "M_wall_panel_light",
+    "M_desk_frame_dark",
+    "M_monitor_bezel",
+    "M_screen_dash_noc",
+    "M_screen_dash_noc2",
+    "M_desk_top_light",
+    "M_office_chair",
+    "M_steel"
+  ],
+  "material_count": 10,
+  "textures": {
+    "T_carpet": "512x512",
+    "T_screen_noc": "512x256",
+    "T_screen_noc2": "512x256"
+  },
+  "collider": "box sederhana 'dn_dc_noc_soc_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "door": [
+      0.0,
+      -2.0,
+      0.0
+    ],
+    "network": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-011",
+  "description": "NOC L2 Ruang kecil",
+  "upgrade_family": "NOC",
+  "tier": "L2 Ruang kecil",
+  "contents": "ruang kecil 5x4 m: 3 meja + 2 layar dinding",
+  "cutaway": "lantai + dinding +Y dan -X saja (diorama), atap tidak dimodelkan"
+}

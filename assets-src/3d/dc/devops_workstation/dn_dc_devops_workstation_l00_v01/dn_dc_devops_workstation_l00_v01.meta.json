@@ -1,0 +1,76 @@
+{
+  "name": "dn_dc_devops_workstation_l00_v01",
+  "category": "DC",
+  "slug": "devops_workstation",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_devops_workstation_l00_v01.blend",
+    "glb": "dn_dc_devops_workstation_l00_v01.glb",
+    "preview": "dn_dc_devops_workstation_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.462,
+      -0.845,
+      0.0
+    ],
+    "max": [
+      1.462,
+      0.845,
+      1.4
+    ],
+    "size": [
+      2.924,
+      1.69,
+      1.4
+    ]
+  },
+  "triangles": {
+    "visual": 266,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_devops_workstation_l00_v01_visual",
+    "dn_dc_devops_workstation_l00_v01_collider"
+  ],
+  "materials": [
+    "M_desk_top_light",
+    "M_desk_frame_dark",
+    "M_monitor_bezel",
+    "M_screen_dash_noc",
+    "M_screen_dash_noc2",
+    "M_office_chair",
+    "M_steel",
+    "M_screen_dash_soc",
+    "M_pot_terracotta",
+    "M_grass_blade_dark",
+    "M_led_status_blue"
+  ],
+  "material_count": 11,
+  "textures": {
+    "T_screen_noc": "512x256",
+    "T_screen_noc2": "512x256",
+    "T_screen_soc": "512x256"
+  },
+  "collider": "box sederhana 'dn_dc_devops_workstation_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "seat": [
+      0.0,
+      -0.75,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-014",
+  "description": "Workstation DevOps meja L, 3 monitor, laptop, mini server",
+  "note": "meja L, 3 monitor (1 vertikal), laptop, mini server"
+}

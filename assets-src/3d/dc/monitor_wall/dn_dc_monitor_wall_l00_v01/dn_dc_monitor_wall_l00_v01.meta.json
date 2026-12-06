@@ -1,0 +1,70 @@
+{
+  "name": "dn_dc_monitor_wall_l00_v01",
+  "category": "DC",
+  "slug": "monitor_wall",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_monitor_wall_l00_v01.blend",
+    "glb": "dn_dc_monitor_wall_l00_v01.glb",
+    "preview": "dn_dc_monitor_wall_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.87,
+      -0.35,
+      0.0
+    ],
+    "max": [
+      1.87,
+      0.35,
+      2.93
+    ],
+    "size": [
+      3.74,
+      0.7,
+      2.93
+    ]
+  },
+  "triangles": {
+    "visual": 68,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_monitor_wall_l00_v01_visual",
+    "dn_dc_monitor_wall_l00_v01_collider"
+  ],
+  "materials": [
+    "M_monitor_bezel",
+    "M_screen_dash_noc",
+    "M_screen_dash_noc2",
+    "M_screen_map",
+    "M_desk_frame_dark"
+  ],
+  "material_count": 5,
+  "textures": {
+    "T_screen_noc": "512x256",
+    "T_screen_noc2": "512x256",
+    "T_screen_map": "512x256"
+  },
+  "collider": "box sederhana 'dn_dc_monitor_wall_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "power": [
+      0.0,
+      0.2,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-013",
+  "description": "Monitor wall 3x3 dengan rangka berdiri",
+  "screens": "3x3 @ 1.2x0.68 m"
+}

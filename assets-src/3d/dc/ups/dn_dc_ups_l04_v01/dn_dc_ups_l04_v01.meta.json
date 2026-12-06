@@ -1,0 +1,67 @@
+{
+  "name": "dn_dc_ups_l04_v01",
+  "category": "DC",
+  "slug": "ups",
+  "level": "l04",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_ups_l04_v01.blend",
+    "glb": "dn_dc_ups_l04_v01.glb",
+    "preview": "dn_dc_ups_l04_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -1.2,
+      -0.453,
+      0.0
+    ],
+    "max": [
+      1.2,
+      0.453,
+      2.0
+    ],
+    "size": [
+      2.4,
+      0.906,
+      2.0
+    ]
+  },
+  "triangles": {
+    "visual": 32,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_ups_l04_v01_visual",
+    "dn_dc_ups_l04_v01_collider"
+  ],
+  "materials": [
+    "M_battery_cabinet",
+    "M_rack_face_ups"
+  ],
+  "material_count": 2,
+  "textures": {
+    "T_rack_face_ups": "256x512"
+  },
+  "collider": "box sederhana 'dn_dc_ups_l04_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "power_out": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-006",
+  "description": "UPS L4 Industrial UPS",
+  "upgrade_family": "UPS",
+  "tier": "L4 Industrial UPS",
+  "contents": "UPS industri 3 kabinet"
+}

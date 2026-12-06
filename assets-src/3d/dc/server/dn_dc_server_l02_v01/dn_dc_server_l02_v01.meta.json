@@ -1,0 +1,74 @@
+{
+  "name": "dn_dc_server_l02_v01",
+  "category": "DC",
+  "slug": "server",
+  "level": "l02",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_dc_server_l02_v01.blend",
+    "glb": "dn_dc_server_l02_v01.glb",
+    "preview": "dn_dc_server_l02_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.43,
+      -0.326,
+      0.0
+    ],
+    "max": [
+      0.43,
+      0.326,
+      0.5
+    ],
+    "size": [
+      0.86,
+      0.652,
+      0.5
+    ]
+  },
+  "triangles": {
+    "visual": 38,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_dc_server_l02_v01_visual",
+    "dn_dc_server_l02_v01_collider"
+  ],
+  "materials": [
+    "M_monitor_bezel",
+    "M_rack_face_1u",
+    "M_led_status_blue",
+    "M_battery_cabinet"
+  ],
+  "material_count": 4,
+  "textures": {
+    "T_rack_face_1u": "256x512"
+  },
+  "collider": "box sederhana 'dn_dc_server_l02_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "network": [
+      0.0,
+      0.0,
+      0.8
+    ],
+    "power": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "DC-004",
+  "description": "SERVER L2 Tower",
+  "upgrade_family": "SERVER",
+  "tier": "L2 Tower",
+  "contents": "2 server tower di lantai + UPS mini"
+}
