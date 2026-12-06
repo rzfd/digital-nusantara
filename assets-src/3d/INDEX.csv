@@ -36,6 +36,7 @@ dn_env_pos_ronda_l00_v01,ENV-005,ENV,pos_ronda,l00,v01,748,3.4,2.8,3.25,9,assets
 dn_env_river_modular_l00_v01,ENV-011,ENV,river_modular,l00,v01,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v01/
 dn_env_river_modular_l00_v02,ENV-011,ENV,river_modular,l00,v02,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v02/
 dn_env_river_modular_l00_v03,ENV-011,ENV,river_modular,l00,v03,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v03/
+dn_env_river_modular_l00_v04,ENV-011,ENV,river_modular,l00,v04,2050,16.0,16.0,1.4,2,assets-src/3d/env/river_modular/dn_env_river_modular_l00_v04/
 dn_env_road_modular_l00_v01,ENV-008,ENV,road_modular,l00,v01,54,8.0,8.0,0.152,5,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v01/
 dn_env_road_modular_l00_v02,ENV-008,ENV,road_modular,l00,v02,116,8.0,8.0,0.15,4,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v02/
 dn_env_road_modular_l00_v03,ENV-008,ENV,road_modular,l00,v03,52,8.0,8.0,0.152,5,assets-src/3d/env/road_modular/dn_env_road_modular_l00_v03/

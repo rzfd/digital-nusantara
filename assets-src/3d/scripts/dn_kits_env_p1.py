@@ -119,30 +119,72 @@ def _smin(a, b, k):
     return b * (1 - h) + a * h - k * h * (1 - h)
 
 
+NARROW = 2.0              # kali kecil / anak sungai: jarak diskalakan 2x -> lebar air ~5 m (sungai utama ~10 m)
+MEANDER = 1.6             # amplitudo kelokan (m); nol + kemiringan nol di tepi tile -> sambungan tetap lurus
+
+
+def _meander(t, amp=MEANDER):
+    """Geser garis tengah (m) sepanjang t = 0..1: kelok S, nol dan datar di kedua ujung."""
+    return amp * np.sin(2 * np.pi * t) * np.sin(np.pi * t) ** 2
+
+
+def _meander_dt(t, amp=MEANDER):
+    a, b = 2 * np.pi * t, np.pi * t
+    return amp * (2 * np.pi * np.cos(a) * np.sin(b) ** 2 + np.sin(a) * 2 * np.pi * np.sin(b) * np.cos(b))
+
+
+def _bank_noise(X, Y):
+    """Tepian tidak lurus penggaris: gelombang analitik (sama untuk mesh dan tekstur), nol di tepi tile."""
+    n = (np.sin(0.73 * X + 1.31 * Y + 0.4) + np.sin(-1.17 * X + 0.59 * Y + 1.9)
+         + 0.6 * np.sin(2.1 * X + 1.7 * Y + 3.1) + 0.6 * np.sin(1.9 * Y - 2.3 * X + 0.7)) / 3.2
+    edge_d = np.minimum(H - np.abs(X), H - np.abs(Y))
+    return 0.45 * n * smooth01(edge_d, 0.5, 3.0)
+
+
 def river_field(kind, X, Y):
-    """|jarak ke garis tengah| (m) dan arah arus satuan (tx, ty) untuk varian sungai."""
-    if kind == "straight":                              # mengalir sepanjang +Y (tepi -Y -> +Y)
-        s = np.abs(X)
-        tx, ty = np.zeros_like(X), np.ones_like(X)
+    """Jarak efektif ke garis tengah (m, skala sungai utama), arah arus satuan (tx, ty) dan
+    koordinat sepanjang arus t (0..1, untuk fase riak gelombang)."""
+    if kind in ("straight", "narrow"):                  # mengalir sepanjang +Y (tepi -Y -> +Y), kelok S
+        k = 1.0 if kind == "straight" else NARROW
+        amp = MEANDER if kind == "straight" else MEANDER * 0.6
+        t = (Y + H) / RT
+        s = np.abs(X - _meander(t, amp)) * k
+        tx, ty = _meander_dt(t, amp) / RT, np.ones_like(X)
+        m = np.hypot(tx, ty)
+        tx, ty = tx / m, ty / m
     elif kind == "bend":                                # masuk dari tepi -Y, keluar ke tepi +X; poros di (+H, -H)
         dx, dy = X - H, Y + H
         r = np.hypot(dx, dy) + 1e-9
-        s = np.abs(r - H)
+        t = np.arctan2(dy, -dx) / (np.pi / 2)
+        s = np.abs(r - (H + _meander(np.clip(t, 0, 1), MEANDER * 0.8)))
         tx, ty = dy / r, -dx / r
-    elif kind == "junction":                            # sungai utama sepanjang Y + anak sungai dari tepi -X
+    elif kind == "junction":                            # sungai utama sepanjang Y + anak sungai sempit dari tepi -X
         s1 = np.abs(X)
-        s2 = np.where(X <= 0, np.abs(Y), np.hypot(X, Y))
-        k = 3.0 * np.clip(1 - np.hypot(X, Y) / 7.0, 0, 1)   # sudut tebing dibulatkan dekat pertemuan saja
-        s = _smin(s1, s2, k)
+        s2 = np.where(X <= 0, np.abs(Y), np.hypot(X, Y)) * NARROW
+        rr = np.hypot(X, Y)
+        kk = 2.5 * np.clip(1 - rr / 6.0, 0, 1)           # sudut tebing dibulatkan dekat pertemuan saja
+        s = _smin(s1, s2, kk)
         wb = smooth01(s1 - s2, -1.5, 1.5)               # 1 = lebih dekat ke anak sungai
-        tx, ty = wb * 1.0, (1 - wb) * 1.0 + wb * 0.0
+        tx, ty = wb, 1 - wb
         tx = np.where(X > -1.0, tx * np.clip(-X / 4.0 + 0.75, 0, 1), tx)
         ty = np.where(X > -1.0, np.maximum(ty, 0.6), ty)
         m = np.hypot(tx, ty) + 1e-9
         tx, ty = tx / m, ty / m
+        t = (1 - wb) * (Y + H) / RT + wb * (X + H) / RT
     else:
         raise ValueError(kind)
-    return s, tx, ty
+    s = np.maximum(s + _bank_noise(X, Y), 0)
+    return s, tx, ty, t
+
+
+def _waves(X, Y, t, depth, fade, seed, n_waves=10):
+    """Riak gelombang melintang arus: puncak terputus-putus (dash), hanya di air cukup dalam."""
+    warp = TR.fbm(X.shape[0], 500 + seed, base=6, octaves=3) - 0.5
+    ph = 2 * np.pi * (n_waves * t) + 5.0 * warp
+    crest = np.clip((np.cos(ph) - 0.6) / 0.4, 0, 1) ** 2
+    dash = smooth01(TR.fbm(X.shape[0], 510 + seed, base=22, octaves=3), 0.5, 0.68)
+    deep = np.clip((depth - 0.12) / 0.35, 0, 1)
+    return crest * dash * deep * fade, np.cos(ph) * deep * fade
 
 
 def river(coll, kind, size=512, seed=0):
@@ -151,7 +193,7 @@ def river(coll, kind, size=512, seed=0):
     cols = -H + (np.arange(size) + 0.5) * px
     rows = H - (np.arange(size) + 0.5) * px              # baris 0 = +Y (image_from_array membalik)
     X, Y = np.meshgrid(cols, rows)
-    s, tx, ty = river_field(kind, X, Y)
+    s, tx, ty, ta = river_field(kind, X, Y)
     edge_d = np.minimum(H - np.abs(X), H - np.abs(Y))
     fade = smooth01(edge_d, 0.3, 1.8)                   # detail acak -> 0 di tepi tile (sambungan mulus)
     swl = _waterline()
@@ -171,10 +213,20 @@ def river(coll, kind, size=512, seed=0):
               "height": gr["height"] * (1 - msoil) + so["height"] * msoil}
     mg = TR.pbr("M_river_ground_" + kind, ground, normal=0.5, relief=5)
 
-    # ---- tekstur air (metode yang sama dengan sungai kampung, detail diredam di tepi tile)
+    # ---- tekstur air (metode yang sama dengan sungai kampung, detail diredam di tepi tile) + riak gelombang
     depth = np.maximum(WZ - river_bed(s), 0)
     ux, uy = tx.astype(np.float32), (-ty).astype(np.float32)   # piksel: kolom = +x, baris turun = -y
     wcol, wrough, wnrm = AK.bake(s - swl, ux, uy, depth, px, 0.0, seed=71 + seed, fade=fade, grain_m=0.12, nrm_k=22.0)
+    crest, wave_h = _waves(X, Y, ta, depth, fade, seed)
+    hi = (0.20 * crest)[..., None]
+    wcol = wcol * (1 - hi) + TR.srgb("#cfe3e0") * hi                # puncak riak memantulkan langit
+    wcol = wcol * (1 - 0.06 * np.clip(-wave_h, 0, 1))[..., None]      # lembah sedikit lebih gelap
+    gyh, gxh = np.gradient(wave_h * 0.5)
+    nv = wnrm * 2 - 1
+    nv = nv + np.stack([-gxh * 10.0, gyh * 10.0, np.zeros_like(gxh)], -1)
+    nv /= np.linalg.norm(nv, axis=-1, keepdims=True)
+    wnrm = nv * 0.5 + 0.5
+    wrough = np.clip(wrough + 0.25 * crest[..., None], 0, 1)
     mw = AK.make_material("M_river_water_" + kind, "T_river_water_" + kind, wcol, wrough, wnrm)
 
     # ---- mesh tanah (grid 0.5 m, UV = posisi di tile) + bidang air
@@ -182,7 +234,7 @@ def river(coll, kind, size=512, seed=0):
     n = int(RT / 0.5)
     g = np.linspace(-H, H, n + 1)
     GX, GY = np.meshgrid(g, g)
-    sg, _, _ = river_field(kind, GX, GY)
+    sg = river_field(kind, GX, GY)[0]
     Z = river_bed(sg)
     for j in range(n):
         for i in range(n):
@@ -197,16 +249,25 @@ def river(coll, kind, size=512, seed=0):
     for p in ob.data.polygons:
         p.use_smooth = p.material_index == 0
     sockets = {"straight": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0)},
+               "narrow": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0)},
                "bend": {"edge_s": (0, -H, 0), "edge_e": (H, 0, 0)},
                "junction": {"edge_s": (0, -H, 0), "edge_n": (0, H, 0), "edge_w": (-H, 0, 0)}}[kind]
-    return dict(visual=ob, collider=None, sockets=sockets, preview=preview_ground(-1.6), meta={
-        "tile_m": [RT, RT], "grid": "2 x 2 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
-        "water_level_z_m": WZ, "water_width_m": round(2 * swl, 2), "bank": "tebing tanah %.1f-%.1f m dari garis tengah" % (BANK_FOOT, BANK_TOP),
-        "flow": {"straight": "-Y -> +Y", "bend": "masuk tepi -Y, keluar tepi +X", "junction": "utama -Y -> +Y, anak sungai masuk dari tepi -X"}[kind],
-        "seamless": "profil tebing identik di setiap tepi; riak/guratan diredam 1.8 m dari tepi tile",
-        "collider": "tidak ada: area air ditandai tidak bisa dilewati di grid game",
-        "known_issues": ["Tekstur air di-bake per tile (512 px): air tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
-                         "Rumput di tepi tile tidak otomatis menyambung dengan tanah dasar game (warna/tekstur tanah dasar belum ditetapkan)."]})
+    ww = round(2 * swl, 2)
+    width = {"narrow": {"water_width_m": round(ww / NARROW, 2)},
+             "junction": {"water_width_m": ww, "branch_water_width_m": round(ww / NARROW, 2)}}.get(kind, {"water_width_m": ww})
+    meta = {"tile_m": [RT, RT], "grid": "2 x 2 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
+            "water_level_z_m": WZ, "width_class": "kali kecil (~5 m)" if kind == "narrow" else "sungai (~10 m)",
+            "bank": "tebing tanah %.1f-%.1f m dari garis tengah (kali kecil: setengahnya)" % (BANK_FOOT, BANK_TOP),
+            "flow": {"straight": "-Y -> +Y, kelok S", "narrow": "-Y -> +Y, kelok S", "bend": "masuk tepi -Y, keluar tepi +X",
+                     "junction": "utama -Y -> +Y; anak sungai (kali kecil) masuk dari tepi -X"}[kind],
+            "connects": {"junction": "edge_s/edge_n -> sungai (v01/v02); edge_w -> kali kecil (v04)",
+                         "narrow": "edge_s/edge_n -> kali kecil v04 atau edge_w pertemuan v03"}.get(kind, "edge_* -> sungai v01/v02/v03 (lebar ~10 m)"),
+            "seamless": "profil tebing identik di setiap tepi; kelok, tepian bergelombang dan riak diredam ke nol di tepi tile",
+            "collider": "tidak ada: area air ditandai tidak bisa dilewati di grid game",
+            "known_issues": ["Tekstur air di-bake per tile (512 px): riak tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
+                             "Rumput di tepi tile tidak otomatis menyambung dengan tanah dasar game (warna/tekstur tanah dasar belum ditetapkan)."]}
+    meta.update(width)
+    return dict(visual=ob, collider=None, sockets=sockets, preview=preview_ground(-1.6), meta=meta)
 
 
 # ================================================================ JEMBATAN (ENV-010)

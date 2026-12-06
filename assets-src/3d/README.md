@@ -28,7 +28,7 @@ Penamaan: `dn_<kategori>_<slug>_l<level>_v<varian>`; `l00` = scenery tanpa upgra
 - Jalan modular: tile 8 x 8 m (aspal 5 m + trotoar 1.5 m), socket `edge_*` di tengah tepi untuk snap grid.
 - Kit lingkungan P1 (`dn_kits_env_p1.py`): sungai modular, jembatan dan lahan memakai tile 16 x 16 m (= 2 x 2 tile jalan),
   pivot di tengah tile, z = 0 = permukaan tanah. Sungai: muka air z = -0.40, profil tebing identik di setiap tepi tile
-  (lurus / belok / pertemuan bisa disambung bebas), tanpa collider (tandai area air di grid game). Jembatan diletakkan di atas
+  (lurus / belok / pertemuan bisa disambung bebas; v04 = kali kecil ~5 m untuk tepi barat pertemuan v03), tanpa collider (tandai area air di grid game). Jembatan diletakkan di atas
   `river_modular_v01` dengan origin sama. Tekstur air dibuat dengan metode yang sama dengan sungai peta kampung (`lib/air_kampung.py`).
 
 ## Membangun ulang

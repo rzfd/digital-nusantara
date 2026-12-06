@@ -71,20 +71,23 @@
   },
   "known_issues": [
     "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import.",
-    "Tekstur air di-bake per tile (512 px): air tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
+    "Tekstur air di-bake per tile (512 px): riak tidak bergerak; animasi aliran perlu shader/flow-map di engine.",
     "Rumput di tepi tile tidak otomatis menyambung dengan tanah dasar game (warna/tekstur tanah dasar belum ditetapkan)."
   ],
   "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
   "asset_id": "ENV-011",
-  "description": "Sungai modular tile 16x16 m: pertemuan anak sungai (T), tebing tanah + rumput, air keruh realistis",
+  "description": "Sungai modular tile 16x16 m: pertemuan anak sungai sempit (T), kelok alami, tebing tanah + rumput, air keruh dengan riak gelombang",
   "tile_m": [
     16.0,
     16.0
   ],
   "grid": "2 x 2 tile jalan 8 m; pivot tengah tile, z = 0 = permukaan tanah",
   "water_level_z_m": -0.4,
+  "width_class": "sungai (~10 m)",
+  "bank": "tebing tanah 4.5-6.5 m dari garis tengah (kali kecil: setengahnya)",
+  "flow": "utama -Y -> +Y; anak sungai (kali kecil) masuk dari tepi -X",
+  "connects": "edge_s/edge_n -> sungai (v01/v02); edge_w -> kali kecil (v04)",
+  "seamless": "profil tebing identik di setiap tepi; kelok, tepian bergelombang dan riak diredam ke nol di tepi tile",
   "water_width_m": 10.15,
-  "bank": "tebing tanah 4.5-6.5 m dari garis tengah",
-  "flow": "utama -Y -> +Y, anak sungai masuk dari tepi -X",
-  "seamless": "profil tebing identik di setiap tepi; riak/guratan diredam 1.8 m dari tepi tile"
+  "branch_water_width_m": 5.08
 }

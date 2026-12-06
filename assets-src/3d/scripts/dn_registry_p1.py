@@ -24,9 +24,9 @@ def register(reg, mod, _fas):
     reg("dn_env_bridge_l00_v02", "ENV-010", p1("bridge_foot"),
         "Jembatan gantung pejalan kaki: dek papan kayu, menara oker, kabel baja + penggantung, bentang 16 m")
     # ---- ENV-011 river_modular (tile 16 x 16 m)
-    for v, k, d in (("v01", "straight", "lurus"), ("v02", "bend", "belokan 90 derajat"), ("v03", "junction", "pertemuan anak sungai (T)")):
+    for v, k, d in (("v01", "straight", "lurus"), ("v02", "bend", "belokan 90 derajat"), ("v03", "junction", "pertemuan anak sungai sempit (T)"), ("v04", "narrow", "kali kecil lurus ~5 m (sambungan anak sungai v03)")):
         reg("dn_env_river_modular_l00_" + v, "ENV-011", p1("river", k, seed=int(v[1:])),
-            "Sungai modular tile 16x16 m: " + d + ", tebing tanah + rumput, air keruh realistis")
+            "Sungai modular tile 16x16 m: " + d + ", kelok alami, tebing tanah + rumput, air keruh dengan riak gelombang")
     # ---- ENV-016 field_lot
     reg("dn_env_field_lot_l00_v01", "ENV-016", p1("field_sawah"),
         "Petak sawah 16x16 m: 4 petak padi (tua + muda), pematang, saluran irigasi beton, orang-orangan sawah")
