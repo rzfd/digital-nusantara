@@ -1,0 +1,94 @@
+{
+  "name": "dn_anim_sit_l00_v01",
+  "category": "ANIM",
+  "slug": "sit",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_anim_sit_l00_v01.blend",
+    "glb": "dn_anim_sit_l00_v01.glb",
+    "preview": "dn_anim_sit_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.274,
+      -0.19,
+      0.0
+    ],
+    "max": [
+      0.274,
+      0.13,
+      1.715
+    ],
+    "size": [
+      0.548,
+      0.32,
+      1.715
+    ]
+  },
+  "triangles": {
+    "visual": 666,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_anim_sit_l00_v01_rig",
+    "dn_anim_sit_l00_v01_visual",
+    "dn_anim_sit_l00_v01_collider"
+  ],
+  "materials": [
+    "M_shoe",
+    "M_pants_1d2638",
+    "M_shirt_24324a",
+    "M_skin_b9825a",
+    "M_belt",
+    "M_toolbag",
+    "M_vest_orange",
+    "M_vest_reflective",
+    "M_hair",
+    "M_helmet_f2f0ea"
+  ],
+  "material_count": 10,
+  "textures": {},
+  "collider": "box sederhana 'dn_anim_sit_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "hand_l": [
+      0.23,
+      -0.02,
+      0.8
+    ],
+    "hand_r": [
+      -0.23,
+      -0.02,
+      0.8
+    ],
+    "head_top": [
+      0.0,
+      0.0,
+      1.7
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ANIM-004",
+  "description": "Klip animasi 'sit' (Duduk) pada rig bersama dn_rig_human, didemokan dengan model teknisi",
+  "rig": "dn_rig_human (11 tulang, dipakai bersama)",
+  "clips": {
+    "sit": {
+      "frames": 48,
+      "fps": 24,
+      "duration_s": 2.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "duduk di kursi bernapas pelan; dudukan kursi 0.45 m, sendi pinggul tepat di atas root (kursi di bawah/belakang root)"
+    }
+  },
+  "height_m": 1.7,
+  "preview": "grid 2x2 = 4 frame merata dari klip (kiri-atas -> kanan-bawah)"
+}

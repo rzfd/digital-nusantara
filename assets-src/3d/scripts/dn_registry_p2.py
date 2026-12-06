@@ -65,3 +65,43 @@ def register(reg, mod, _fas):
         upgrade_family="FLEET", tier="L5 Truk instalasi")
     reg("dn_veh_courier_car_l00_v01", "VEH-009", veh("courier_car"), "Mobil kurir panel van NUSA EKSPRES (fiktif)")
     reg("dn_veh_city_bus_l00_v01", "VEH-010", veh("city_bus"), "Bus kota 12 m hijau TRANS NUSANTARA (fiktif), pintu kiri, display trayek")
+
+    # ---- NPC + ANIM (batch 9)
+    def npc(look, clips, demo_clip=None):
+        def fn(coll):
+            K = mod("dn_kits_npc")
+            custom, clipmeta = K.character(coll, look, clips)
+            h = round(1.70 * K.LOOKS[look].get("scale", 1.0), 3)
+            res = dict(custom=custom, anim="NLA_TRACKS", meta={"rig": "dn_rig_human (11 tulang, dipakai bersama)", "clips": clipmeta,
+                                                                 "height_m": h})
+            if K.LOOKS[look].get("scale", 1.0) != 1.0:
+                res["meta"]["rig"] += "; diskalakan %.2f (tulang & mesh, tanpa object scale)" % K.LOOKS[look]["scale"]
+            if demo_clip:
+                res["preview"] = mod("dn_preview").anim_grid(demo_clip)
+                res["meta"]["preview"] = "grid 2x2 = 4 frame merata dari klip (kiri-atas -> kanan-bawah)"
+            return res
+        return fn
+    OFFICE = ["idle", "walk", "run", "sit", "type", "phone"]
+    TECHOPS = OFFICE + ["rack_work"]
+    staff = (("NPC-003", "sysadmin", TECHOPS, "System administrator: polo abu gelap, ID card, kacamata, tag kunci di sabuk"),
+             ("NPC-004", "developer", OFFICE, "Software developer: hoodie hijau zaitun, headphone, jeans"),
+             ("NPC-005", "devops", TECHOPS, "DevOps engineer: kaos gelap, topi hijau, ID card, tas laptop"),
+             ("NPC-006", "sre", TECHOPS, "SRE engineer: kemeja teal lengan panjang, rambut sanggul, kacamata, headset on-call"),
+             ("NPC-007", "security", OFFICE, "Security engineer: hijab abu-biru, tunik gelap, kacamata, ID card"),
+             ("NPC-008", "sales", OFFICE, "Sales & marketing: kemeja putih lengan panjang, dasi merah bata, name tag"),
+             ("NPC-010", "manager", OFFICE, "Manager perusahaan: blazer plum, kemeja putih, syal emas, rambut sanggul"))
+    for aid, look, clips, d in staff:
+        reg("dn_npc_%s_l01_v01" % look, aid, npc(look, clips), d + " (STAFF L1 Junior)", upgrade_family="STAFF", tier="L1 Junior")
+    reg("dn_npc_school_child_l00_v01", "NPC-013", npc("school_child", ["idle", "walk", "run", "sit", "phone"]),
+        "Anak SD: kemeja putih, celana pendek & dasi merah, ransel biru, kaus kaki putih; tinggi 1.26 m (proporsi kepala anak)")
+    reg("dn_npc_courier_l00_v01", "NPC-015", npc("courier", ["idle", "walk", "run", "carry", "ride_motor"]),
+        "Kurir paket: jaket oranye lengan panjang, topi, kotak antar besar di punggung (tanpa logo)")
+    reg("dn_npc_warehouse_worker_l00_v01", "NPC-016", npc("warehouse_worker", ["idle", "walk", "run", "carry"]),
+        "Pekerja gudang: rompi kuning reflektif, helm kuning, sarung tangan")
+    reg("dn_npc_guard_l00_v01", "NPC-017", npc("guard", ["idle", "walk", "run", "sit", "phone"]),
+        "Satpam: kemeja putih tulang, celana & topi navy, epolet, emblem emas, pentungan")
+    for aid, clip, d in (("ANIM-003", "run", "Berlari"), ("ANIM-004", "sit", "Duduk"), ("ANIM-005", "type", "Mengetik komputer"),
+                         ("ANIM-006", "phone", "Menggunakan telepon"), ("ANIM-010", "climb", "Memanjat tangga"),
+                         ("ANIM-011", "rack_work", "Bekerja pada rack server")):
+        reg("dn_anim_%s_l00_v01" % clip, aid, npc("technician", [clip], clip),
+            "Klip animasi '%s' (%s) pada rig bersama dn_rig_human, didemokan dengan model teknisi" % (clip, d))

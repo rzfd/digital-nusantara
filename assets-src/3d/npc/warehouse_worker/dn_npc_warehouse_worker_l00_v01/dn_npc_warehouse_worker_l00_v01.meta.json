@@ -1,0 +1,117 @@
+{
+  "name": "dn_npc_warehouse_worker_l00_v01",
+  "category": "NPC",
+  "slug": "warehouse_worker",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_npc_warehouse_worker_l00_v01.blend",
+    "glb": "dn_npc_warehouse_worker_l00_v01.glb",
+    "preview": "dn_npc_warehouse_worker_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -0.274,
+      -0.19,
+      0.0
+    ],
+    "max": [
+      0.274,
+      0.13,
+      1.715
+    ],
+    "size": [
+      0.548,
+      0.32,
+      1.715
+    ]
+  },
+  "triangles": {
+    "visual": 654,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_npc_warehouse_worker_l00_v01_rig",
+    "dn_npc_warehouse_worker_l00_v01_visual",
+    "dn_npc_warehouse_worker_l00_v01_collider"
+  ],
+  "materials": [
+    "M_shoe",
+    "M_pants_33383f",
+    "M_shirt_5a6470",
+    "M_skin_a8744d",
+    "M_accessory_dark",
+    "M_belt",
+    "M_vest_d9b42e",
+    "M_vest_reflective",
+    "M_hair",
+    "M_helmet_e3b52f"
+  ],
+  "material_count": 10,
+  "textures": {},
+  "collider": "box sederhana 'dn_npc_warehouse_worker_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {
+    "hand_l": [
+      0.23,
+      -0.02,
+      0.8
+    ],
+    "hand_r": [
+      -0.23,
+      -0.02,
+      0.8
+    ],
+    "head_top": [
+      0.0,
+      0.0,
+      1.7
+    ]
+  },
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "NPC-016",
+  "description": "Pekerja gudang: rompi kuning reflektif, helm kuning, sarung tangan",
+  "rig": "dn_rig_human (11 tulang, dipakai bersama)",
+  "clips": {
+    "idle": {
+      "frames": 48,
+      "fps": 24,
+      "duration_s": 2.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "berdiri bernapas pelan"
+    },
+    "walk": {
+      "frames": 24,
+      "fps": 24,
+      "duration_s": 1.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "jalan, 1 siklus langkah ganda; kecepatan simulasi disarankan ~1.3 m/s"
+    },
+    "run": {
+      "frames": 16,
+      "fps": 24,
+      "duration_s": 0.667,
+      "loop": true,
+      "root_motion": false,
+      "note": "lari, 1 siklus langkah ganda 16f; kecepatan simulasi disarankan ~3.2 m/s"
+    },
+    "carry": {
+      "frames": 24,
+      "fps": 24,
+      "duration_s": 1.0,
+      "loop": true,
+      "root_motion": false,
+      "note": "jalan sambil membawa barang di depan dada (lengan maju, tanpa ayunan)"
+    }
+  },
+  "height_m": 1.7
+}

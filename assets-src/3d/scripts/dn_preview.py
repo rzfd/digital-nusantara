@@ -89,7 +89,15 @@ def anim_grid(clip, n=4, size=512):
     def fn(sc_asset, objs, path):
         rig = next(o for o in objs if o.type == "ARMATURE")
         act = bpy.data.actions[clip]
-        rig.animation_data.action = act
+        ad = rig.animation_data or rig.animation_data_create()
+        for t in ad.nla_tracks:                   # track NLA lain jangan ikut dievaluasi
+            t.mute = True
+        ad.action = act
+        try:                                      # Blender 4.4+/5: action perlu slot agar dievaluasi
+            if getattr(ad, "action_slot", None) is None and len(act.slots):
+                ad.action_slot = act.slots[0]
+        except AttributeError:
+            pass
         f0, f1 = int(act.frame_range[0]), int(act.frame_range[1])
         frames = [f0 + round((f1 - f0) * i / n) for i in range(n)]
         sc = _scene()
@@ -97,22 +105,24 @@ def anim_grid(clip, n=4, size=512):
             if o.name not in sc.collection.objects:
                 sc.collection.objects.link(o)
         cam = C.render_rig(sc)
-        show = [o for o in objs if o.type == "MESH" and not o.get("collider")]
+        show = [o for o in objs if o.type == "MESH" and not o.get("collider")] + [rig]   # rig harus ikut dirender agar pose dievaluasi
         half = size // 2
         tiles = []
         fit0 = C.fit_camera                       # fit kamera memakai pose diam -> beri margin untuk pose klip
         C.fit_camera = lambda cam_, objs_, margin=1.1: fit0(cam_, objs_, margin=1.75)
         for f in frames:
             tmp = path + ".f%d.png" % f
+            sc.frame_start = sc.frame_end = f       # render op memakai frame scene konteks -> samakan keduanya
+            sc_asset.frame_set(f)
             C.render_objects(sc, cam, show, tmp, size=half, frame=f)
             im = bpy.data.images.load(tmp, check_existing=False)
             tiles.append(np.array(im.pixels[:], np.float32).reshape(half, half, 4))
             bpy.data.images.remove(im)
             os.remove(tmp)
         C.fit_camera = fit0
-        top = np.concatenate([tiles[2], tiles[3]], 1)       # pixel Blender: baris 0 = bawah
-        bot = np.concatenate([tiles[0], tiles[1]], 1)
-        a = np.concatenate([bot, top], 0)
+        top = np.concatenate([tiles[0], tiles[1]], 1)       # frame awal di kiri-atas
+        bot = np.concatenate([tiles[2], tiles[3]], 1)
+        a = np.concatenate([bot, top], 0)                   # pixel Blender: baris 0 = bawah
         o = bpy.data.images.new("dn_anim_grid", size, size, alpha=True)
         o.pixels.foreach_set(a.ravel())
         o.filepath_raw = path
