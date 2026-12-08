@@ -1,0 +1,70 @@
+{
+  "name": "dn_env_flyover_l00_v01",
+  "category": "ENV",
+  "slug": "flyover",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_env_flyover_l00_v01.blend",
+    "glb": "dn_env_flyover_l00_v01.glb",
+    "preview": "dn_env_flyover_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -4.0,
+      -4.5,
+      -1.7
+    ],
+    "max": [
+      4.0,
+      4.5,
+      1.1
+    ],
+    "size": [
+      8.0,
+      9.0,
+      2.8
+    ]
+  },
+  "triangles": {
+    "visual": 38,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_flyover_l00_v01_visual",
+    "dn_env_flyover_l00_v01_collider"
+  ],
+  "materials": [
+    "M_asphalt",
+    "M_road_mark",
+    "M_ts_concrete",
+    "M_ts_barrier",
+    "M_ts_concrete_dark"
+  ],
+  "material_count": 5,
+  "textures": {
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024",
+    "T_ts_concrete_col": "512x512",
+    "T_ts_concrete_rough": "512x512",
+    "T_ts_concrete_nrm": "512x512",
+    "T_ts_concrete_dark_col": "512x512",
+    "T_ts_concrete_dark_rough": "512x512",
+    "T_ts_concrete_dark_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_flyover_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-025",
+  "description": "Dek flyover 8 m (pivot = tengah permukaan jalan)",
+  "design_source": "transum.blend (objek flyover_deck_a_visual)"
+}
