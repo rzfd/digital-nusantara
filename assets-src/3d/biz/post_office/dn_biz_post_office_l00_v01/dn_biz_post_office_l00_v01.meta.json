@@ -1,0 +1,75 @@
+{
+  "name": "dn_biz_post_office_l00_v01",
+  "category": "BIZ",
+  "slug": "post_office",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_post_office_l00_v01.blend",
+    "glb": "dn_biz_post_office_l00_v01.glb",
+    "preview": "dn_biz_post_office_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -10.0,
+      -10.0,
+      -0.05
+    ],
+    "max": [
+      10.0,
+      8.0,
+      7.4
+    ],
+    "size": [
+      20.0,
+      18.0,
+      7.45
+    ]
+  },
+  "triangles": {
+    "visual": 870,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_post_office_l00_v01_visual",
+    "dn_biz_post_office_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_wall",
+    "M_fs_orange",
+    "M_fs_frame",
+    "M_fs_glass",
+    "M_fs_glass_dark",
+    "M_fs_text_white",
+    "M_fs_roof_tile",
+    "M_fs_leaf"
+  ],
+  "material_count": 9,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_wall_col": "512x512",
+    "T_fs_wall_rough": "512x512",
+    "T_fs_wall_nrm": "512x512",
+    "T_fs_roof_tile_col": "512x512",
+    "T_fs_roof_tile_rough": "512x512",
+    "T_fs_roof_tile_nrm": "512x512",
+    "T_fs_leaf": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_post_office_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-018",
+  "description": "Kantor pos dengan bis surat",
+  "design_source": "fasum.blend (objek kantor_pos_a_visual)"
+}
