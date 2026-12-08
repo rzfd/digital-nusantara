@@ -1,0 +1,83 @@
+{
+  "name": "dn_biz_waste_depot_l00_v01",
+  "category": "BIZ",
+  "slug": "waste_depot",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_waste_depot_l00_v01.blend",
+    "glb": "dn_biz_waste_depot_l00_v01.glb",
+    "preview": "dn_biz_waste_depot_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -9.0,
+      -7.0,
+      -0.605
+    ],
+    "max": [
+      9.0,
+      7.0,
+      3.7
+    ],
+    "size": [
+      18.0,
+      14.0,
+      4.305
+    ]
+  },
+  "triangles": {
+    "visual": 1136,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_waste_depot_l00_v01_visual",
+    "dn_biz_waste_depot_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fs_concrete_dark",
+    "M_fs_concrete",
+    "M_fs_trash_pile",
+    "M_fs_cloth_0",
+    "M_fs_cloth_1",
+    "M_fs_cloth_2",
+    "M_fs_cloth_3",
+    "M_fs_cloth_4",
+    "M_fs_cloth_5",
+    "M_fs_steel",
+    "M_fs_shutter",
+    "M_fs_bin_yellow",
+    "M_fs_steel_dark",
+    "M_fs_bin_green",
+    "M_fs_bin_blue",
+    "M_fs_red",
+    "M_fs_green",
+    "M_fs_text_white"
+  ],
+  "material_count": 18,
+  "textures": {
+    "T_fs_concrete_dark_col": "512x512",
+    "T_fs_concrete_dark_rough": "512x512",
+    "T_fs_concrete_dark_nrm": "512x512",
+    "T_fs_concrete_col": "512x512",
+    "T_fs_concrete_rough": "512x512",
+    "T_fs_concrete_nrm": "512x512",
+    "T_fs_trash_pile_col": "512x512",
+    "T_fs_trash_pile_rough": "512x512",
+    "T_fs_trash_pile_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_waste_depot_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-024",
+  "description": "TPS 3R: bak sekat, kontainer arm-roll, tong pilah",
+  "design_source": "fasum.blend (objek tps_a_visual)"
+}
