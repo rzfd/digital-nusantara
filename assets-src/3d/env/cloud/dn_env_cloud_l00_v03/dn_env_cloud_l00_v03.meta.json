@@ -1,0 +1,57 @@
+{
+  "name": "dn_env_cloud_l00_v03",
+  "category": "ENV",
+  "slug": "cloud",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_cloud_l00_v03.blend",
+    "glb": "dn_env_cloud_l00_v03.glb",
+    "preview": "dn_env_cloud_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -10.038,
+      -8.3,
+      0.0
+    ],
+    "max": [
+      10.015,
+      8.365,
+      9.693
+    ],
+    "size": [
+      20.053,
+      16.665,
+      9.693
+    ]
+  },
+  "triangles": {
+    "visual": 2744,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_cloud_l00_v03_visual",
+    "dn_env_cloud_l00_v03_collider"
+  ],
+  "materials": [
+    "M_cloud_top",
+    "M_cloud_under"
+  ],
+  "material_count": 2,
+  "textures": {},
+  "collider": "box sederhana 'dn_env_cloud_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-023",
+  "description": "Awan dekoratif penutup zona terkunci",
+  "design_source": "awan.blend (objek cloud_c_visual)"
+}
