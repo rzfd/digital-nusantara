@@ -161,6 +161,7 @@ reg("dn_env_street_lamp_l00_v02", "ENV-015", _kit("solar_lamp"), "Lampu PJU tena
 mod("dn_registry_more").register(reg, mod, _lvl, _prop, _fas)
 mod("dn_registry_p1").register(reg, mod, _fas)
 mod("dn_registry_p2").register(reg, mod, _fas)
+mod("dn_registry_p3").register(reg, mod, _fas)
 
 
 # ------------------------------------------------------------------ eksekusi satu aset
