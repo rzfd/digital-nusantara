@@ -1,0 +1,91 @@
+{
+  "name": "dn_biz_apartment_l00_v02",
+  "category": "BIZ",
+  "slug": "apartment",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_biz_apartment_l00_v02.blend",
+    "glb": "dn_biz_apartment_l00_v02.glb",
+    "preview": "dn_biz_apartment_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -18.0,
+      -16.502,
+      0.0
+    ],
+    "max": [
+      18.0,
+      16.0,
+      67.3
+    ],
+    "size": [
+      36.0,
+      32.502,
+      67.3
+    ]
+  },
+  "triangles": {
+    "visual": 3838,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_apartment_l00_v02_visual",
+    "dn_biz_apartment_l00_v02_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_wall_white",
+    "M_fs_glass",
+    "M_fs_alu",
+    "M_fs_frame",
+    "M_fs_concrete",
+    "M_fs_grass",
+    "M_fs_wall_ochre",
+    "M_fs_navy",
+    "M_fs_text_white",
+    "M_fs_asphalt",
+    "M_fs_wood",
+    "M_fs_leaf"
+  ],
+  "material_count": 13,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_wall_white_col": "512x512",
+    "T_fs_wall_white_rough": "512x512",
+    "T_fs_wall_white_nrm": "512x512",
+    "T_fs_concrete_col": "512x512",
+    "T_fs_concrete_rough": "512x512",
+    "T_fs_concrete_nrm": "512x512",
+    "T_fs_grass_col": "512x512",
+    "T_fs_grass_rough": "512x512",
+    "T_fs_grass_nrm": "512x512",
+    "T_fs_wall_ochre_col": "512x512",
+    "T_fs_wall_ochre_rough": "512x512",
+    "T_fs_wall_ochre_nrm": "512x512",
+    "T_fs_asphalt_col": "512x512",
+    "T_fs_asphalt_rough": "512x512",
+    "T_fs_asphalt_nrm": "512x512",
+    "T_fs_wood_col": "512x512",
+    "T_fs_wood_rough": "512x512",
+    "T_fs_wood_nrm": "512x512",
+    "T_fs_leaf": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_apartment_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-025",
+  "description": "Apartemen 18 lantai di atas podium ritel",
+  "design_source": "fasum.blend (objek apartemen_a_visual)"
+}
