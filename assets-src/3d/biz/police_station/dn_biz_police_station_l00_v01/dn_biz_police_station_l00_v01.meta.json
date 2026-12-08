@@ -1,0 +1,87 @@
+{
+  "name": "dn_biz_police_station_l00_v01",
+  "category": "BIZ",
+  "slug": "police_station",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_police_station_l00_v01.blend",
+    "glb": "dn_biz_police_station_l00_v01.glb",
+    "preview": "dn_biz_police_station_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -13.1,
+      -12.25,
+      -0.149
+    ],
+    "max": [
+      13.1,
+      10.1,
+      10.2
+    ],
+    "size": [
+      26.2,
+      22.35,
+      10.349
+    ]
+  },
+  "triangles": {
+    "visual": 1260,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_police_station_l00_v01_visual",
+    "dn_biz_police_station_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_asphalt",
+    "M_fs_wall_white",
+    "M_fs_navy",
+    "M_fs_frame",
+    "M_fs_glass",
+    "M_fs_glass_dark",
+    "M_fs_concrete",
+    "M_fs_gold",
+    "M_fs_roof_slate",
+    "M_fs_steel",
+    "M_fs_red",
+    "M_fs_white",
+    "M_fs_steel_dark",
+    "M_fs_leaf"
+  ],
+  "material_count": 15,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_asphalt_col": "512x512",
+    "T_fs_asphalt_rough": "512x512",
+    "T_fs_asphalt_nrm": "512x512",
+    "T_fs_wall_white_col": "512x512",
+    "T_fs_wall_white_rough": "512x512",
+    "T_fs_wall_white_nrm": "512x512",
+    "T_fs_concrete_col": "512x512",
+    "T_fs_concrete_rough": "512x512",
+    "T_fs_concrete_nrm": "512x512",
+    "T_fs_roof_slate_col": "512x512",
+    "T_fs_roof_slate_rough": "512x512",
+    "T_fs_roof_slate_nrm": "512x512",
+    "T_fs_leaf": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_police_station_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-016",
+  "description": "Polsek 2 lantai atap slate, portiko, tiang bendera",
+  "design_source": "fasum.blend (objek kantor_polisi_a_visual)"
+}
