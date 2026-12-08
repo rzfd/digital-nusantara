@@ -1,0 +1,86 @@
+{
+  "name": "dn_biz_worship_building_l00_v02",
+  "category": "BIZ",
+  "slug": "worship_building",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_biz_worship_building_l00_v02.blend",
+    "glb": "dn_biz_worship_building_l00_v02.glb",
+    "preview": "dn_biz_worship_building_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -12.0,
+      -20.0,
+      0.0
+    ],
+    "max": [
+      12.0,
+      18.0,
+      27.6
+    ],
+    "size": [
+      24.0,
+      38.0,
+      27.6
+    ]
+  },
+  "triangles": {
+    "visual": 1992,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_worship_building_l00_v02_visual",
+    "dn_biz_worship_building_l00_v02_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_wall_white",
+    "M_fs_stone",
+    "M_fs_frame",
+    "M_fs_glass_dark",
+    "M_fs_roof_dark_red",
+    "M_fs_door_wood",
+    "M_fs_dark",
+    "M_fs_roof_slate",
+    "M_fs_gold",
+    "M_fs_white",
+    "M_fs_wood",
+    "M_fs_leaf"
+  ],
+  "material_count": 13,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_wall_white_col": "512x512",
+    "T_fs_wall_white_rough": "512x512",
+    "T_fs_wall_white_nrm": "512x512",
+    "T_fs_stone": "512x512",
+    "T_fs_roof_dark_red_col": "512x512",
+    "T_fs_roof_dark_red_rough": "512x512",
+    "T_fs_roof_dark_red_nrm": "512x512",
+    "T_fs_roof_slate_col": "512x512",
+    "T_fs_roof_slate_rough": "512x512",
+    "T_fs_roof_slate_nrm": "512x512",
+    "T_fs_wood_col": "512x512",
+    "T_fs_wood_rough": "512x512",
+    "T_fs_wood_nrm": "512x512",
+    "T_fs_leaf": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_worship_building_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-021",
+  "description": "Gereja dengan menara lonceng",
+  "design_source": "fasum.blend (objek gereja_a_visual)"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "dn_biz_worship_building_l00_v01",
+  "category": "BIZ",
+  "slug": "worship_building",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_worship_building_l00_v01.blend",
+    "glb": "dn_biz_worship_building_l00_v01.glb",
+    "preview": "dn_biz_worship_building_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -26.0,
+      -28.0,
+      -0.092
+    ],
+    "max": [
+      26.0,
+      24.0,
+      40.0
+    ],
+    "size": [
+      52.0,
+      52.0,
+      40.092
+    ]
+  },
+  "triangles": {
+    "visual": 4020,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_worship_building_l00_v01_visual",
+    "dn_biz_worship_building_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_stone",
+    "M_fs_wall_white",
+    "M_fs_frame",
+    "M_fs_glass",
+    "M_fs_gold",
+    "M_fs_concrete",
+    "M_fs_dome_teal",
+    "M_fs_door_wood",
+    "M_fs_steel_dark",
+    "M_fs_leaf",
+    "M_fs_roof_glazed_green"
+  ],
+  "material_count": 12,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_stone": "512x512",
+    "T_fs_wall_white_col": "512x512",
+    "T_fs_wall_white_rough": "512x512",
+    "T_fs_wall_white_nrm": "512x512",
+    "T_fs_concrete_col": "512x512",
+    "T_fs_concrete_rough": "512x512",
+    "T_fs_concrete_nrm": "512x512",
+    "T_fs_leaf": "512x512",
+    "T_fs_roof_glazed_green_col": "512x512",
+    "T_fs_roof_glazed_green_rough": "512x512",
+    "T_fs_roof_glazed_green_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_worship_building_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-021",
+  "description": "Masjid raya: kubah hijau, 4 kubah kecil, menara, serambi",
+  "design_source": "fasum.blend (objek masjid_raya_a_visual)"
+}
