@@ -1,0 +1,80 @@
+{
+  "name": "dn_env_highway_toll_l00_v05",
+  "category": "ENV",
+  "slug": "highway_toll",
+  "level": "l00",
+  "variant": "v05",
+  "files": {
+    "blend": "dn_env_highway_toll_l00_v05.blend",
+    "glb": "dn_env_highway_toll_l00_v05.glb",
+    "preview": "dn_env_highway_toll_l00_v05_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -20.0,
+      -17.15,
+      0.0
+    ],
+    "max": [
+      20.0,
+      24.8,
+      7.45
+    ],
+    "size": [
+      40.0,
+      41.95,
+      7.45
+    ]
+  },
+  "triangles": {
+    "visual": 1956,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_highway_toll_l00_v05_visual",
+    "dn_env_highway_toll_l00_v05_collider"
+  ],
+  "materials": [
+    "M_asphalt",
+    "M_road_mark",
+    "M_jl_concrete",
+    "M_jl_stripe_yellow",
+    "M_jl_stripe_black",
+    "M_jl_booth",
+    "M_jl_glass",
+    "M_jl_canopy",
+    "M_jl_red",
+    "M_jl_white",
+    "M_curb",
+    "M_jl_canopy_band",
+    "M_jl_sign_green",
+    "M_jl_sign_text",
+    "M_jl_wall"
+  ],
+  "material_count": 15,
+  "textures": {
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024",
+    "T_jl_concrete_col": "512x512",
+    "T_jl_concrete_rough": "512x512",
+    "T_jl_concrete_nrm": "512x512",
+    "T_jl_wall_col": "512x512",
+    "T_jl_wall_rough": "512x512",
+    "T_jl_wall_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_highway_toll_l00_v05_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-021",
+  "description": "Gerbang tol 8 gardu, kanopi GERBANG TOL NUSA (fiktif)",
+  "design_source": "jalan.blend (objek gerbang_tol_a_visual)"
+}
