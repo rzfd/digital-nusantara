@@ -1,0 +1,94 @@
+{
+  "name": "dn_biz_school_junior_l00_v01",
+  "category": "BIZ",
+  "slug": "school_junior",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_biz_school_junior_l00_v01.blend",
+    "glb": "dn_biz_school_junior_l00_v01.glb",
+    "preview": "dn_biz_school_junior_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -24.1,
+      -20.29,
+      0.0
+    ],
+    "max": [
+      24.1,
+      18.1,
+      10.0
+    ],
+    "size": [
+      48.2,
+      38.39,
+      10.0
+    ]
+  },
+  "triangles": {
+    "visual": 3482,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_biz_school_junior_l00_v01_visual",
+    "dn_biz_school_junior_l00_v01_collider"
+  ],
+  "materials": [
+    "M_fs_paving",
+    "M_fs_concrete",
+    "M_fs_wall",
+    "M_fs_wall_ochre",
+    "M_fs_frame",
+    "M_fs_glass",
+    "M_fs_roof_tile",
+    "M_fs_steel_dark",
+    "M_fs_steel",
+    "M_fs_red",
+    "M_fs_white",
+    "M_fs_green",
+    "M_fs_text_white",
+    "M_fs_wall_white",
+    "M_fs_wood",
+    "M_fs_leaf"
+  ],
+  "material_count": 16,
+  "textures": {
+    "T_fs_paving_col": "512x512",
+    "T_fs_paving_rough": "512x512",
+    "T_fs_paving_nrm": "512x512",
+    "T_fs_concrete_col": "512x512",
+    "T_fs_concrete_rough": "512x512",
+    "T_fs_concrete_nrm": "512x512",
+    "T_fs_wall_col": "512x512",
+    "T_fs_wall_rough": "512x512",
+    "T_fs_wall_nrm": "512x512",
+    "T_fs_wall_ochre_col": "512x512",
+    "T_fs_wall_ochre_rough": "512x512",
+    "T_fs_wall_ochre_nrm": "512x512",
+    "T_fs_roof_tile_col": "512x512",
+    "T_fs_roof_tile_rough": "512x512",
+    "T_fs_roof_tile_nrm": "512x512",
+    "T_fs_wall_white_col": "512x512",
+    "T_fs_wall_white_rough": "512x512",
+    "T_fs_wall_white_nrm": "512x512",
+    "T_fs_wood_col": "512x512",
+    "T_fs_wood_rough": "512x512",
+    "T_fs_wood_nrm": "512x512",
+    "T_fs_leaf": "512x512"
+  },
+  "collider": "box sederhana 'dn_biz_school_junior_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "BIZ-023",
+  "description": "SMP bentuk U 2 lantai dengan lapangan upacara",
+  "design_source": "fasum.blend (objek sekolah_smp_a_visual)"
+}
