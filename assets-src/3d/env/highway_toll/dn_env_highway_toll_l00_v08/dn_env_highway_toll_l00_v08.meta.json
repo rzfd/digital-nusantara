@@ -1,0 +1,84 @@
+{
+  "name": "dn_env_highway_toll_l00_v08",
+  "category": "ENV",
+  "slug": "highway_toll",
+  "level": "l00",
+  "variant": "v08",
+  "files": {
+    "blend": "dn_env_highway_toll_l00_v08.blend",
+    "glb": "dn_env_highway_toll_l00_v08.glb",
+    "preview": "dn_env_highway_toll_l00_v08_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -300.027,
+      -105.929,
+      0.0
+    ],
+    "max": [
+      300.027,
+      250.0,
+      16.849
+    ],
+    "size": [
+      600.054,
+      355.929,
+      16.849
+    ]
+  },
+  "triangles": {
+    "visual": 9345,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_highway_toll_l00_v08_visual",
+    "dn_env_highway_toll_l00_v08_collider"
+  ],
+  "materials": [
+    "M_asphalt",
+    "M_road_mark",
+    "M_jl_mark_yellow",
+    "M_jl_grass",
+    "M_galvanized",
+    "M_jl_concrete",
+    "M_sidewalk_concrete",
+    "M_curb",
+    "M_jl_grass_median",
+    "M_jl_steel_dark",
+    "M_led_glow",
+    "M_jl_sign_green",
+    "M_jl_sign_text"
+  ],
+  "material_count": 13,
+  "textures": {
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024",
+    "T_jl_grass_col": "512x512",
+    "T_jl_grass_rough": "512x512",
+    "T_jl_grass_nrm": "512x512",
+    "T_jl_concrete_col": "512x512",
+    "T_jl_concrete_rough": "512x512",
+    "T_jl_concrete_nrm": "512x512",
+    "T_sidewalk_concrete_col": "512x512",
+    "T_sidewalk_concrete_rough": "512x512",
+    "T_sidewalk_concrete_nrm": "512x512",
+    "T_jl_grass_median_col": "512x512",
+    "T_jl_grass_median_rough": "512x512",
+    "T_jl_grass_median_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_highway_toll_l00_v08_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-021",
+  "description": "Simpang susun terompet: jembatan, loop, 4 ramp, plaza gerbang, lampu, rambu",
+  "design_source": "jalan.blend (objek simpang_tol_a_visual)"
+}
