@@ -1,0 +1,78 @@
+{
+  "name": "dn_env_highway_toll_l00_v04",
+  "category": "ENV",
+  "slug": "highway_toll",
+  "level": "l00",
+  "variant": "v04",
+  "files": {
+    "blend": "dn_env_highway_toll_l00_v04.blend",
+    "glb": "dn_env_highway_toll_l00_v04.glb",
+    "preview": "dn_env_highway_toll_l00_v04_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -10.0,
+      -17.0,
+      0.0
+    ],
+    "max": [
+      10.0,
+      17.0,
+      1.73
+    ],
+    "size": [
+      20.0,
+      34.0,
+      1.73
+    ]
+  },
+  "triangles": {
+    "visual": 46,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_highway_toll_l00_v04_visual",
+    "dn_env_highway_toll_l00_v04_collider"
+  ],
+  "materials": [
+    "M_jl_grass",
+    "M_jl_shoulder",
+    "M_asphalt",
+    "M_jl_dirt",
+    "M_jl_mark_yellow",
+    "M_road_mark",
+    "M_jl_concrete"
+  ],
+  "material_count": 7,
+  "textures": {
+    "T_jl_grass_col": "512x512",
+    "T_jl_grass_rough": "512x512",
+    "T_jl_grass_nrm": "512x512",
+    "T_jl_shoulder_col": "512x512",
+    "T_jl_shoulder_rough": "512x512",
+    "T_jl_shoulder_nrm": "512x512",
+    "T_asphalt_col": "1024x1024",
+    "T_asphalt_rough": "1024x1024",
+    "T_asphalt_nrm": "1024x1024",
+    "T_jl_dirt_col": "512x512",
+    "T_jl_dirt_rough": "512x512",
+    "T_jl_dirt_nrm": "512x512",
+    "T_jl_concrete_col": "512x512",
+    "T_jl_concrete_rough": "512x512",
+    "T_jl_concrete_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_highway_toll_l00_v04_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-021",
+  "description": "Segmen tol 20 m, kedua sisi terbuka (tempat ramp simpang susun)",
+  "design_source": "jalan.blend (objek tol_d_visual)"
+}
