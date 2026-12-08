@@ -1,0 +1,64 @@
+{
+  "name": "dn_env_bus_terminal_l00_v02",
+  "category": "ENV",
+  "slug": "bus_terminal",
+  "level": "l00",
+  "variant": "v02",
+  "files": {
+    "blend": "dn_env_bus_terminal_l00_v02.blend",
+    "glb": "dn_env_bus_terminal_l00_v02.glb",
+    "preview": "dn_env_bus_terminal_l00_v02_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -12.5,
+      -2.36,
+      0.0
+    ],
+    "max": [
+      12.5,
+      2.3,
+      3.85
+    ],
+    "size": [
+      25.0,
+      4.66,
+      3.85
+    ]
+  },
+  "triangles": {
+    "visual": 104,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_bus_terminal_l00_v02_visual",
+    "dn_env_bus_terminal_l00_v02_collider"
+  ],
+  "materials": [
+    "M_ts_barrier",
+    "M_ts_steel",
+    "M_ts_roof_metal",
+    "M_ts_sign",
+    "M_ts_bench"
+  ],
+  "material_count": 5,
+  "textures": {
+    "T_ts_roof_metal_col": "512x512",
+    "T_ts_roof_metal_rough": "512x512",
+    "T_ts_roof_metal_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_bus_terminal_l00_v02_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-026",
+  "description": "Jalur terminal 24 m dengan pulau peron",
+  "design_source": "transum.blend (objek terminal_bay_a_visual)"
+}

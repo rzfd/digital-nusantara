@@ -1,0 +1,63 @@
+{
+  "name": "dn_env_bus_terminal_l00_v03",
+  "category": "ENV",
+  "slug": "bus_terminal",
+  "level": "l00",
+  "variant": "v03",
+  "files": {
+    "blend": "dn_env_bus_terminal_l00_v03.blend",
+    "glb": "dn_env_bus_terminal_l00_v03.glb",
+    "preview": "dn_env_bus_terminal_l00_v03_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -7.6,
+      -3.65,
+      0.0
+    ],
+    "max": [
+      7.6,
+      3.1,
+      3.5
+    ],
+    "size": [
+      15.2,
+      6.75,
+      3.5
+    ]
+  },
+  "triangles": {
+    "visual": 32,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_bus_terminal_l00_v03_visual",
+    "dn_env_bus_terminal_l00_v03_collider"
+  ],
+  "materials": [
+    "M_ts_wall",
+    "M_ts_glass",
+    "M_ts_red",
+    "M_ts_sign"
+  ],
+  "material_count": 4,
+  "textures": {
+    "T_ts_wall_col": "512x512",
+    "T_ts_wall_rough": "512x512",
+    "T_ts_wall_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_bus_terminal_l00_v03_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-026",
+  "description": "Kantor/loket terminal",
+  "design_source": "transum.blend (objek terminal_kantor_a_visual)"
+}

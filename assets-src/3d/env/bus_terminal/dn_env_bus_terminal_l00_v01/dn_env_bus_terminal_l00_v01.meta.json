@@ -1,0 +1,66 @@
+{
+  "name": "dn_env_bus_terminal_l00_v01",
+  "category": "ENV",
+  "slug": "bus_terminal",
+  "level": "l00",
+  "variant": "v01",
+  "files": {
+    "blend": "dn_env_bus_terminal_l00_v01.blend",
+    "glb": "dn_env_bus_terminal_l00_v01.glb",
+    "preview": "dn_env_bus_terminal_l00_v01_preview.png"
+  },
+  "units": "meter",
+  "up_axis_blend": "Z",
+  "up_axis_glb": "Y (glTF)",
+  "front": "-Y di Blender (= +Z di glTF)",
+  "pivot": "titik tanah (0,0,0) di tengah tapak",
+  "bounds_m": {
+    "min": [
+      -2.65,
+      -1.35,
+      0.0
+    ],
+    "max": [
+      2.65,
+      1.35,
+      2.78
+    ],
+    "size": [
+      5.3,
+      2.7,
+      2.78
+    ]
+  },
+  "triangles": {
+    "visual": 136,
+    "collider": 12
+  },
+  "submeshes": [
+    "dn_env_bus_terminal_l00_v01_visual",
+    "dn_env_bus_terminal_l00_v01_collider"
+  ],
+  "materials": [
+    "M_ts_steel",
+    "M_ts_roof_blue",
+    "M_ts_glass",
+    "M_ts_bench",
+    "M_ts_sign",
+    "M_ts_sign_text",
+    "M_ts_concrete"
+  ],
+  "material_count": 7,
+  "textures": {
+    "T_ts_concrete_col": "512x512",
+    "T_ts_concrete_rough": "512x512",
+    "T_ts_concrete_nrm": "512x512"
+  },
+  "collider": "box sederhana 'dn_env_bus_terminal_l00_v01_collider' (custom property collider=1; sembunyikan / ganti primitive fisika di engine)",
+  "sockets": {},
+  "known_issues": [
+    "GLB belum divalidasi di engine (PlayCanvas): orientasi, skala, normal, UV, pivot perlu dicek saat import."
+  ],
+  "provenance": "original: dimodelkan prosedural dengan script bpy di repo ini (Blender 5.3), tekstur dibuat numpy; tanpa aset unduhan, tanpa generator model AI",
+  "asset_id": "ENV-026",
+  "description": "Halte bus",
+  "design_source": "transum.blend (objek halte_a_visual)"
+}
