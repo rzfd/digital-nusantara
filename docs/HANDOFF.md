@@ -28,6 +28,21 @@ Added SUBSYSTEM_PLAYBOOK.md for the original 16 skills: concrete state transitio
 ## Hermes worker priority — owner decision
 OpenCode/DeepSeek first, Claude Code/Sonnet 5.5 high second, Codex third. Added HERMES_ORCHESTRATION.md and HERMES_WORKER_POLICY.json and linked AGENTS/LOOP_PROTOCOL. Policy only, not native plugin config; exact DeepSeek and Codex model IDs are unspecified, and host ACP sessions, effort, cancellation and failover remain untested. No gameplay, Docker or runtime changes; no full regression needed.
 
+## E-commerce network operations — planned expansion (2026-12-05)
+Owner suggested managing e-commerce networks. Added ECOMMERCE_NETWORK.md, queued DN-009/010/011 (existing contract id 11, no 13th contract), added planned QA-032/033/034; GDD and roadmap link the planned feature. Base 33ce8a213102b0afecd43a2c73737f7fca75fdf7, develop. No runtime, art, save schema, Docker or stack change. Ledger selection and unique test IDs validated locally from fetched text; full checkout unavailable for stack/skill guards; no gameplay tests run, no results appended. Next task remains DN-001; new work depends on DN-006 then sequential stages. No autonomous runner started.
+
+## Cloud provider partnerships and advertising — planned expansion (2026-12-05)
+Owner requested provider cooperation and ads. Interpreted ads as in-game marketing and optional simulated merchant ad serving, not real monetization. Added CLOUD_PARTNERS_ADS.md, DN-012/013/014/015 with dependencies, QA-035/036/042/043, and GDD/roadmap links. Base 4876a73fdec2b54cc994a20d96158b20e7b6eeff, develop. Existing E().cloud and contracts remain unchanged. Ledger selector and CSV unique IDs validated locally from fetched text. Full checkout not available, so stack/skill guards and gameplay tests not run; no fake results appended. No runtime, Docker, engine or save changes. P0 DN-001 remains next. No autonomous runner started.
+
+## Long-term grinding — design target (2026-12-05)
+Owner asked for very long progression. Added LONG_TERM_PROGRESSION.md, DN-016 scoped audit/pilot, QA-061 planned case and GDD/roadmap links. Proposed 400–600 active hours to national / 800–1,200 optional mastery; not measured, no guarantee or wall-clock gate. Base 35699b106d1c95e26aadd7b99ec8294fcf762b9f, develop. Ledger and CSV validated from fetched text. Full checkout absent; no stack/skill guards or gameplay test run, no fake TEST_RUNS rows. No runtime, existing saves, Docker or stack change. DN-001 remains next.
+
+## Balancing-first priority — owner direction 2026-12-05
+Reordered DN-016 to first P1 (requires DN-001/002/003); DN-006/007/012 depend on it so new gameplay modules wait. Added source-based baseline audit and pilot metrics to LONG_TERM_PROGRESSION.md; actual player timings not measured. Base 160d960292335e87cf9c09e8afdef9d4eebe9796; no code, economy constants, Docker, save or engine change. Validated ledger and selector from fetched text; no gameplay/stack/skill tests run because full checkout not present. P0 DN-001 remains next; DN-016 is not DONE.
+
+## 3D asset production brief — owner direction 2026-12-05
+Owner requested Blender 3D asset list, visible level upgrades and Git handoff. Added 112 stable model/kit/clip families in ASSET_3D_CATALOG.csv, ASSET_3D_UPGRADES.md with 16 upgrade families, modular production and GLB handoff; roadmap link. Assets are PLANNED; no delivered files asserted. Base 751f5d4c5adcd3a45c63850da0f3fb0837f0609e. Owner direction is full 3D eventually; DN-008 remains GATED pending reviewed migration plan, no engine/runtime or dependency change. No gameplay balancing, asset import or FPS test run; validated catalogue structure and unique IDs. Existing task order, stack and Docker unchanged.
+
 ## Session template
 - Date / agent / branch / base commit:
 - User request / accepted scope:

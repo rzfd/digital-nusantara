@@ -65,6 +65,36 @@
       "evidence": []
     },
     {
+      "id": "DN-016",
+      "priority": "P1",
+      "title": "Audit career pacing and balance one early grinding slice",
+      "requires": [
+        "DN-001",
+        "DN-002",
+        "DN-003"
+      ],
+      "skills": [
+        "dn-game-design-docs",
+        "dn-company-economy",
+        "dn-community-life",
+        "dn-save-compatibility",
+        "dn-game-playtest",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/LONG_TERM_PROGRESSION.md; document actual quest, cashflow, job and time units; distinguish active time, sim time and idle",
+        "Use measured short playtest/seeded economy model to implement one bounded early pacing improvement; meaningful progress without artificial waits; preserve 17 career/12 B2B IDs and sandbox",
+        "QA-061 targeted fixture: affordability, sustainable recovery, one reward, progression/speed/pause and save as affected; report measured results and uncertainty, split later work only with evidence",
+        "Compare first useful milestone, meaningful decision frequency, idle share, repetitive clicks and cashflow for at least a short fresh-career session at documented speed; targets are proposals, not fixed waiting gates",
+        "No feature expansion before balance pilot; preserve current 17/12 IDs, old saves, sandbox and viable progression; propose concrete further tuning from evidence"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
       "id": "DN-004",
       "priority": "P1",
       "title": "Improve natural vehicle, pedestrian and technician motion",
@@ -116,7 +146,8 @@
       "priority": "P1",
       "title": "Deepen customer, competitor and business progression",
       "requires": [
-        "DN-003"
+        "DN-003",
+        "DN-016"
       ],
       "skills": [
         "dn-community-life",
@@ -139,7 +170,8 @@
       "priority": "P2",
       "title": "Deepen connected engineering systems",
       "requires": [
-        "DN-003"
+        "DN-003",
+        "DN-016"
       ],
       "skills": [
         "dn-datacenter-simulation",
@@ -176,6 +208,192 @@
         "Follow TECH_STACK migration gates; no automatic migration"
       ],
       "status": "GATED",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-009",
+      "priority": "P1",
+      "title": "Extend existing e-commerce contract with managed network commissioning",
+      "requires": [
+        "DN-006"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-company-economy",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage A and existing business.js; preserve contract ID 11 and all career/B2B contracts",
+        "Contextual topology reflects real current reachability and health; commissioning uses existing requirements, shared capacity, crew and economy",
+        "QA-032 focused test: valid activation, missing prerequisites and capacity rejection, no extra charge/reward; check affected UI and old save defaults"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-010",
+      "priority": "P2",
+      "title": "Simulate e-commerce flash sale traffic and capacity bottlenecks",
+      "requires": [
+        "DN-009"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-datacenter-simulation",
+        "dn-devops-sre",
+        "dn-company-economy",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage B; deterministic bounded flash sale on existing game clock",
+        "Show demand vs access/upstream/compute, real degraded service and correct recovery; upgrades paid/timed, QoS not extra capacity",
+        "QA-033: normal/peak, overload, wrong mitigation, paid capacity recovery, pause, no duplicate rewards, relevant save compatibility"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-011",
+      "priority": "P2",
+      "title": "Simulate e-commerce warehouse VPN and independent service failover",
+      "requires": [
+        "DN-010"
+      ],
+      "skills": [
+        "dn-network-simulation",
+        "dn-b2b-industries",
+        "dn-cloud-security",
+        "dn-devops-sre",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/ECOMMERCE_NETWORK.md Stage C; link fulfilment dependency to existing contract without adding a B2B site",
+        "Independent backup respects capacity/failure domains; warehouse VPN failure affects fulfilment and not unrelated healthy services; correct timed recovery",
+        "QA-034: targeted link, shared-domain, app/DB and warehouse VPN failure/recovery, cost, SLA and save round-trip as affected"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-012",
+      "priority": "P2",
+      "title": "Add fictional cloud provider partnership and leased capacity contracts",
+      "requires": [
+        "DN-003",
+        "DN-016"
+      ],
+      "skills": [
+        "dn-cloud-security",
+        "dn-datacenter-simulation",
+        "dn-company-economy",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage A; preserve existing cloud progression, own DC, contract IDs and stack",
+        "Implement one bounded provider lease with quote, timed provisioning, entitlement, cost and renewal/cancel; no real cloud API",
+        "QA-035 seeded fixture: paid plan, rejected insufficient cash, timed entitlement, no duplicate billing, pause and affected save/UI"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-013",
+      "priority": "P2",
+      "title": "Add hybrid workload placement and cloud partner failure simulation",
+      "requires": [
+        "DN-012",
+        "DN-011"
+      ],
+      "skills": [
+        "dn-cloud-security",
+        "dn-network-simulation",
+        "dn-datacenter-simulation",
+        "dn-devops-sre",
+        "dn-company-economy",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage B; integrate seeded existing e-commerce workload with leased capacity and own DC",
+        "Shared link/compute limits and independent failure domains govern real health, provisioning, migration and fees; no duplicate capacity",
+        "QA-036: partner failure, insufficient backup, shared bottleneck, correct recovery, fee and capacity accounting"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-014",
+      "priority": "P1",
+      "title": "Add fictional ad campaigns for customer acquisition",
+      "requires": [
+        "DN-006"
+      ],
+      "skills": [
+        "dn-company-economy",
+        "dn-community-life",
+        "dn-network-simulation",
+        "dn-game-ui",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage C; optional office marketing actually spends budget and produces eligible leads, never instant active customers",
+        "Use existing survey, ODP, paid installation and capacity; bounded campaign on current game clock with spend and conversion metrics",
+        "QA-042: eligible/ineligible leads, budget, no duplicate charge or customers, insufficient capacity, pause/expiry/reload"
+      ],
+      "status": "TODO",
+      "attempts": 0,
+      "checkpoint": null,
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "DN-015",
+      "priority": "P2",
+      "title": "Add simulated merchant advertising delivery and revenue",
+      "requires": [
+        "DN-014",
+        "DN-010"
+      ],
+      "skills": [
+        "dn-b2b-industries",
+        "dn-company-economy",
+        "dn-network-simulation",
+        "dn-devops-sre",
+        "dn-save-compatibility",
+        "dn-browser-qa"
+      ],
+      "acceptance": [
+        "Read docs/CLOUD_PARTNERS_ADS.md Stage D; optional managed ad service within existing e-commerce contract, no real ads SDK",
+        "Track bounded fictional delivery, valid fees and shared capacity; throttle lower-priority ads during overload without bypassing checkout constraints",
+        "QA-043: delivery and under-delivery, no duplicate fees, capacity overload/checkout priority and recovery, affected persistence"
+      ],
+      "status": "TODO",
       "attempts": 0,
       "checkpoint": null,
       "blocker": null,
