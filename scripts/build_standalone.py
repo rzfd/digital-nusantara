@@ -10,8 +10,11 @@ tag = '<link rel="stylesheet" href="styles/game.css">'
 assert tag in html
 html = html.replace(tag, "<style>" + (web / "styles/game.css").read_text(encoding="utf-8") + "</style>")
 assets = [("assets/maps/kampung.webp", "image/webp")] + [(f"assets/vehicles/car-{i}.png", "image/png") for i in range(4)]
-for path in ("src/core/game.js", "src/world/artwork.js", "src/systems/expansion.js", "src/systems/workspace.js", "src/systems/life.js", "src/systems/business.js"):
+for path in ("src/core/game.js", "vendor/three/three-0.160.1.min.js", "src/world/equipment.js", "src/world/river.js", "src/world/artwork.js", "src/systems/expansion.js", "src/systems/workspace.js", "src/systems/life.js", "src/systems/business.js"):
     js = (web / path).read_text(encoding="utf-8")
+    if path.startswith("vendor/three/"):
+        license_text = (web / "vendor/three/LICENSE").read_text(encoding="utf-8")
+        js = "/*!\n" + license_text + "*/\n" + js
     if path == "src/world/artwork.js":
         for asset, mime in assets:
             assert asset in js, f"missing asset reference: {asset}"
