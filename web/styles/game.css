@@ -18,3 +18,36 @@
 /* Neutral, restrained controls instead of the former all-green palette. */
 :root{--panel:#232d2d;--ink:#f3f0e7;--muted:#b3bdb7;--mint:#c0dfbd;--line:#ffffff20}header{background:#202b2bf7}#mission,#inspector,#incident{background:#222d2df5;border-color:#ffffff26}#location{color:#fff7e7;text-shadow:0 2px 6px #19201cbb}#location h1{font-weight:720}#dock,.maptools,#status{filter:none}#world{background:#494b3f}button.primary{background:#c0dfbd;color:#233b33}#mission .progress{background:#ffffff1a}#mission .eyebrow{color:#c4dfbb}
 #dock{background:#232d2df0!important}#status{background:#202b2bf5!important}.maptools button{background:#232d2df0!important}#advanced button{background:#ffffff08}#tools button.active{background:#ffffff12;border-color:#bdcfb4}#tools button{color:#e6e6dc}
+
+/* A field-map palette: light paper for the current task, charcoal for controls. */
+#mission {
+  background: #f6f1e4;
+  color: #283831;
+  border: 1px solid #d9d5c4;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #29352f30;
+}
+#mission .eyebrow, #mission .missionfoot span:last-child { color: #376453; }
+#mission .eyebrow span, #mission p, #mission .missionfoot { color: #505e54; }
+#mission .progress { background: #d7dccf; }
+#mission .progress > div { background: #43715c; }
+#location h1 { font-family: Georgia, serif; font-weight: 600; }
+#tools button.active { background: #d8e1cd; border-color: #d8e1cd; color: #20332c; }
+#advanced button { border-color: transparent; }
+.stats strong { font-weight: 630; }
+@media (min-width: 901px) {
+  #tools button { flex-direction: row; justify-content: center; min-height: 42px; gap: 7px; }
+  #tools button svg { width: 19px; height: 19px; }
+  #advanced { padding-top: 5px; margin-top: 5px; }
+  #location h1 { font-size: 30px; }
+}
+@media (max-width: 620px) {
+  .stats { gap: 3px; }
+  .stats small { line-height: 1.2; }
+  .stats strong { white-space: nowrap; font-size: 10px; }
+  #location { top: 69px; }
+  #mission { top: 149px; }
+  .maptools { bottom: 222px; }
+  #communityBadge { bottom: 222px; }
+  .maptools button { padding: 6px 8px; }
+}

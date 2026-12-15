@@ -32,6 +32,21 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             page.screenshot(path=str(ART / "initial.png"))
             assert page.evaluate("trafficRoutes.length===4 && traffic.length===8")
             assert page.evaluate("trafficRoutes.every(t=>dist2(t.samples[0],t.samples.at(-1))<.01)")
+            # The water must animate without painting over the bridge or banks.
+            assert page.evaluate((ROOT / "tests/river.js").read_text())
+            page.wait_for_function("artCars.every(im=>im.complete && im.naturalWidth)")
+            assert page.evaluate((ROOT / "tests/map_bounds.js").read_text()) == 45
+            for width, height in [(1360,1228),(390,844),(1920,800)]:
+                page.set_viewport_size({"width":width, "height":height})
+                page.wait_for_function("vw === innerWidth && vh === innerHeight")
+                page.evaluate("zoom(.01);target.x=10000;target.y=-10000;draw()")
+                covers = "cam.x<=.01 && cam.y<=.01 && cam.x+artW*cam.z>=vw-.01 && cam.y+artH*cam.z>=vh-.01"
+                assert page.evaluate(covers)
+                assert page.evaluate("target.x===(vw-artW*target.z)/2 && target.y===(vh-artH*target.z)/2")
+                page.evaluate("zoom(10);target.x=-10000;target.y=10000;draw()")
+                assert page.evaluate(covers)
+            page.set_viewport_size({"width":1440,"height":900})
+            page.evaluate("resize()")
             before = page.evaluate("traffic.map(t=>t.d)")
             page.wait_for_timeout(650)
             assert page.evaluate("traffic.map(t=>t.d)") != before
